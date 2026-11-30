@@ -7,14 +7,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="세종">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f3e9da">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>세종 Korean words</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm daily study companion; quiet, warm, one thing at a time.
    IDEA: a 원고지 (Korean manuscript-paper) index card — faint red grid behind the word.
@@ -22,8 +22,8 @@
    COLOUR and TYPE: white paper, ink, 단청 red accent, deep blue for 존댓말; Gowun Batang + IBM Plex Sans KR.
    LAYOUT: one column, max 560px, bottom tabs; study mode is full-screen with grade buttons pinned low. */
 :root{color-scheme:light dark;--lib:light-dark(#f3e9da,#1d1712);--plaq:light-dark(#fffaf2,#29211a);--plaqb:light-dark(rgba(139,94,60,.22),rgba(220,180,140,.16));--wood:light-dark(#8b5e3c,#7a5235);--woodd:light-dark(#5f3c22,#4a301c);
---bg:light-dark(#ffffff,#121417);--paper:light-dark(#ffffff,#1a1d22);--ink:light-dark(#17191e,#eceae6);--mut:light-dark(#6b6f78,#9aa0aa);
---line:light-dark(#e6e3df,#2c3038);--soft:light-dark(#f5f3f0,#20242a);--red:light-dark(#c8372d,#ef6a5f);--blue:light-dark(#23407a,#8fb0ec);
+--bg:light-dark(#f3e9da,#1d1712);--paper:light-dark(#fffaf2,#29211a);--ink:light-dark(#2b1e15,#efe5d6);--mut:light-dark(#7d6b5a,#ab9a89);
+--line:light-dark(#e2d2bc,#3b3027);--soft:light-dark(#ecdfcb,#30271f);--red:light-dark(#b9412f,#e8755f);--blue:light-dark(#2f4f7a,#9bb6e0);
 --grid:light-dark(rgba(200,55,45,.10),rgba(239,106,95,.10));--ok:light-dark(#2f6b4f,#7cc7a2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -49,7 +49,7 @@ h2{font-size:17px;margin:26px 0 10px;font-weight:600}
 .muted{color:var(--mut)}
 .small{font-size:13px}
 /* home */
-.hero{margin:18px 0 14px;padding:22px 20px;border-radius:20px;background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden}
+.hero{margin:18px 0 14px;padding:22px 20px;border-radius:16px 16px 6px 6px;background:var(--paper);border:1px solid var(--plaqb);border-bottom:10px solid var(--wood);box-shadow:0 10px 14px -10px rgba(60,35,15,.45);position:relative;overflow:hidden}
 .hero::before,.card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
 .hero>*{position:relative}
 .big{display:flex;gap:26px;margin:4px 0 18px}
@@ -63,9 +63,9 @@ h2{font-size:17px;margin:26px 0 10px;font-weight:600}
 .week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut)}
 .week s{display:block;width:100%;max-width:30px;background:var(--blue);border-radius:5px 5px 2px 2px;opacity:.8;text-decoration:none}
 .week em{font-style:normal;color:var(--ink);font-size:12px}
-.tile{padding:16px;border-radius:16px;background:var(--soft);margin-top:10px}
+.tile{padding:16px;border-radius:14px;background:var(--paper);border:1px solid var(--plaqb);margin-top:12px}
 /* nav */
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:3px solid var(--wood);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:560px}
 nav button{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 0 6px;font-size:12px;color:var(--mut);border-radius:0}
 nav button b{font:700 17px/1.2 "Gowun Batang",serif}
@@ -77,7 +77,7 @@ nav button.on{color:var(--red)}
 .prog{flex:1;height:6px;background:var(--soft);border-radius:4px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--red);transition:width .3s}
 .sbody{flex:1;overflow-y:auto;padding:4px 16px 16px;max-width:560px;width:100%;margin:0 auto}
-.card{position:relative;border:1px solid var(--line);background:var(--paper);border-radius:22px;padding:22px 20px 20px;overflow:hidden}
+.card{position:relative;border:1px solid var(--plaqb);background:var(--paper);box-shadow:0 8px 18px -10px rgba(60,35,15,.4);border-radius:22px;padding:22px 20px 20px;overflow:hidden}
 .card>*{position:relative}
 .tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut);margin-bottom:6px}
 .tags span{padding:2px 8px;border-radius:999px;background:var(--soft)}
@@ -144,7 +144,7 @@ nav button.on{color:var(--red)}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.prog i,.switch::after{transition:none}}
-body[data-tab=read]{background:var(--lib)}body[data-tab=read] nav{background:var(--lib)}
+
 .libhead h1{font-size:44px;margin-top:10px}
 .shelf{margin-top:26px}
 .plaque{display:flex;flex-direction:column;gap:2px;padding:10px 14px;background:var(--plaq);border:1px solid var(--plaqb);border-radius:10px;margin-bottom:14px}
@@ -194,6 +194,31 @@ body[data-tab=read]{background:var(--lib)}body[data-tab=read] nav{background:var
 .qopt.ko{font-size:19px}.qopt.right{border-color:var(--ok);background:light-dark(#e6f3ec,#1f3329)}.qopt.wrong{border-color:var(--red);background:light-dark(#fbe9e7,#3a2220)}.qopt:disabled{color:inherit;opacity:1}
 .qbuilt{min-height:56px;padding:12px 14px;border-radius:14px;border:2px dashed var(--line);font-size:20px;margin-top:12px}
 .qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qchips .chip{font-size:18px;min-height:44px;padding:4px 14px}.qchips .chip:disabled{opacity:.3}
+.card.flipin{animation:flipin .35s ease-out}
+@keyframes flipin{from{transform:perspective(900px) rotateY(80deg);opacity:.4}to{transform:none;opacity:1}}
+.card.dragging{transition:none}.card.fly{transition:transform .28s ease-in,opacity .28s}
+.card .stamp{position:absolute;top:18px;padding:4px 12px;border:3px solid;border-radius:10px;font:400 26px "Black Han Sans",sans-serif;opacity:0;z-index:2;pointer-events:none;transform:rotate(-10deg)}
+.card .stamp.good{left:16px;color:var(--ok);transform:rotate(-10deg)}.card .stamp.again{right:16px;color:var(--red);transform:rotate(10deg)}
+.swipehint{text-align:center;font-size:12px;color:var(--mut);margin:8px 0 0}
+#cheer{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;pointer-events:auto;background:rgba(30,20,10,.08)}
+#cheer.on{display:flex}
+.cap{font:400 clamp(40px,13vw,64px)/1.05 "Black Han Sans","Gowun Batang",sans-serif;color:var(--cf);-webkit-text-stroke:7px var(--cs);paint-order:stroke fill;text-align:center;transform:rotate(var(--r));animation:cappop .5s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 5px 0 rgba(0,0,0,.25));padding:0 16px;word-break:keep-all}
+.cap small{display:block;font-size:.42em;-webkit-text-stroke:5px var(--cs)}
+.capen{margin-top:10px;background:var(--paper);color:var(--ink);font-size:14px;padding:5px 12px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.15);animation:cappop .5s .15s both}
+.mascot{width:110px;height:110px;margin-top:6px;animation:hop .6s .1s cubic-bezier(.3,1.8,.5,1) both}
+.spark{position:absolute;font:400 28px "Black Han Sans";color:var(--cf);-webkit-text-stroke:3px var(--cs);paint-order:stroke fill;animation:spark .9s ease-out both}
+@keyframes cappop{0%{transform:scale(.2) rotate(var(--r,0deg));opacity:0}100%{transform:scale(1) rotate(var(--r,0deg));opacity:1}}
+@keyframes hop{0%{transform:translateY(60px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spark{0%{transform:scale(.3);opacity:0}40%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cap,.capen,.mascot,.spark,.card.flipin{animation:none}}
+#hf{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}
+#hf.open{display:flex}
+.hfmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;max-width:560px;margin:0 auto;width:100%}
+.hfword{font:700 clamp(40px,12vw,60px)/1.1 "Gowun Batang",serif;margin:6px 0}
+.hfline{font-size:18px;min-height:2.6em;margin:6px 0;color:var(--mut)}.hfline.on{color:var(--ink)}
+.hfctl{display:flex;gap:14px;justify-content:center;align-items:center;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.hfctl button{width:64px;height:64px;border-radius:50%;background:var(--paper);border:1px solid var(--plaqb);font-size:22px}
+.hfctl .main{width:84px;height:84px;background:var(--red);color:#fff;border:0;font-size:30px}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;display:none;max-width:90vw}
 </style>
 </head>
@@ -235,8 +260,8 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
-const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Nov 30 · offline quiz';
+const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
+const APP_VERSION='Nov 30 · library theme, swipe cards, pop-ups, hands-free';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -370,9 +395,83 @@ function renderHome(){
   <div class="legend"><span><i style="background:var(--blue)"></i>Solid ${m}</span><span><i style="background:var(--red)"></i>Learning ${l}</span><span><i style="background:var(--ok)"></i>Already known ${k}</span><span><i style="background:var(--line)"></i>New ${n}</span></div>
   <h2>Coming up</h2>
   <div class="week">${fc.map((v,i)=>`<div><em>${v||''}</em><s style="height:${Math.max(3,70*v/mx)}%"></s>${i<2?dn[i]:new Date(Date.now()+i*DAY).toLocaleDateString('en-US',{weekday:'short'})}</div>`).join('')}</div>
-  <div class="tile"><b>Quiz yourself</b><p class="small muted" style="margin:4px 0 10px">Claude writes sentences that mix words you’ve learned, then checks your answers.</p><button class="btn ghost" id="toQuiz">Open quiz</button></div>
+  <div class="tile"><b>Hands-free listening</b><p class="small muted" style="margin:4px 0 10px">For walks and commutes: hear each word, its meaning and an example, one after another.</p><button class="btn ghost" id="toHF">Start listening</button></div>
+  <div class="tile"><b>Quiz yourself</b><p class="small muted" style="margin:4px 0 10px">A mix of question types from the words and stories you’ve studied.</p><button class="btn ghost" id="toQuiz">Open quiz</button></div>
   <p class="small muted" style="margin-top:18px">${db?(synced?'Progress syncs to your Claude account.':'Syncing…'):IN_CLAUDE?'Progress is saved on this device.':'Offline app · progress is saved on this phone. Use Settings to move it to or from the Claude version.'}</p>`;
-  if($('#go'))$('#go').onclick=startStudy;document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>learnMore(+b.dataset.more));$('#toQuiz').onclick=()=>setTab('quiz');
+  if($('#go'))$('#go').onclick=startStudy;document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>learnMore(+b.dataset.more));$('#toQuiz').onclick=()=>setTab('quiz');$('#toHF').onclick=openHF;
+}
+
+/* ---------- hands-free ---------- */
+let hf=null,enVoice=null;
+function pickEn(){try{const vs=speechSynthesis.getVoices();enVoice=vs.find(v=>/^en(-|_)US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+function sayP(text,lang){return new Promise(res=>{
+  const done=()=>res();
+  try{if('speechSynthesis'in window&&(lang==='en'||koVoice||!tts)){const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ko-KR';if(lang==='en'){pickEn();if(enVoice)u.voice=enVoice;u.rate=1}else{if(koVoice)u.voice=koVoice;u.rate=S.set.rate}
+    u.onend=done;u.onerror=done;speechSynthesis.speak(u);setTimeout(done,Math.max(4000,text.length*260));return}}catch(e){}
+  if(tts){tts.speak(text,{language:lang==='en'?'en':'ko',rate:S.set.rate}).then(done,done);return}
+  setTimeout(done,1500)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function hfList(src){const t=today();let ids=[];
+  if(src==='due')ids=dueKeys().map(k=>k.split('|')[0]);
+  else{ids=Object.keys(S.items).filter(id=>BYID[id]&&S.items[id].r&&!S.items[id].k);ids.sort((a,b)=>S.items[b].r[3]-S.items[a].r[3]);if(src==='recent')ids=ids.slice(0,40);else shuf(ids)}
+  return[...new Set(ids)]}
+function openHF(){hf={src:'recent',ex:true,i:0,playing:false,step:0,list:[],tok:0};hf.list=hfList(hf.src);
+  let el=$('#hf');if(!el){el=document.createElement('section');el.id='hf';document.body.appendChild(el)}el.classList.add('open');renderHF()}
+function closeHF(){if(hf)hf.tok++;try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}try{hf.lock&&hf.lock.release()}catch(e){}hf=null;$('#hf').classList.remove('open')}
+function renderHF(){
+  const el=$('#hf');const c=hf.list.length?BYID[hf.list[hf.i]]:null;
+  el.innerHTML=`<div class="stop"><button class="x" id="hfx" aria-label="Close">×</button><div class="prog"><i style="width:${hf.list.length?100*hf.i/hf.list.length:0}%"></i></div><span class="small muted">${hf.list.length?hf.i+1:0} / ${hf.list.length}</span></div>
+   <div class="chips" style="justify-content:center;padding:4px 12px">${[['recent','Recently learned'],['due','Due today'],['all','All learned']].map(([k,l])=>`<button class="chip ${hf.src===k?'on':''}" data-src="${k}">${l}</button>`).join('')}<button class="chip ${hf.ex?'on':''}" id="hfex">Example sentences</button></div>
+   <div class="hfmain">${c?`<div class="small muted">${esc(CATS[c.c]||'')}</div>
+     <div class="hfword ko">${esc(c.ko)}</div>
+     <div class="hfline ${hf.step>=2?'on':''}">${hf.step>=2?esc(c.en):'&nbsp;'}</div>
+     ${hf.ex?`<div class="hfline ko ${hf.step>=3?'on':''}" style="font-size:20px">${hf.step>=3?esc(c.b):'&nbsp;'}</div><div class="hfline ${hf.step>=4?'on':''}">${hf.step>=4?esc(c.be):'&nbsp;'}</div>`:''}`
+     :'<p class="muted">Nothing here yet. Study some cards first.</p>'}
+     <p class="small muted" style="margin-top:18px">Keep the screen on while listening.</p></div>
+   <div class="hfctl"><button id="hfp" aria-label="Previous">⏮</button><button class="main" id="hfpl" aria-label="${hf.playing?'Pause':'Play'}">${hf.playing?'❚❚':'▶'}</button><button id="hfn" aria-label="Next">⏭</button></div>`;
+  $('#hfx').onclick=closeHF;
+  el.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{hf.src=b.dataset.src;hf.list=hfList(hf.src);hf.i=0;hf.step=0;restartHF()});
+  $('#hfex').onclick=()=>{hf.ex=!hf.ex;renderHF()};
+  $('#hfpl').onclick=()=>{hf.playing=!hf.playing;if(hf.playing){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>hf&&(hf.lock=l)).catch(()=>{})}catch(e){}runHF()}else{hf.tok++;try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}renderHF()}};
+  $('#hfn').onclick=()=>{hf.i=Math.min(hf.list.length-1,hf.i+1);hf.step=0;restartHF()};
+  $('#hfp').onclick=()=>{hf.i=Math.max(0,hf.i-1);hf.step=0;restartHF()};
+}
+function restartHF(){hf.tok++;try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}if(hf.playing)runHF();else renderHF()}
+async function runHF(){const tok=++hf.tok;const ok=()=>hf&&hf.tok===tok&&hf.playing;
+  while(ok()&&hf.i<hf.list.length){const c=BYID[hf.list[hf.i]];if(!c){hf.i++;continue}
+    hf.step=1;renderHF();await sayP(c.ko,'ko');if(!ok())return;await wait(1400);if(!ok())return;
+    hf.step=2;renderHF();await sayP(c.en,'en');if(!ok())return;await wait(700);if(!ok())return;
+    await sayP(c.ko,'ko');if(!ok())return;await wait(800);if(!ok())return;
+    if(hf.ex&&c.b){hf.step=3;renderHF();await sayP(c.b,'ko');if(!ok())return;await wait(600);if(!ok())return;hf.step=4;renderHF();await sayP(c.be,'en');if(!ok())return}
+    await wait(1500);if(!ok())return;hf.i++;hf.step=0}
+  if(ok()){hf.playing=false;hf.i=Math.max(0,hf.list.length-1);renderHF();cheer('done',['다 들었다!','You listened to them all!'])}}
+
+/* ---------- celebrations ---------- */
+const CHEERS={
+ streak:[['대박!','Awesome!'],['폼 미쳤다','Your form is on fire'],['오늘 좀 치는데?','You’re on a roll today'],['찢었다!','You crushed it'],['실화냐?','Is this for real?'],['레전드 각','Legend status'],['감 잡았다!','You’ve got the hang of it'],['클라스 보소','Look at that class']],
+ done:[['오늘 할 일 끝!','Today’s work: done!'],['퇴근각!','Time to clock out!'],['갓생 인정','Certified good life'],['수고했어요~','Good work~'],['오늘도 해냈다!','Did it again today!']],
+ solid:[['졸업 축하해!','This card graduated to Solid'],['완전 내 거','Totally mine now']],
+ known:[['이미 알지롱~','Already knew it~'],['패스!','Pass!']],
+ quizgreat:[['천재 등장','A genius appears'],['한국 사람 다 됐네','Practically Korean now'],['박수 짝짝짝','Clap clap clap']],
+ quizperfect:[['만점 실화?','A perfect score, for real?']],
+ quizok:[['나쁘지 않은데?','Not bad at all'],['점점 늘고 있어!','Getting better and better']],
+ read:[['완독!','Finished reading!'],['책벌레 인정','Certified bookworm']]};
+const CAPC=[['#ffe14d','#c8241a'],['#ff9bbd','#4a1f6b'],['#8fe7ff','#173d73'],['#c4f56f','#1f5520'],['#fff','#e0442f']];
+const MASCOT={
+ 귤이:`<svg class="mascot" viewBox="0 0 120 120"><path d="M60 22c4-10 14-14 22-12-3 8-11 13-22 12z" fill="#4c9a3c"/><path d="M58 24c0-5 1-9 4-12" stroke="#6b4a24" stroke-width="3" fill="none"/><circle cx="60" cy="68" r="40" fill="#ff9a1f"/><circle cx="60" cy="68" r="40" fill="url(#gl)"/><defs><radialGradient id="gl" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient></defs><ellipse cx="44" cy="74" rx="7" ry="4" fill="#ff6b6b" opacity=".6"/><ellipse cx="76" cy="74" rx="7" ry="4" fill="#ff6b6b" opacity=".6"/><path d="M45 62q4-6 8 0M67 62q4-6 8 0" stroke="#3a2412" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M52 78q8 9 16 0" fill="#7a2a12"/><path d="M22 58l-12-16M98 58l12-16" stroke="#ff9a1f" stroke-width="8" stroke-linecap="round"/></svg>`,
+ 떡이:`<svg class="mascot" viewBox="0 0 120 120"><path d="M18 86c0-30 18-52 42-52s42 22 42 52c0 12-18 16-42 16s-42-4-42-16z" fill="#fffaf2" stroke="#e9d8c4" stroke-width="3"/><ellipse cx="42" cy="78" rx="7" ry="4" fill="#ff9fb4"/><ellipse cx="78" cy="78" rx="7" ry="4" fill="#ff9fb4"/><circle cx="47" cy="68" r="4" fill="#3a2412"/><circle cx="73" cy="68" r="4" fill="#3a2412"/><path d="M54 78q6 6 12 0" stroke="#3a2412" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 72l-10-14M100 72l10-14" stroke="#e9d8c4" stroke-width="9" stroke-linecap="round"/><path d="M52 40q8-8 16 0" stroke="#8fcf8a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+ 구름이:`<svg class="mascot" viewBox="0 0 120 120"><circle cx="86" cy="30" r="14" fill="#ffd34d"/><path d="M28 92a20 20 0 0 1 2-40 26 26 0 0 1 50-6 20 20 0 0 1 14 46z" fill="#fff" stroke="#c9d8e8" stroke-width="3"/><circle cx="50" cy="68" r="4" fill="#2b3a55"/><circle cx="72" cy="68" r="4" fill="#2b3a55"/><ellipse cx="42" cy="77" rx="6" ry="3.5" fill="#ffb3c4"/><ellipse cx="80" cy="77" rx="6" ry="3.5" fill="#ffb3c4"/><path d="M55 76q6 7 12 0" stroke="#2b3a55" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`};
+let actx=null;
+function chime(){if(!S.set.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[[1318.5,0],[1760,.11],[2093,.22]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.5);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.55)})}catch(e){}}
+let cheerT=0;
+function cheer(kind,custom){
+  if(S.set.cheers===false)return;const pool=CHEERS[kind]||CHEERS.streak;const [ko,en]=custom||pool[Math.floor(Math.random()*pool.length)];
+  const [cf,cs]=CAPC[Math.floor(Math.random()*CAPC.length)],r=(Math.random()*10-5).toFixed(1),names=Object.keys(MASCOT),m=names[Math.floor(Math.random()*names.length)];
+  let el=$('#cheer');if(!el){el=document.createElement('div');el.id='cheer';document.body.appendChild(el);el.onclick=()=>el.classList.remove('on')}
+  const sp=['★','♥','✦','짝','✿'].map((s,i)=>`<span class="spark" style="--dx:${(i-2)*55}px;--dy:${-60-Math.random()*60}px;animation-delay:${.1+i*.06}s">${s}</span>`).join('');
+  el.style.setProperty('--cf',cf);el.style.setProperty('--cs',cs);
+  el.innerHTML=`<div style="position:relative;display:flex;flex-direction:column;align-items:center">${sp}<div class="cap" style="--r:${r}deg">${esc(ko)}</div><div class="capen">${esc(en)}</div>${MASCOT[m]}</div>`;
+  el.classList.add('on');chime();clearTimeout(cheerT);cheerT=setTimeout(()=>el.classList.remove('on'),kind==='done'||kind==='quizperfect'?2600:1800);
 }
 
 /* ---------- study ---------- */
@@ -382,6 +481,7 @@ function closeStudy(){$('#study').classList.remove('open');sess=null;try{speechS
 function renderStudy(){
   const el=$('#study');
   if(sess.i>=sess.q.length){
+    if(!sess.cheered&&sess.done){sess.cheered=1;let sk=0;for(let d=today();S.hist[String(d)];d--)sk++;setTimeout(()=>cheer('done',sk>=2&&Math.random()<.5?[`${sk}일 연속 출석!`,`${sk} days in a row!`]:null),200)}
     el.innerHTML=`<div class="stop"><button class="x" id="sx" aria-label="Close">×</button></div><div class="sbody"><div class="done"><b class="ko">잘했어요!</b><p>${sess.done} cards done.</p><div style="display:grid;gap:8px"><button class="btn red" data-more="5">Keep going: 5 more new</button><button class="btn ghost" id="fin">Back to today</button></div>${sess.undo?'<button class="btn ghost" id="un" style="margin-top:8px">Undo last answer</button>':''}</div></div>`;
     $('#sx').onclick=closeStudy;$('#fin').onclick=closeStudy;el.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>learnMore(+b.dataset.more));if($('#un'))$('#un').onclick=undo;return;
   }
@@ -395,19 +495,36 @@ function renderStudy(){
   const body=sess.shown?backHtml(c):front+hint;
   el.innerHTML=`
    <div class="stop"><button class="x" id="sx" aria-label="End session">×</button><div class="prog"><i style="width:${p}%"></i></div><span class="small muted">${left} left</span>${sess.undo?'<button class="chip" id="un">Undo</button>':''}</div>
-   <div class="sbody"><div class="card">${tagsHtml(c,dir,isNew)}${body}</div>
+   <div class="sbody"><div class="card ${sess.shown?'flipin':''}" id="fc">${sess.shown?'<span class="stamp again">다시</span><span class="stamp good">좋음</span>':''}${tagsHtml(c,dir,isNew)}${body}</div>${sess.shown?'<p class="swipehint">Swipe ← again · good →</p>':'<p class="swipehint">Tap the card to flip</p>'}
    ${sess.shown?`<div class="row ask"><button class="btn ghost" id="ask">Ask Claude</button>${isNew&&dir==='r'?'<button class="btn ghost" id="know">Already know</button>':''}</div>`:''}</div>
    ${sess.shown?`<div class="grades">${[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([g,l])=>{const n=sched(cur,g,Date.now());return`<button class="g${g}" data-g="${g}">${l}<small>${g===1?'soon':fmtD(n[2]-today())}</small></button>`}).join('')}</div>`
    :`<div class="foot"><button class="btn" id="show">Show answer</button><div class="row">${sess.hint?'':`<button class="btn ghost" id="hint">${dir==='r'?'Examples':'Hint'}</button>`}${isNew&&dir==='r'?'<button class="btn ghost" id="know">Already know</button>':''}</div></div>`}`;
   $('#sx').onclick=closeStudy;if($('#un'))$('#un').onclick=undo;
   if($('#know'))$('#know').onclick=()=>markKnown(id);
+  attachCard(sess.shown);
   if(sess.shown){el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>answer(+b.dataset.g));$('#ask').onclick=()=>openChat(cardContext(c,dir),c.ko,starters(c));if(S.set.autoplay)speak(c.ko)}
   else{$('#show').onclick=()=>{sess.shown=true;renderStudy()};if($('#hint'))$('#hint').onclick=()=>{sess.hint=true;renderStudy()};if(S.set.autoplay&&dir==='r')speak(c.ko)}
   el.querySelector('.sbody').scrollTop=0;
 }
+function attachCard(shown){
+  const fc=$('#fc');if(!fc)return;
+  if(!shown){fc.onclick=e=>{if(e.target.closest('button'))return;sess.shown=true;renderStudy()};return}
+  fc.style.touchAction='pan-y';let st=null;
+  const stamps=fc.querySelectorAll('.stamp');
+  fc.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;st={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false}});
+  fc.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+    if(!st.drag){if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.2){st.drag=true;fc.classList.add('dragging');try{fc.setPointerCapture(e.pointerId)}catch(_){}}else return}
+    fc.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;stamps[0].style.opacity=Math.min(1,Math.max(0,-dx/90));stamps[1].style.opacity=Math.min(1,Math.max(0,dx/90))});
+  const end=e=>{if(!st)return;const dx=e.clientX-st.x,was=st.drag;st=null;fc.classList.remove('dragging');if(!was)return;
+    if(Math.abs(dx)>95){fc.classList.add('fly');fc.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx>0?25:-25}deg)`;fc.style.opacity='0';setTimeout(()=>answer(dx>0?3:1),230)}
+    else{fc.style.transform='';stamps.forEach(s=>s.style.opacity=0)}};
+  fc.addEventListener('pointerup',end);fc.addEventListener('pointercancel',e=>{st=null;fc.classList.remove('dragging');fc.style.transform='';stamps.forEach(s=>s.style.opacity=0)});
+}
 function answer(g){
   const key=sess.q[sess.i],[id,dir]=key.split('|');const it=S.items[id]??={};const prev=it[dir]?[...it[dir]]:null;
   it[dir]=sched(prev,g,Date.now());
+  sess.run=g>=3?(sess.run||0)+1:0;const nowS=it[dir][0];
+  if(prev&&prev[0]<21&&nowS>=21)setTimeout(()=>cheer('solid'),250);else if(sess.run&&sess.run%7===0)setTimeout(()=>cheer('streak'),250);
   const wasAdd=!prev&&dir==='r'&&(S.day.add||[]).includes(id);
   if(!prev&&!wasAdd){if(dir==='r')S.day.n++;else S.day.p++}
   const tk=String(today());S.hist[tk]=(S.hist[tk]||0)+1;
@@ -416,7 +533,7 @@ function answer(g){
   sess.i++;sess.done++;sess.shown=false;sess.hint=false;
   markItem(id);markSettings();renderStudy();
 }
-function markKnown(id){
+function markKnown(id){setTimeout(()=>cheer('known'),150);
   const it=S.items[id]??={};it.k=1;sess.undo={id,dir:'r',prev:null,i:sess.i,ins:-1,known:true};
   sess.q.splice(sess.i,1);
   const extra=newCands().find(x=>!sess.q.includes(x+'|r'));
@@ -608,7 +725,7 @@ function renderOQ(){
 function answerOQ(ok,extra){const q=oq.qs[oq.i];oq.state={ok,...extra};oq.res[oq.i]={ok,partial:!!extra.partial,id:q.id};
   if(q.type==='trans'&&extra.self!=null){oq.i++;oq.state=null;renderOQ();window.scrollTo(0,0);return}renderOQ()}
 function renderOQDone(){
-  if(!oq.saved){oq.saved=1;const score=oq.res.reduce((a,r)=>a+(r.ok?1:r.partial?.5:0),0);oq.score=score;
+  if(!oq.saved){oq.saved=1;const score=oq.res.reduce((a,r)=>a+(r.ok?1:r.partial?.5:0),0);oq.score=score;const fr=score/oq.qs.length;setTimeout(()=>cheer(fr===1?'quizperfect':fr>=.8?'quizgreat':fr>=.5?'quizok':'quizok'),250);
     S.quiz.push({at:Date.now(),score:Math.round(score*10)/10,max:oq.qs.length});
     const t=today();oq.missed=[...new Set(oq.res.filter(r=>r&&!r.ok&&r.id).map(r=>r.id))];
     for(const id of oq.missed){const it=S.items[id];if(it&&it.r&&it.r[2]>t+1){it.r[2]=t+1;markItem(id)}}markSettings()}
@@ -661,6 +778,8 @@ function renderSettings(){
   $('#view').innerHTML=`<h1>Settings</h1>
    <div class="set"><label>New cards per day<br><span class="small muted">Recall-in-Korean cards follow the same limit</span></label><div class="step"><button id="nm" aria-label="Fewer">−</button><output id="nv">${s.newPerDay}</output><button id="np" aria-label="More">+</button></div></div>
    <div class="set"><label>Review strictness<br><span class="small muted">Higher means more frequent reviews</span></label><select id="ret" style="min-height:44px;border-radius:10px;padding:0 8px;background:var(--soft);border:0">${[[0.85,'Relaxed'],[0.9,'Balanced'],[0.95,'Strict']].map(([v,l])=>`<option value="${v}" ${s.ret==v?'selected':''}>${l}</option>`).join('')}</select></div>
+   <div class="set"><label>Celebration pop-ups</label><button class="switch ${s.cheers!==false?'on':''}" id="chs" role="switch" aria-label="Celebration pop-ups"></button></div>
+   <div class="set"><label>Sound effects</label><button class="switch ${s.sound?'on':''}" id="snd" role="switch" aria-label="Sound effects"></button></div>
    <div class="set"><label>Play audio automatically</label><button class="switch ${s.autoplay?'on':''}" id="ap" role="switch" aria-checked="${s.autoplay}" aria-label="Autoplay audio"></button></div>
    <div class="set"><label>Speech speed</label><div class="step"><button id="rm" aria-label="Slower">−</button><output>${s.rate.toFixed(2)}</output><button id="rp" aria-label="Faster">+</button></div></div>
    <h2>Focus on themes</h2><p class="small muted" style="margin-top:-4px">New cards come from these themes. Leave all off to mix everything.</p>
@@ -671,6 +790,7 @@ function renderSettings(){
   const up=()=>{markSettings();renderSettings()};
   $('#nm').onclick=()=>{s.newPerDay=Math.max(0,s.newPerDay-5);up()};$('#np').onclick=()=>{s.newPerDay=Math.min(60,s.newPerDay+5);up()};
   $('#ret').onchange=e=>{s.ret=+e.target.value;markSettings()};
+  $('#chs').onclick=()=>{s.cheers=s.cheers===false;up();if(s.cheers)cheer('streak')};$('#snd').onclick=()=>{s.sound=!s.sound;up();chime()};
   $('#ap').onclick=()=>{s.autoplay=!s.autoplay;up()};
   $('#rm').onclick=()=>{s.rate=Math.max(0.5,+(s.rate-0.1).toFixed(2));up()};$('#rp').onclick=()=>{s.rate=Math.min(1.3,+(s.rate+0.1).toFixed(2));up();speak('천천히 말씀해 주세요.')};
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;s.focus=s.focus.includes(k)?s.focus.filter(x=>x!==k):[...s.focus,k];buildOrder();up()});
@@ -739,7 +859,7 @@ function renderStory(){
   $('#en').onclick=()=>{showEn=!showEn;renderStory()};
   $('#pl').onclick=()=>speak(s.s.map(x=>x.ko).join(' '));
   document.querySelectorAll('.tok').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');openWord(s,+b.dataset.si,+b.dataset.ti)});
-  $('#done').onclick=()=>{if(!S.read[s.id]){S.read[s.id]=Date.now();markSettings()}renderStory()};
+  $('#done').onclick=()=>{if(!S.read[s.id]){S.read[s.id]=Date.now();markSettings();setTimeout(()=>cheer('read'),150)}renderStory()};
   if($('#nx'))$('#nx').onclick=()=>{story=nx.id;openEn=new Set();renderStory();window.scrollTo(0,0)};
   $('#sa').onclick=()=>openChat(`${LEARNER}\n\nHe is reading ${s.ser?`a chapter of a graded Korean novella series set on 마음별, a world where each town's weather follows its residents' shared feelings (level ${s.lv} of 4)`:`this short graded story (level ${s.lv} of 4)`}, titled "${s.t}":\n${s.s.map(x=>(x.sp?x.sp+': ':'')+x.ko+'  ('+x.en+')').join('\n')}`,s.t,['Explain the grammar in this story','Which expressions are most useful?','Ask me questions about the story in Korean']);
 }
