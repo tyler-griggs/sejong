@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b4f86"/><stop offset="1" stop-color="#1c3560"/>
+    </linearGradient>
+    <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8443a"/><stop offset="1" stop-color="#a92b23"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="#ffe2c4"/><stop offset="1" stop-color="#f3c39a"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <!-- sun and five peaks (일월오봉도 nod) -->
+  <circle cx="256" cy="232" r="168" fill="#f4e2b8" opacity=".16"/>
+  <path d="M0 400 L70 318 L130 372 L196 292 L256 360 L316 292 L382 372 L442 318 L512 400 V512 H0Z" fill="#2f7a5a" opacity=".55"/>
+  <!-- robe / shoulders -->
+  <path d="M86 512 C92 420 150 382 256 380 C362 382 420 420 426 512Z" fill="url(#robe)"/>
+  <!-- collar -->
+  <path d="M206 384 L256 446 L306 384 L292 380 L256 424 L220 380Z" fill="#f6efe3"/>
+  <path d="M220 380 L256 424 L292 380 L278 378 L256 404 L234 378Z" fill="#7a1d17"/>
+  <!-- gold dragon badge -->
+  <circle cx="176" cy="460" r="30" fill="#e7b74a"/>
+  <circle cx="176" cy="460" r="22" fill="none" stroke="#a9781c" stroke-width="4"/>
+  <path d="M162 462 q8-14 16-4 q8 10 16-4" fill="none" stroke="#a9781c" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="336" cy="460" r="30" fill="#e7b74a"/>
+  <circle cx="336" cy="460" r="22" fill="none" stroke="#a9781c" stroke-width="4"/>
+  <path d="M322 462 q8-14 16-4 q8 10 16-4" fill="none" stroke="#a9781c" stroke-width="4" stroke-linecap="round"/>
+  <!-- neck -->
+  <rect x="232" y="338" width="48" height="50" rx="16" fill="#eab78f"/>
+  <!-- ears -->
+  <ellipse cx="166" cy="262" rx="20" ry="26" fill="#f0bd93"/>
+  <ellipse cx="346" cy="262" rx="20" ry="26" fill="#f0bd93"/>
+  <!-- face -->
+  <ellipse cx="256" cy="262" rx="92" ry="98" fill="url(#face)"/>
+  <!-- crown 익선관: rounded cap + two raised back wings -->
+  <path d="M150 128 C138 86 160 66 184 82 C190 96 190 116 184 132Z" fill="#1d1d22"/>
+  <path d="M362 128 C374 86 352 66 328 82 C322 96 322 116 328 132Z" fill="#1d1d22"/>
+  <path d="M168 196 C164 120 206 92 256 92 C306 92 348 120 344 196 C312 182 200 182 168 196Z" fill="#26262c"/>
+  <path d="M164 198 C204 180 308 180 348 198 L346 214 C306 198 206 198 166 214Z" fill="#111114"/>
+  <path d="M214 112 C226 104 240 100 256 100" fill="none" stroke="#4a4a55" stroke-width="6" stroke-linecap="round"/>
+  <!-- eyebrows -->
+  <path d="M206 236 q18-12 36-2" fill="none" stroke="#3a2a22" stroke-width="7" stroke-linecap="round"/>
+  <path d="M270 234 q18-10 36 2" fill="none" stroke="#3a2a22" stroke-width="7" stroke-linecap="round"/>
+  <!-- smiling eyes -->
+  <path d="M210 262 q14-12 28 0" fill="none" stroke="#2b1d17" stroke-width="7" stroke-linecap="round"/>
+  <path d="M274 262 q14-12 28 0" fill="none" stroke="#2b1d17" stroke-width="7" stroke-linecap="round"/>
+  <!-- cheeks -->
+  <ellipse cx="204" cy="294" rx="18" ry="11" fill="#f19a8a" opacity=".55"/>
+  <ellipse cx="308" cy="294" rx="18" ry="11" fill="#f19a8a" opacity=".55"/>
+  <!-- nose -->
+  <path d="M256 272 q-6 18 4 22" fill="none" stroke="#d99a72" stroke-width="5" stroke-linecap="round"/>
+  <!-- moustache and smile -->
+  <path d="M256 312 c-14 -8 -34 -4 -44 8 c14 -2 30 0 44 -4 c14 4 30 2 44 4 c-10 -12 -30 -16 -44 -8Z" fill="#2b1d17"/>
+  <path d="M236 326 q20 16 40 0" fill="none" stroke="#9b3b2e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M248 346 q8 22 16 0Z" fill="#2b1d17"/>
+</svg>
