@@ -199,6 +199,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
+const APP_VERSION='Nov 30 · stories + update check';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -518,6 +519,7 @@ function renderSettings(){
    <h2>Focus on themes</h2><p class="small muted" style="margin-top:-4px">New cards come from these themes. Leave all off to mix everything.</p>
    <div class="chips">${cats.map(k=>`<button class="chip ${s.focus.includes(k)?'on':''}" data-c="${k}">${esc(CATS[k])}</button>`).join('')}</div>
    <h2>Move progress between versions</h2><p class="small muted" style="margin-top:-4px">${IN_CLAUDE?'Use this to carry progress to and from the offline app.':'Use this to carry progress to and from the Claude version.'} Pasting merges: for each card the most recent review wins.</p><div class="row"><button class="btn ghost" id="cp">Copy progress</button><button class="btn ghost" id="pp">Paste progress</button></div>
+   <h2>App version</h2><div class="set" style="border:0;padding-top:0"><label>${esc(APP_VERSION)}<br><span class="small muted" id="upst">${IN_CLAUDE?'The Claude version updates when you reload.':'Updates download when you open the app online.'}</span></label>${IN_CLAUDE?'':'<button class="btn ghost" id="upd" style="width:auto">Check for updates</button>'}</div>
    <div style="margin-top:28px"><button class="btn ghost" id="rs" style="color:var(--red)">Reset all progress</button></div>`;
   const up=()=>{markSettings();renderSettings()};
   $('#nm').onclick=()=>{s.newPerDay=Math.max(0,s.newPerDay-5);up()};$('#np').onclick=()=>{s.newPerDay=Math.min(60,s.newPerDay+5);up()};
@@ -525,6 +527,7 @@ function renderSettings(){
   $('#ap').onclick=()=>{s.autoplay=!s.autoplay;up()};
   $('#rm').onclick=()=>{s.rate=Math.max(0.5,+(s.rate-0.1).toFixed(2));up()};$('#rp').onclick=()=>{s.rate=Math.min(1.3,+(s.rate+0.1).toFixed(2));up();speak('천천히 말씀해 주세요.')};
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;s.focus=s.focus.includes(k)?s.focus.filter(x=>x!==k):[...s.focus,k];buildOrder();up()});
+  if($('#upd'))$('#upd').onclick=checkUpdate;
   $('#cp').onclick=copyProgress;$('#pp').onclick=pasteProgress;
   $('#rs').onclick=()=>sheet(`<div class="phead"><b>Reset all progress?</b><button class="x" data-close aria-label="Close">×</button></div><div class="pbody"><p>This clears every review, streak and quiz. It can’t be undone.</p><div style="display:grid;gap:8px"><button class="btn red" id="rsy">Reset everything</button><button class="btn ghost" data-close>Cancel</button></div></div>`)||($('#rsy').onclick=()=>{S.items={};S.hist={};S.quiz=[];S.pri=[];S.day={d:today(),n:0,p:0};for(let i=0;i<NSH;i++)touch('s'+i);markSettings();buildOrder();closeSheet();toast('Progress reset.');renderSettings()});
 }
@@ -622,7 +625,23 @@ fetch('cards.json').then(r=>r.json()).then(list=>{CARDS=list;BYID=Object.fromEnt
     if(d&&u){uid=await u.id();if(uid){db=d;if(CARDS.length)render();try{await pull()}catch(e){}if(CARDS.length){buildOrder();if(!sess)render()}}}
   }catch(e){}
 })();
-if(!IN_CLAUDE&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+let updating=false;
+async function checkUpdate(){
+  const st=$('#upst');const say=t=>{if(st)st.textContent=t};
+  if(!navigator.onLine){say('You’re offline. Connect to the internet to check.');return}
+  say('Checking…');
+  try{const r=await navigator.serviceWorker.getRegistration();if(!r){say('Updates aren’t available in this browser.');return}
+    updating=true;await r.update();
+    setTimeout(()=>{if(updating){updating=false;say('You’re up to date.')}},6000);
+  }catch(e){updating=false;say('Couldn’t check right now. Try again in a bit.')}
+}
+if(!IN_CLAUDE&&'serviceWorker' in navigator){
+  const had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had&&!updating)return;
+    if(sess&&!updating){toast('An update is ready. It’ll load next time you open the app.');return}
+    toast('Updated! Reloading…');setTimeout(()=>location.reload(),700)});
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else if(!sess&&CARDS.length)render()});
 }
 </script>
