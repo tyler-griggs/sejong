@@ -1,0 +1,58 @@
+#family|Family & people
+가족|family|우리 가족 다 모였다.|Our whole family is here.|가족분들 다 잘 지내세요?|Is your whole family doing well?|
+부모님|parents|부모님 잘 계셔?|Are your parents doing well?|부모님께 안부 전해 주세요.|Please give my regards to your parents.|
+장인어른|father-in-law (wife's father)|장인어른이 좋아하실까?|Will your dad like it?|장인어른, 건강하시죠?|Father, you're in good health, right?|Many sons-in-law address him as 아버님 in person.
+장모님|mother-in-law (wife's mother)|장모님 생신이 언제야?|When is your mom's birthday?|장모님, 음식 정말 맛있어요.|Mother, the food is really delicious.|Many sons-in-law address her as 어머님 in person.
+아버님|father (respectful; father-in-law)|아버님 오늘 오셔?|Is your dad coming today?|아버님, 이거 드셔 보세요.|Father, please try this.|
+어머님|mother (respectful; mother-in-law)|어머님한테 전화 드렸어?|Did you call your mom?|어머님, 제가 도와드릴게요.|Mother, I'll help you.|
+처제|wife's younger sister|처제 언제 와?|When is your sister coming?|처제, 잘 지냈어요?|Have you been well? (to wife's younger sister)|
+처형|wife's older sister|처형한테 물어볼까?|Should we ask your older sister?|처형, 오랜만이에요.|Long time no see. (to wife's older sister)|
+처남|wife's brother|처남이랑 술 한잔했어.|I had a drink with your brother.|처남, 요즘 바빠요?|Are you busy these days? (to wife's brother)|
+사위|son-in-law|나 좋은 사위지?|I'm a good son-in-law, right?|사위가 최고라고 하셨어요.|They said their son-in-law is the best.|
+아내|wife|아내가 요리를 잘해요.|My wife is a good cook.|제 아내가 그렇게 말했어요.|My wife said so.|와이프 and 집사람 are also common.
+남편|husband|남편이 한국 사람이야?|Is your husband Korean?|남편분은 뭐 하세요?|What does your husband do?|
+여보|honey (between spouses)|여보, 어디야?|Honey, where are you?|여보, 저녁 뭐 먹어요?|Honey, what are we having for dinner?|자기야 is another common term of endearment.
+아이|child|아이가 몇 살이에요?|How old is the child?|아이들이 정말 귀여워요.|The kids are really cute.|애 is the casual short form.
+아기|baby|아기가 자고 있어.|The baby is sleeping.|아기가 정말 예쁘네요.|The baby is so pretty.|
+아들|son|아들이 벌써 대학생이야.|The son is already in college.|아드님이 몇 살이에요?|How old is your son?|Honorific: 아드님.
+딸|daughter|딸이 아빠를 닮았네.|The daughter looks like her dad.|따님이 참 예쁘세요.|Your daughter is very pretty.|Honorific: 따님.
+형제|siblings; brothers|형제가 몇 명이야?|How many siblings do you have?|형제가 어떻게 되세요?|What siblings do you have?|
+언니|older sister (said by a woman)|언니랑 쇼핑 갔어.|I went shopping with my older sister.|언니분이 결혼하셨어요?|Is your older sister married?|
+누나|older sister (said by a man)|누나가 미국에 살아.|My older sister lives in the US.|누나가 한 명 있어요.|I have one older sister.|
+오빠|older brother (said by a woman)|오빠가 운전해 줬어.|My older brother drove me.|오빠분은 뭐 하세요?|What does your older brother do?|
+형|older brother (said by a man)|형이랑 축구했어.|I played soccer with my older brother.|형이 두 명 있어요.|I have two older brothers.|
+동생|younger sibling|동생이 몇 살이야?|How old is your younger sibling?|여동생이 하나 있어요.|I have a younger sister.|여동생 = younger sister, 남동생 = younger brother.
+할머니|grandmother|할머니 댁에 가자.|Let's go to Grandma's.|할머니, 건강하세요.|Grandma, stay healthy.|
+할아버지|grandfather|할아버지가 옛날 얘기 해 주셨어.|Grandpa told old stories.|할아버지, 진지 드세요.|Grandpa, please eat.|
+조카|niece; nephew|조카가 벌써 걸어.|My nephew is already walking.|조카 선물 사 왔어요.|I bought a present for my niece/nephew.|
+친척|relatives|친척들 다 와?|Are all the relatives coming?|친척분들이 많으시네요.|You have a lot of relatives.|
+친구|friend|친구 만나러 가.|I'm going to meet a friend.|친구분이세요?|Is this your friend?|
+사람|person|사람이 너무 많다.|There are too many people.|좋은 사람 같아요.|He seems like a good person.|Honorific counter: 분 (몇 분이세요? = How many people?).
+남자|man|그 남자 누구야?|Who's that guy?|남자 친구 있어요?|Do you have a boyfriend?|
+여자|woman|여자 친구랑 왔어.|I came with my girlfriend.|여자분이 찾으세요.|A woman is looking for you.|
+어른|adult; elder|어른들 앞에서는 조심하자.|Let's be careful in front of the elders.|어른들께 인사드려요.|I'll greet the elders.|
+나이|age|나이가 어떻게 돼?|How old are you?|나이가 어떻게 되세요?|May I ask your age?|Honorific: 연세 (연세가 어떻게 되세요?).
+이름|name|이름이 뭐야?|What's your name?|성함이 어떻게 되세요?|May I ask your name?|Honorific: 성함.
+생일|birthday|생일 축하해!|Happy birthday!|생신 축하드려요.|Happy birthday. (to an elder)|Honorific: 생신.
+결혼하다|to get married|우리 결혼한 지 2년 됐어.|We've been married two years.|결혼 축하드려요.|Congratulations on your wedding.|
+결혼식|wedding|결혼식 언제야?|When's the wedding?|결혼식에 가실 거예요?|Are you going to the wedding?|
+닮다|to resemble|너 엄마 닮았다.|You look like your mom.|아버님을 많이 닮으셨네요.|You really take after your father.|
+키우다|to raise; grow|강아지 키우고 싶다.|I want to raise a puppy.|아이 키우기 힘드시죠?|Raising kids must be hard, right?|
+돌보다|to look after|내가 애 돌볼게.|I'll look after the kid.|어머님을 잘 돌봐 드릴게요.|I'll take good care of Mother.|
+모이다|to gather|명절에 다 모여.|Everyone gathers on holidays.|가족들이 다 모였네요.|The whole family has gathered.|
+만나다|to meet|내일 만날까?|Shall we meet tomorrow?|만나서 반가워요.|Nice to meet you.|
+보고 싶다|to miss (someone)|보고 싶어.|I miss you.|다들 보고 싶어요.|I miss everyone.|Literally "want to see".
+사랑하다|to love|사랑해.|I love you.|사랑합니다.|I love you. (formal)|
+좋아하다|to like|나 이거 좋아해.|I like this.|뭐 좋아하세요?|What do you like?|
+싫어하다|to dislike|오이 싫어해.|I don't like cucumber.|싫어하시는 음식 있어요?|Is there a food you dislike?|
+싸우다|to fight, argue|우리 어제 싸웠어.|We fought yesterday.|싸우지 마세요.|Please don't fight.|
+화해하다|to make up|벌써 화해했어.|We already made up.|빨리 화해하세요.|Make up soon.|
+연락하다|to contact|나중에 연락할게.|I'll get in touch later.|도착하면 연락드릴게요.|I'll contact you when I arrive.|연락드리다 is the humble form.
+전화하다|to call|이따 전화할게.|I'll call you later.|어머님께 전화드렸어요.|I called Mother.|
+인사하다|to greet|할머니께 인사드리러 가자.|Let's go say hi to Grandma.|인사드리러 왔어요.|I came to pay my respects.|
+명절|traditional holiday|명절에 시골 가?|Going to the countryside for the holiday?|명절 잘 보내세요.|Have a good holiday.|
+설날|Lunar New Year|설날에 세배하자.|Let's do the New Year's bow.|설날에 떡국 드셨어요?|Did you eat rice-cake soup for Lunar New Year?|
+추석|Chuseok (harvest holiday)|추석에 송편 만들자.|Let's make songpyeon for Chuseok.|추석 잘 보내셨어요?|Did you have a good Chuseok?|
+세배|New Year's bow|세배하고 세뱃돈 받았어.|I bowed and got New Year's money.|세배 받으세요.|Please accept my New Year's bow.|
+선물|gift|선물 뭐 살까?|What gift should I buy?|작은 선물이에요.|It's a small gift.|
+용돈|allowance; pocket money|부모님 용돈 드렸어.|I gave my parents some money.|용돈 좀 드리고 싶어요.|I'd like to give you some spending money.|Adult children often give 용돈 to parents.

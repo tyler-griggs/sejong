@@ -1,0 +1,52 @@
+#shop|Shopping, money & clothes
+돈|money|돈 다 썼어.|I spent all my money.|돈은 제가 낼게요.|I'll pay.|
+가격|price|가격이 얼마야?|What's the price?|가격이 괜찮네요.|The price is reasonable.|
+얼마|how much|이거 얼마야?|How much is this?|이거 얼마예요?|How much is this?|
+비싸다|(be) expensive|너무 비싸.|It's too expensive.|좀 비싸네요.|It's a bit pricey.|
+싸다|(be) cheap|여기 진짜 싸다.|It's really cheap here.|생각보다 싸요.|It's cheaper than I thought.|
+사다|to buy|뭐 사 줄까?|What should I buy you?|제가 사 드릴게요.|I'll buy it for you.|사 주다 = to buy for someone (often = to treat).
+팔다|to sell|그거 어디서 팔아?|Where do they sell that?|여기서 파세요?|Do you sell it here?|ㄹ-irregular: 파세요.
+쓰다|to spend; to use|돈 너무 많이 썼다.|I spent too much money.|이거 써 보세요.|Try using this.|
+내다|to pay; to hand in|이번엔 내가 낼게.|I'll pay this time.|제가 낼게요.|I'll pay.|
+카드|card (credit/debit)|카드 돼요?|Do you take cards?|카드로 할게요.|I'll pay by card.|
+현금|cash|현금 있어?|Do you have cash?|현금으로 계산할게요.|I'll pay in cash.|
+영수증|receipt|영수증 버려도 돼?|Can I toss the receipt?|영수증 주세요.|Receipt, please.|
+할인|discount|지금 50% 할인이래.|They say it's 50% off now.|할인 돼요?|Is there a discount?|세일 is also common.
+교환하다|to exchange|사이즈 교환하고 싶어.|I want to exchange the size.|교환 가능해요?|Can I exchange it?|
+환불하다|to refund|환불받았어.|I got a refund.|환불해 주세요.|Please give me a refund.|
+가게|store, shop|저 가게 들어가 보자.|Let's go into that shop.|이 가게 오래됐어요?|Has this shop been here long?|
+마트|supermarket|마트 가서 장 보자.|Let's go to the mart for groceries.|마트에 다녀올게요.|I'll go to the supermarket.|장 보다 = to go grocery shopping.
+편의점|convenience store|편의점 다녀올게.|I'll run to the convenience store.|편의점에서 사 왔어요.|I bought it at the convenience store.|
+시장|market|시장 구경하자.|Let's look around the market.|시장이 활기차네요.|The market is lively.|
+백화점|department store|백화점 세일한대.|The department store is having a sale.|백화점에서 샀어요.|I bought it at the department store.|
+장보다|to grocery shop|퇴근하고 장보자.|Let's do groceries after work.|장보러 같이 가실래요?|Would you like to go grocery shopping together?|
+고르다|to choose, pick|네가 골라.|You choose.|하나 골라 보세요.|Please pick one.|르-irregular: 골라요.
+구경하다|to look around, browse|그냥 구경하는 중이야.|I'm just looking.|그냥 구경할게요.|I'm just browsing.|
+입어 보다|to try on (clothes)|이거 입어 봐, 잘 어울릴 것 같아.|Try this on, I think it'll suit you.|입어 봐도 돼요?|Can I try it on?|
+어울리다|to suit, look good on|너한테 잘 어울려.|It looks good on you.|정말 잘 어울리세요.|It really suits you.|
+사이즈|size|사이즈 맞아?|Does the size fit?|한 사이즈 큰 거 있어요?|Do you have one size bigger?|
+옷|clothes|옷 뭐 입을까?|What should I wear?|옷이 예쁘네요.|Your outfit is pretty.|
+입다|to wear (clothes)|따뜻하게 입어.|Dress warmly.|두껍게 입으세요.|Wear thick clothes.|입다 for clothes, 신다 for shoes/socks, 쓰다 for hats/glasses.
+벗다|to take off|신발 벗고 편하게 있어.|Take off your shoes and relax.|코트 벗으세요.|Please take off your coat.|
+신다|to wear (shoes, socks)|발 시리지? 양말 신어.|Cold feet? Put on some socks.|슬리퍼 신으세요.|Please wear slippers.|
+신발|shoes|신발 새로 샀어?|Did you buy new shoes?|신발이 편해 보여요.|The shoes look comfortable.|
+양말|socks|양말 짝짝이야.|Your socks don't match.|양말 선물로 드릴게요.|I'll give you socks as a present.|
+바지|pants|바지가 좀 길어.|The pants are a bit long.|바지 줄여야 해요.|I need to get the pants shortened.|
+치마|skirt|그 치마 예쁘다.|That skirt is pretty.|치마가 잘 어울려요.|The skirt suits you.|
+셔츠|shirt|셔츠 다려 줄게.|I'll iron your shirt.|셔츠 색깔이 좋네요.|The shirt color is nice.|
+티셔츠|T-shirt|티셔츠 하나 사자.|Let's buy a T-shirt.|티셔츠 편해요.|T-shirts are comfortable.|
+코트|coat|코트 입고 가.|Wear your coat.|코트가 따뜻해 보여요.|Your coat looks warm.|
+패딩|puffer jacket|패딩 꺼낼 때 됐다.|Time to take out the puffer jacket.|패딩 입으셔야 돼요.|You should wear a puffer.|
+모자|hat|햇빛 세니까 모자 써.|The sun is strong, so wear a hat.|모자가 멋있네요.|Nice hat.|
+가방|bag|가방 들어 줄게.|I'll carry your bag.|가방 들어 드릴게요.|I'll carry your bag for you.|
+지갑|wallet|지갑 놓고 왔어.|I left my wallet.|지갑 잃어버렸어요.|I lost my wallet.|
+선글라스|sunglasses|선글라스 챙겼어?|Did you bring sunglasses?|선글라스 쓰세요.|Wear sunglasses.|
+반지|ring|결혼반지 어디 뒀어?|Where'd you put your wedding ring?|반지 예쁘네요.|Your ring is pretty.|
+목도리|scarf|추우니까 목도리 해.|It's cold, so wear a scarf.|목도리 하세요, 추워요.|Wear a scarf, it's cold.|
+장갑|gloves|장갑 끼고 가.|Wear gloves.|장갑 끼세요.|Put on gloves.|끼다 = to put on (gloves, rings).
+화장품|cosmetics|화장품 사러 가자.|Let's go buy cosmetics.|한국 화장품 유명하죠.|Korean cosmetics are famous.|
+택배|parcel delivery|택배 왔어.|A package came.|택배 보내 드릴게요.|I'll send it to you by courier.|
+주문|order|온라인으로 주문했어.|I ordered it online.|주문하신 거 왔어요.|What you ordered has arrived.|
+은행|bank|은행 들렀다 갈게.|I'll stop by the bank.|은행 몇 시에 닫아요?|What time does the bank close?|
+아끼다|to save; to cherish|우리 돈 좀 아끼자.|Let's save some money.|아껴 쓰세요.|Use it sparingly.|Also "to treasure": 아끼는 물건 = a cherished item.
+모으다|to collect; to save up|돈 모으는 중이야.|I'm saving money.|여행 가려고 모으고 있어요.|I'm saving up to travel.|

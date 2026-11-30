@@ -1,0 +1,116 @@
+#food|Food & cooking
+밥|cooked rice; a meal|밥 먹었어?|Did you eat?|진지 드셨어요?|Have you eaten? (to an elder)|"밥 먹었어?" works like "how are you?". For elders, 밥 → 진지 and 먹다 → 드시다.
+반찬|side dishes|반찬 뭐 있어?|What side dishes are there?|반찬이 정말 맛있어요.|The side dishes are really good.|
+국|soup (thin, served with rice)|국이 좀 짜다.|The soup is a bit salty.|국 더 드릴까요?|Shall I give you more soup?|
+찌개|stew (thicker, shared)|오늘 저녁은 김치찌개 어때?|How about kimchi stew for dinner?|어머님 된장찌개가 최고예요.|Your doenjang stew is the best, Mother.|
+고기|meat|고기 좀 더 구울까?|Should I grill more meat?|고기 좋아하세요?|Do you like meat?|
+돼지고기|pork|돼지고기 사 왔어.|I bought pork.|돼지고기 넣을까요?|Shall I put in pork?|
+소고기|beef|소고기는 너무 비싸.|Beef is too expensive.|소고기 미역국 끓였어요.|I made beef seaweed soup.|
+닭고기|chicken (meat)|닭고기로 할까?|Shall we do chicken?|닭고기 괜찮으세요?|Is chicken okay for you?|For the dish, people usually say 치킨 (fried chicken) or 닭 (the bird).
+생선|fish (as food)|생선 구워 먹자.|Let's grill some fish.|생선 좋아하세요?|Do you like fish?|물고기 is a live fish; 생선 is fish as food.
+해산물|seafood|해산물 먹고 싶다.|I want seafood.|해산물 알레르기 있으세요?|Do you have a seafood allergy?|
+새우|shrimp|새우 껍질 까 줄게.|I'll peel the shrimp for you.|새우가 아주 신선해요.|The shrimp are very fresh.|
+계란|egg|계란 몇 개 남았어?|How many eggs are left?|계란말이 해 드릴게요.|I'll make you a rolled omelet.|달걀 means the same; 계란 is more common in speech.
+야채|vegetables|야채도 좀 먹자.|Let's eat some vegetables too.|야채가 싱싱하네요.|The vegetables are fresh.|채소 is the more standard word; 야채 is very common in speech.
+과일|fruit|과일 깎아 줄까?|Want me to cut some fruit?|과일 좀 드세요.|Please have some fruit.|Korean hosts often peel and slice fruit for guests after a meal.
+사과|apple|사과 하나 먹을래?|Want an apple?|사과가 달아요.|The apples are sweet.|Also means "apology" (사과하다 = to apologize).
+배|pear (Korean)|배 진짜 크다.|This pear is huge.|배가 시원하고 맛있어요.|The pear is refreshing and tasty.|Homonym: also "belly" and "boat".
+귤|tangerine|귤 까 먹자.|Let's peel some tangerines.|귤 한 상자 사 왔어요.|I bought a box of tangerines.|
+딸기|strawberry|딸기 제철이네.|Strawberries are in season.|딸기 좋아하세요?|Do you like strawberries?|
+수박|watermelon|여름엔 수박이지.|Summer means watermelon.|수박 잘라 드릴까요?|Shall I cut you some watermelon?|
+포도|grapes|포도 씨 있어?|Do the grapes have seeds?|포도가 아주 달아요.|The grapes are very sweet.|
+감|persimmon|감 익었어?|Is the persimmon ripe?|홍시 좋아하세요?|Do you like soft persimmons?|
+마늘|garlic|마늘 많이 넣을까?|Should I put in lots of garlic?|마늘 좀 까 드릴까요?|Shall I peel some garlic for you?|
+양파|onion|양파 썰어 줄래?|Can you slice the onion?|양파 때문에 눈물 나요.|The onion is making me tear up.|
+파|green onion|파 좀 송송 썰어 줄래?|Could you chop the green onion finely?|파 더 넣을까요?|Shall I add more green onion?|
+고추|chili pepper|이 고추 매워?|Is this pepper spicy?|고추가 생각보다 매워요.|The pepper is spicier than I thought.|
+감자|potato|감자 삶아 먹자.|Let's boil some potatoes.|감자조림 정말 맛있어요.|The braised potatoes are delicious.|
+고구마|sweet potato|군고구마 먹고 싶다.|I want a roasted sweet potato.|고구마 좀 드셔 보세요.|Please try some sweet potato.|
+배추|napa cabbage|배추 한 포기 사자.|Let's buy a head of cabbage.|김장할 배추 사셨어요?|Did you buy cabbage for kimchi-making?|
+두부|tofu|두부 넣을까?|Should I add tofu?|두부조림 해 주셨네요.|You made braised tofu.|
+김|dried seaweed (gim)|김에 싸 먹어 봐, 맛있어.|Try wrapping it in gim, it's good.|김 좀 더 주세요.|More gim, please.|
+라면|instant noodles (ramyeon)|라면 먹을래?|Want some ramyeon?|라면 끓여 드릴까요?|Shall I cook you ramyeon?|"라면 먹고 갈래?" is a famous flirty line. Use with care!
+국수|noodles|국수 삶아 줄게.|I'll boil noodles for you.|잔치국수 좋아하세요?|Do you like banquet noodles?|
+빵|bread|빵 사 올까?|Should I buy bread?|빵이 아직 따뜻해요.|The bread is still warm.|
+떡|rice cake|떡 좀 먹어 봐.|Try some rice cake.|떡 맛있게 먹었어요.|I enjoyed the rice cake.|
+간식|snack|간식 뭐 있어?|What snacks are there?|간식 좀 챙겨 왔어요.|I brought some snacks.|
+아침|breakfast; morning|아침 먹었어?|Did you have breakfast?|아침 드셨어요?|Did you have breakfast?|
+점심|lunch|점심 뭐 먹지?|What should we eat for lunch?|점심 같이 드실래요?|Would you like to have lunch together?|
+저녁|dinner; evening|저녁 몇 시에 먹어?|What time are we eating dinner?|저녁 준비 도와드릴게요.|I'll help with dinner.|
+음식|food|여기 음식 진짜 맛있다.|The food here is really good.|음식이 입에 맞으세요?|Does the food suit your taste?|
+요리|cooking; a dish|오늘은 내가 요리할게.|I'll cook today.|요리 정말 잘하세요.|You're a really good cook.|
+맛|taste; flavor|맛 좀 봐 줄래?|Could you taste this for me?|맛이 어때요?|How does it taste?|
+맛있다|(be) delicious|이거 진짜 맛있다!|This is really good!|정말 맛있어요.|It's really delicious.|
+맛없다|(be) not tasty|생각보다 맛없네.|It's worse than I expected.|좀 맛없어요.|It's not very good.|Pronounced 마덥다.
+맵다|(be) spicy|너무 매워!|It's too spicy!|안 매워요?|Isn't it spicy?|
+짜다|(be) salty|국이 좀 짜.|The soup is a bit salty.|많이 짜지 않아요.|It's not very salty.|
+달다|(be) sweet|이거 너무 달아.|This is too sweet.|딱 적당히 달아요.|It's just the right sweetness.|
+싱겁다|(be) bland (lacking salt)|좀 싱거운데?|It's a bit bland, no?|싱거우면 소금 넣으세요.|If it's bland, add salt.|
+시다|(be) sour|김치가 많이 시었네.|The kimchi has gotten really sour.|레몬이 너무 셔요.|The lemon is too sour.|
+쓰다|(be) bitter|약이 너무 써.|The medicine is so bitter.|커피가 좀 써요.|The coffee is a bit bitter.|Same spelling as 쓰다 "to write" and "to use".
+고소하다|(be) nutty, savory|참기름 냄새 고소하다.|The sesame oil smells so nutty.|고소하고 맛있어요.|It's nutty and delicious.|
+느끼하다|(be) greasy, rich|피자가 좀 느끼해.|The pizza is a bit greasy.|좀 느끼해서 김치가 생각나요.|It's a bit rich, so I'm craving kimchi.|Koreans often want kimchi to "cut" 느끼한 food.
+배고프다|(be) hungry|배고파 죽겠어.|I'm starving.|배고프지 않으세요?|Aren't you hungry?|
+배부르다|(be) full|아, 배불러.|Ah, I'm full.|너무 배불러요.|I'm so full.|
+먹다|to eat|뭐 먹을래?|What do you want to eat?|많이 드세요.|Please eat a lot.|Honorific: 드시다 or 잡수시다.
+마시다|to drink|물 마실래?|Want some water?|뭐 마실래요?|What would you like to drink?|
+요리하다|to cook|요리하는 거 좋아해.|I like cooking.|요리하시는 거 도와드릴게요.|I'll help you cook.|
+끓이다|to boil; to make (soup, ramyeon)|물 좀 끓여 줘.|Boil some water for me.|찌개 끓이고 있어요.|I'm making stew.|
+굽다|to grill, roast, bake|고기 내가 구울게.|I'll grill the meat.|생선 구워 드릴까요?|Shall I grill fish for you?|ㅂ-irregular: 구워요.
+볶다|to stir-fry|김치 볶아 먹자.|Let's stir-fry the kimchi.|야채 좀 볶을게요.|I'll stir-fry some vegetables.|
+튀기다|to deep-fry|튀긴 음식 별로야.|I'm not into fried food.|튀김 하셨어요?|Did you make fried food?|
+삶다|to boil (food in water)|계란 삶아 줄까?|Want me to boil eggs?|감자를 삶았어요.|I boiled potatoes.|
+썰다|to slice, chop|양파 좀 썰어 줘.|Slice the onion for me.|제가 썰게요.|I'll chop it.|ㄹ-irregular: 써는 중이야.
+씻다|to wash|손 씻고 먹자.|Let's wash our hands and eat.|과일 씻어 놨어요.|I washed the fruit.|
+섞다|to mix|잘 좀 섞어 줄래?|Could you mix it well?|양념이랑 섞으세요.|Mix it with the seasoning.|
+넣다|to put in|소금 넣었어?|Did you add salt?|설탕 넣을까요?|Shall I add sugar?|
+차리다|to set (a table); to prepare a meal|밥 차려 줄게.|I'll set out the food.|상 차리는 거 도와드릴게요.|I'll help set the table.|정신 차리다 = to pull yourself together.
+데우다|to heat up|국 좀 데워 줘.|Heat up the soup for me.|전자레인지에 데울까요?|Shall I heat it in the microwave?|
+식다|to cool down; get cold|식기 전에 먹자.|Let's eat before it gets cold.|식기 전에 드세요.|Please eat before it gets cold.|
+남기다|to leave (food) over|배부르면 남겨도 돼.|If you're full, you can leave some.|남겨서 죄송해요.|Sorry for leaving some.|
+싸다|to wrap; to pack|상추에 싸 먹어 봐.|Try wrapping it in lettuce.|남은 거 싸 드릴게요.|I'll pack up the leftovers for you.|Also "(be) cheap".
+양념|seasoning; marinade|양념이 좀 부족해.|It needs more seasoning.|양념 비법 좀 알려 주세요.|Please tell me your secret seasoning.|
+소금|salt|소금 좀 줄래?|Can you pass the salt?|소금 조금만 넣으세요.|Put in just a little salt.|
+설탕|sugar|설탕은 넣지 말자.|Let's not put sugar in.|설탕 빼고 주세요.|Without sugar, please.|
+간장|soy sauce|간장 어디 있어?|Where's the soy sauce?|간장에 찍어 드세요.|Dip it in soy sauce.|
+고추장|red pepper paste|고추장 좀 더 넣자.|Let's add more gochujang.|고추장은 직접 담그셨어요?|Did you make the gochujang yourself?|
+된장|fermented soybean paste|된장찌개 끓였어.|I made doenjang stew.|된장 냄새가 좋네요.|The doenjang smells great.|
+참기름|sesame oil|참기름 한 방울만.|Just a drop of sesame oil.|참기름 넣으면 더 고소해요.|Sesame oil makes it nuttier.|
+기름|oil|기름 좀 둘러 줄래?|Could you coat the pan with oil?|기름이 튀어요, 조심하세요.|The oil is splattering, be careful.|Also means gasoline.
+물|water|물 좀 줄래?|Could you pass me some water?|물 한 잔 드릴까요?|Can I get you a glass of water?|
+커피|coffee|커피 마실래?|Want coffee?|커피 드릴까요?|Shall I get you coffee?|
+차|tea|차 한잔할래?|Want to have some tea?|차 한잔하세요.|Have a cup of tea.|Also means "car".
+우유|milk|우유 다 떨어졌어.|We're out of milk.|우유 사 올게요.|I'll go buy milk.|
+술|alcohol|술 한잔할까?|Shall we have a drink?|술 잘 드세요?|Can you drink well?|With elders: turn away slightly when drinking and pour with two hands.
+맥주|beer|맥주 한 캔 마시자.|Let's have a can of beer.|맥주 한 잔 하실래요?|Would you like a glass of beer?|
+소주|soju|소주 한 병 더?|One more bottle of soju?|소주 한잔 따라 드릴게요.|Let me pour you a glass of soju.|
+그릇|bowl; dish|그릇 좀 꺼내 줘.|Take out some bowls for me.|그릇은 제가 치울게요.|I'll clear the dishes.|
+접시|plate|접시 하나만 더 줄래?|Could you hand me one more plate?|접시 여기 둘까요?|Shall I put the plate here?|
+숟가락|spoon|숟가락 어디 있어?|Where are the spoons?|숟가락 좀 주세요.|A spoon, please.|
+젓가락|chopsticks|젓가락 줄까?|Want chopsticks?|젓가락질 잘하시네요.|You use chopsticks well. (often said to foreigners)|
+컵|cup|컵 좀 헹궈 줘.|Rinse the cup for me.|컵 여기 있어요.|Here's a cup.|
+냄비|pot|큰 냄비 좀 꺼내 줄래?|Could you take out the big pot?|냄비가 뜨거워요.|The pot is hot.|
+프라이팬|frying pan|프라이팬 좀 달궈 줄래?|Could you heat up the pan?|프라이팬 새로 사셨어요?|Did you buy a new frying pan?|
+도시락|packed lunch box|도시락 싸 줄게.|I'll pack you a lunch.|도시락 싸 주셔서 감사해요.|Thanks for packing me a lunch.|
+배달|delivery|배달시킬까?|Shall we order delivery?|배달 음식 시켜 드릴까요?|Shall I order you some delivery food?|시키다 = to order (food).
+시키다|to order (food); to make someone do|짜장면 시키자.|Let's order jjajangmyeon.|뭐 시키실래요?|What would you like to order?|
+식당|restaurant|이 식당 어때?|How about this restaurant?|근처에 좋은 식당 있어요?|Is there a good restaurant nearby?|
+메뉴|menu|메뉴 좀 보자.|Let's see the menu.|메뉴 추천해 주세요.|Please recommend something on the menu.|
+주문하다|to order|주문했어?|Did you order?|주문할게요.|I'd like to order.|
+계산하다|to pay (the bill)|내가 계산할게.|I'll pay.|계산해 주세요.|The check, please.|Fighting over who pays is common. 제가 낼게요 = I'll pay.
+맛집|famous/great restaurant|여기 유명한 맛집이래.|They say this is a famous spot.|맛집 좀 알려 주세요.|Please tell me some good restaurants.|
+치킨|fried chicken|치킨 시킬까?|Shall we order chicken?|치킨에 맥주 어떠세요?|How about chicken and beer?|
+삼겹살|pork belly|삼겹살 먹으러 가자.|Let's go eat pork belly.|삼겹살 좋아하세요?|Do you like pork belly?|
+김치|kimchi|김치 없으면 밥 못 먹어.|I can't eat rice without kimchi.|김치 정말 맛있게 담그셨어요.|You made the kimchi so well.|담그다 = to make (kimchi, pickles).
+김장|making winter kimchi|이번 주말에 김장해.|We're making kimchi this weekend.|김장 도와드리러 갈게요.|I'll come help with the kimchi.|
+냉장고|refrigerator|냉장고에 넣어 둘게.|I'll put it in the fridge.|냉장고에 반찬 있어요.|There are side dishes in the fridge.|
+상하다|to go bad, spoil|이거 상한 것 같아.|I think this has gone bad.|우유가 상했어요.|The milk has gone bad.|마음이 상하다 = to have your feelings hurt.
+신선하다|(be) fresh|야채가 신선하다.|The vegetables are fresh.|생선이 신선해 보여요.|The fish looks fresh.|
+배달시키다|to order delivery|피자 배달시켰어.|I ordered pizza delivery.|배달시켜 먹을까요?|Shall we order delivery?|
+과자|snack (chips, cookies)|과자 너무 많이 먹었다.|I ate way too many snacks.|과자 좀 드실래요?|Would you like some snacks?|
+아이스크림|ice cream|아이스크림 먹고 싶어.|I want ice cream.|아이스크림 사 드릴게요.|I'll buy you ice cream.|
+디저트|dessert|디저트 먹을 배는 따로 있어.|I have a separate stomach for dessert.|디저트 드실래요?|Would you like dessert?|
+밀가루|flour|밀가루 음식 줄이고 있어.|I'm cutting back on flour-based food.|밀가루 좀 더 필요해요.|We need a bit more flour.|
+쌀|uncooked rice|쌀 떨어졌어.|We're out of rice.|쌀 씻어 놓을게요.|I'll wash the rice.|쌀 = raw grain; 밥 = cooked rice.
+식사|meal (formal)|식사는 했어?|Have you had a meal?|식사하셨어요?|Have you eaten? (polite greeting)|
+야식|late-night snack|야식 먹을래?|Want a late-night snack?|야식은 좀 참을게요.|I'll hold off on late-night snacks.|

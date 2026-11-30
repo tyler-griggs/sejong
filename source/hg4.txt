@@ -1,0 +1,412 @@
+@ hg1-09|2|9장. 할머니의 비법|Ch. 9 — Grandma's secret recipe|Haneul and Daniel try to make Grandma's noodles.
+> 다음 날 아침, 하늘은 일찍 일어나서 부엌에 갔어요.|The next morning, Haneul got up early and went to the kitchen.
+- 일찍|일찍|early
+- 일어나서|일어나다|get up + -아서 ("and then")
+- 부엌에|부엌|kitchen + 에 (to)
+> 하늘: 다니엘 씨, 오늘 국수 만들 거예요. 도와줄 수 있어요?|Haneul: Daniel, I'm going to make noodles today. Can you help?
+- 다니엘|다니엘|Daniel
+- 국수|국수|noodles
+- 만들|만들다|make (→ 만들, before 거예요)
+- 거예요|-(으)ㄹ 거예요|"going to" (polite)
+- 도와줄|도와주다|help (→ 도와줄, before 수)
+> 다니엘: 물론이에요! 저는 국수를 정말 좋아해요.|Daniel: Of course! I really love noodles.
+- 물론이에요|물론|of course + 이에요
+- 국수를|국수|noodles + 를 (object)
+> 하늘은 할머니의 멸치국수를 기억하고 있었어요.|Haneul remembered Grandma's anchovy noodle soup.
+- 멸치국수를|멸치국수|anchovy-broth noodles + 를 (object)
+- 기억하고|기억하다|remember + -고 있다 ("be -ing")
+> 멸치와 다시마로 국물을 내고, 파와 계란, 김을 올려요.|You make a broth with anchovies and kelp, then top it with green onion, egg and seaweed.
+- 멸치와|멸치|dried anchovies + 와 ("and")
+- 다시마로|다시마|kelp + 로 ("with")
+- 국물을|국물|broth, soup + 을 (object)
+- 내고|내다|make, draw out + -고 — 국물을 내다 = make broth
+- 파와|파|green onion + 와 ("and")
+- 계란|계란|egg
+- 김을|김|dried seaweed + 을 (object)
+- 올려요|올리다|put on top
+> 간단해 보이지만, 할머니 국수는 특별한 맛이 있었어요.|It looks simple, but Grandma's noodles had a special taste.
+- 간단해|간단하다|simple + -해 보이다 ("look")
+- 보이지만|보이다|look + -지만 ("but")
+- 할머니|할머니|grandma('s)
+- 국수는|국수|noodles + 는 (topic)
+- 특별한|특별하다|special (before a noun)
+- 맛이|맛|taste + 이 (subject)
+> 두 사람은 냄비에 물을 붓고 멸치를 넣었어요.|The two of them poured water into a pot and put in the anchovies.
+- 냄비에|냄비|pot + 에 (into)
+- 물을|물|water + 을 (object)
+- 붓고|붓다|pour + -고 ("and")
+- 멸치를|멸치|anchovies + 를 (object)
+- 넣었어요|넣다|put in (past)
+> 삼십 분 후, 하늘이 국물 맛을 봤어요.|Thirty minutes later, Haneul tasted the broth.
+- 삼십|삼십|thirty
+- 분|분|minutes
+- 후|후|later
+- 하늘이|하늘|Haneul + 이 (subject)
+- 국물|국물|broth
+- 맛을|맛|taste + 을 — 맛을 보다 = to taste
+- 봤어요|보다|saw, tried (past)
+> 하늘: 음… 이상하다. 뭔가 부족해.|Haneul: Hmm… that's strange. Something's missing.
+- 음|음|hmm
+- 이상하다|이상하다|is strange (plain form, said to oneself)
+- 뭔가|뭔가|something
+- 부족해|부족하다|be lacking (casual)
+> 다니엘도 한 숟가락 먹어 봤어요.|Daniel tried a spoonful too.
+- 다니엘도|다니엘|Daniel + 도 ("also")
+- 숟가락|숟가락|spoon(ful)
+- 먹어|먹다|eat + -어 보다 ("try")
+- 봤어요|보다|-어 봤어요 = "tried (eating)"
+> 다니엘: 맛있어요! 그런데… 조금 바다 맛이에요.|Daniel: It's tasty! But… it tastes a bit like the sea.
+- 맛있어요|맛있다|is tasty
+- 그런데|그런데|but
+- 바다|바다|sea
+- 맛이에요|맛|taste + 이에요 ("is")
+> 그 말에 하늘은 웃음이 터졌어요.|At that, Haneul burst out laughing.
+- 말에|말|words + 에 ("at")
+- 터졌어요|터지다|burst (past) — 웃음이 터지다 = burst out laughing
+> 그때 부엌 문에서 목소리가 들렸어요.|Just then, a voice came from the kitchen door.
+- 부엌|부엌|kitchen
+- 문에서|문|door + 에서 ("from")
+- 목소리가|목소리|voice + 가 (subject)
+> 순자 할머니: 멸치 똥을 안 뺐지?|Grandma Sunja: You didn't take out the anchovy guts, did you?
+- 멸치|멸치|anchovy
+- 똥을|똥|poop (here: the dark guts of a dried anchovy) + 을 (object)
+- 뺐지|빼다|took out (past) + -지 ("right?")
+> 할머니가 팔짱을 끼고 서 계셨어요.|Grandma was standing there with her arms crossed.
+- 할머니가|할머니|grandma + 가 (subject)
+- 팔짱을|팔짱|folded arms + 을 — 팔짱을 끼다 = cross one's arms
+- 끼고|끼다|put on, fold + -고 ("and, with")
+- 서|서다|stand + -어 계시다 (honorific "be (standing)")
+- 계셨어요|계시다|was (honorific past)
+> 순자 할머니: 똥을 빼야 쓴맛이 안 나. 그리고 다시마는 너무 오래 끓이면 안 돼.|Grandma Sunja: You have to take out the guts or it tastes bitter. And you can't boil the kelp too long.
+- 빼야|빼다|take out + -아야 ("must, only if")
+- 쓴맛이|쓴맛|bitter taste + 이 (subject)
+- 나|나다|occur — 맛이 나다 = to taste (of)
+- 다시마는|다시마|kelp + 는 (topic)
+- 너무|너무|too
+- 오래|오래|long (time)
+- 끓이면|끓이다|boil + -면 ("if")
+- 돼|되다|-면 안 돼 = "you mustn't"
+> 할머니는 천천히 부엌으로 들어오셨어요.|Grandma slowly came into the kitchen.
+- 부엌으로|부엌|kitchen + 으로 ("into")
+- 들어오셨어요|들어오다|came in (honorific past)
+> 그리고 3년 만에 앞치마를 매셨어요.|And for the first time in three years, she tied on her apron.
+- 만에|만|after (a period) — 3년 만에 = for the first time in three years
+- 앞치마를|앞치마|apron + 를 (object)
+- 매셨어요|매다|tied (on) (honorific past)
+> 순자 할머니: 비켜 봐. 내가 할게.|Grandma Sunja: Move aside. I'll do it.
+- 비켜|비키다|move aside + -어 보다 ("try") — casual command
+- 봐|보다|-어 봐 = "go on, …"
+- 내가|나|I + 가 → 내가
+- 할게|하다|I'll do it
+> 할머니의 손은 빠르고 정확했어요.|Grandma's hands were fast and precise.
+- 할머니의|할머니|grandma + 의 ("'s")
+- 손은|손|hands + 은 (topic)
+- 빠르고|빠르다|fast + -고 ("and")
+- 정확했어요|정확하다|was precise, accurate (past)
+> 멸치 머리와 똥을 빼고, 냄비를 살짝 볶은 다음에 물을 부으셨어요.|She removed the anchovy heads and guts, lightly toasted them in the pot, then poured in the water.
+- 머리와|머리|head + 와 ("and")
+- 빼고|빼다|remove + -고 ("and")
+- 냄비를|냄비|pot + 를 (object)
+- 살짝|살짝|lightly
+- 볶은|볶다|stir-fry, toast (→ 볶은, past, before 다음)
+- 다음에|다음|after + 에 — -(으)ㄴ 다음에 = "after doing"
+- 부으셨어요|붓다|poured (ㅅ-irregular + honorific: 붓 → 부으셨어요)
+> 순자 할머니: 그리고 마지막에 이걸 조금 넣어.|Grandma Sunja: And at the end, add a little of this.
+- 마지막에|마지막|end + 에 → "at the end"
+- 이걸|이것|this + 을 → 이걸
+- 조금|조금|a little
+- 넣어|넣다|put in (casual)
+> 할머니는 작은 병을 꺼내셨어요. 집에서 만든 멸치 액젓이었어요.|Grandma took out a small bottle. It was homemade anchovy fish sauce.
+- 작은|작다|small (before a noun)
+- 병을|병|bottle + 을 (object)
+- 꺼내셨어요|꺼내다|took out (honorific past)
+- 집에서|집|home + 에서 (at)
+- 만든|만들다|made (→ 만든 before a noun)
+- 액젓이었어요|액젓|fish sauce + 이었어요 ("was")
+> 국물 냄새가 집 안에 가득 퍼졌어요.|The smell of the broth filled the house.
+- 냄새가|냄새|smell + 가 (subject)
+- 집|집|house
+- 안에|안|inside + 에
+- 가득|가득|fully
+- 퍼졌어요|퍼지다|spread (past)
+> 하늘은 그 냄새를 맡자 눈물이 날 것 같았어요.|As soon as Haneul smelled it, she felt like she might cry.
+- 냄새를|냄새|smell + 를 (object)
+- 맡자|맡다|smell + -자 ("as soon as")
+- 눈물이|눈물|tears + 이 (subject)
+- 날|나다|come out (→ 날, before 것)
+- 것|것|thing — part of -(으)ㄹ 것 같다
+- 같았어요|같다|-(으)ㄹ 것 같았어요 = "felt like (it would)…"
+> 어린 시절 냄새였어요.|It was the smell of her childhood.
+- 어린|어리다|young (before a noun)
+- 시절|시절|days, period — 어린 시절 = childhood
+- 냄새였어요|냄새|smell + 였어요 ("was")
+> 국수를 다 먹고 나서 하늘이 조심스럽게 말했어요.|After they finished eating the noodles, Haneul spoke carefully.
+- 다|다|all
+- 먹고|먹다|eat + -고 나서 ("after")
+- 나서|나다|-고 나서 = "after doing"
+- 조심스럽게|조심스럽다|careful → "carefully"
+- 말했어요|말하다|said
+> 하늘: 할머니, 내일 하루만 가게 문 열면 어때요? 제가 다 할게요.|Haneul: Grandma, how about opening the shop just for one day tomorrow? I'll do everything.
+- 내일|내일|tomorrow
+- 하루만|하루|one day + 만 ("just")
+- 가게|가게|shop
+- 문|문|door
+- 열면|열다|open + -면 ("if")
+- 어때요|어떻다|how is it (polite) — -면 어때요? = "how about…?"
+- 제가|저|I (humble) + 가
+- 할게요|하다|I'll do it
+> 할머니는 한참 동안 빈 그릇만 보셨어요.|Grandma just stared at the empty bowls for a long time.
+- 빈|비다|empty (before a noun)
+- 그릇만|그릇|bowl + 만 ("only")
+> 순자 할머니: … 하루만이다.|Grandma Sunja: … Just one day.
+- 하루만이다|하루|one day + 만 ("only") + 이다 (plain "is")
+> 다니엘이 박수를 쳤고, 할머니는 "시끄러워" 하고 방으로 들어가셨어요.|Daniel clapped, and Grandma said "Noisy," and went into her room.
+- 박수를|박수|clapping + 를 — 박수를 치다 = clap
+- 쳤고|치다|hit, clap (past) + -고 ("and")
+- "시끄러워"|시끄럽다|noisy (casual: "you're noisy")
+- 하고|하다|say — "…" 하고 = "saying '…' and"
+- 방으로|방|room + 으로 ("into")
+- 들어가셨어요|들어가다|went in (honorific past)
+> 하지만 하늘은 봤어요. 방문이 닫히기 전에, 할머니가 웃고 계셨어요.|But Haneul saw it. Before the door closed, Grandma was smiling.
+- 봤어요|보다|saw
+- 방문이|방문|room door + 이 (subject)
+- 닫히기|닫히다|be closed + -기 전에 ("before")
+- 전에|전|before + 에
+- 웃고|웃다|smile + -고 계시다 (honorific progressive)
+- 계셨어요|계시다|was (honorific)
+
+@ hg1-10|2|10장. 하늘에 구멍이 난 날|Ch. 10 — The day the sky opened|The noodle shop opens for one day.
+> 토요일 아침, '순자네 국숫집'의 문이 3년 만에 열렸어요.|On Saturday morning, the door of "Sunja's Noodle Shop" opened for the first time in three years.
+- 토요일|토요일|Saturday
+- '순자네|순자네|Sunja's (place)
+- 국숫집'의|국숫집|noodle shop + 의 ("of")
+- 문이|문|door + 이 (subject)
+- 열렸어요|열리다|opened (past)
+> 하늘은 어젯밤에 마을 단톡방에 메시지를 보냈어요.|Last night, Haneul had sent a message to the town group chat.
+- 어젯밤에|어젯밤|last night + 에
+- 단톡방에|단톡방|group chat room + 에 (to)
+- 메시지를|메시지|message + 를 (object)
+- 보냈어요|보내다|sent (past)
+> "내일 하루, 순자네 국숫집 문 엽니다. 멸치국수 한 그릇 삼천 원."|"Tomorrow only, Sunja's Noodle Shop is open. Anchovy noodle soup: 3,000 won a bowl."
+- "내일|내일|tomorrow
+- 엽니다|열다|open (formal: 열 + ㅂ니다 → 엽니다)
+- 멸치국수|멸치국수|anchovy noodle soup
+- 그릇|그릇|bowl (counter)
+- 삼천|삼천|three thousand
+- 원."|원|won
+> 하지만 열한 시가 지나도 손님은 한 명도 없었어요.|But even after eleven o'clock, there wasn't a single customer.
+- 열한|열하나|eleven (before a counter)
+- 시가|시|o'clock + 가 (subject)
+- 지나도|지나다|pass + -아도 ("even if, even after")
+- 손님은|손님|customer + 은 (topic)
+- 명도|명|counter for people + 도 → (not) even one
+- 없었어요|없다|there wasn't (past)
+> 다니엘은 가게 앞에서 우산을 들고 서 있었어요.|Daniel was standing in front of the shop holding an umbrella.
+- 가게|가게|shop
+- 앞에서|앞|front + 에서 (at)
+- 우산을|우산|umbrella + 을 (object)
+- 들고|들다|hold + -고 ("and, while holding")
+> 다니엘: 어서 오세요! 맛있는 국수 있어요! 할머니 국수 최고예요!|Daniel: Welcome! We've got delicious noodles! Grandma's noodles are the best!
+- 어서|어서|(welcome)
+- 오세요|오다|come (honorific) — 어서 오세요 = welcome
+- 맛있는|맛있다|delicious (before a noun)
+- 최고예요|최고|the best + 예요 ("is")
+> 지나가는 사람은 없었지만, 다니엘은 포기하지 않았어요.|There was no one passing by, but Daniel didn't give up.
+- 지나가는|지나가다|pass by (before a noun)
+- 없었지만|없다|there wasn't + -었지만 ("but")
+- 포기하지|포기하다|give up + -지 않다 ("not")
+> 열두 시쯤, 첫 손님이 왔어요. 우산 가게의 민준이었어요.|Around twelve, the first customer came. It was Minjun from the umbrella shop.
+- 열두|열둘|twelve (before a counter)
+- 시쯤|시|o'clock + 쯤 ("about")
+- 첫|첫|first
+- 손님이|손님|customer + 이 (subject)
+- 왔어요|오다|came
+- 우산|우산|umbrella
+- 가게의|가게|shop + 의 ("of")
+- 민준이었어요|민준|Minjun + 이었어요 ("was")
+> 민준: 약속했잖아. 할머니 국수 다시 먹게 해 준다고.|Minjun: You promised, remember? That you'd let me eat Grandma's noodles again.
+- 약속했잖아|약속하다|promised + -잖아 ("you know, remember?")
+- 다시|다시|again
+- 먹게|먹다|eat + -게 하다 ("let (me)")
+- 해|하다|-게 해 주다 = "let (me) do"
+- 준다고|주다|give + -ㄴ다고 (quoting: "(you said) that you'd…")
+> 민준이 국수를 한 입 먹자마자 눈을 감았어요.|As soon as Minjun took a bite of the noodles, he closed his eyes.
+- 민준이|민준|Minjun + 이 (subject)
+- 국수를|국수|noodles + 를 (object)
+- 입|입|mouth(ful) — 한 입 = one bite
+- 먹자마자|먹다|eat + -자마자 ("as soon as")
+- 감았어요|감다|closed (eyes) (past)
+> 민준: 이 맛이야. 진짜 이 맛이야.|Minjun: This is the taste. This is really it.
+- 맛이야|맛|taste + 이야 ("is", casual)
+- 진짜|진짜|really
+> 민준이 사진을 찍어서 단톡방에 올렸어요.|Minjun took a photo and posted it to the group chat.
+- 사진을|사진|photo + 을 (object)
+- 찍어서|찍다|take (a photo) + -어서 ("and then")
+- 올렸어요|올리다|posted, uploaded (past)
+> 그러자 한 명, 두 명, 사람들이 오기 시작했어요.|Then, one by one, people started coming.
+- 그러자|그러자|then, at that
+- 명|명|counter for people
+- 사람들이|사람|people + 들 + 이 (subject)
+- 오기|오다|come + -기 시작하다 ("start to")
+- 시작했어요|시작하다|started
+> 박 아저씨, 수아와 정은 씨, 생선 가게 아주머니, 떡집 할아버지도 왔어요.|Mr. Park, Sua and Jeong-eun, the lady from the fish shop, and the old man from the rice cake shop came too.
+- 수아와|수아|Sua + 와 ("and")
+- 정은|정은|Jeong-eun
+- 씨|씨|polite title
+- 생선|생선|fish
+- 아주머니|아주머니|middle-aged woman, ma'am
+- 떡집|떡집|rice cake shop
+- 할아버지도|할아버지|old man, grandpa + 도 ("also")
+> 그리고 신기한 일이 생겼어요.|And then something amazing happened.
+- 신기한|신기하다|amazing, fascinating (before a noun)
+- 일이|일|thing, event + 이 (subject)
+- 생겼어요|생기다|happened, came about (past)
+> 윗마을 사람과 아랫마을 사람이 같은 식탁에 앉았어요.|People from the upper village and the lower village sat at the same table.
+- 윗마을|윗마을|upper village
+- 사람과|사람|person + 과 ("and")
+- 아랫마을|아랫마을|lower village
+- 사람이|사람|person + 이 (subject)
+- 같은|같다|same (before a noun)
+- 식탁에|식탁|table + 에 (at)
+- 앉았어요|앉다|sat (past)
+> 자리가 하나밖에 없었기 때문이에요.|It was because there was only one table left.
+- 자리가|자리|seat, spot + 가 (subject)
+- 하나밖에|하나|one + 밖에 ("only", with a negative)
+- 없었기|없다|there wasn't + -기 때문 ("because")
+- 때문이에요|때문|because + 이에요
+> 처음에는 아무도 말을 안 했어요.|At first, nobody said anything.
+- 처음에는|처음|beginning + 에 + 는 → "at first"
+- 아무도|아무|anyone + 도 → nobody
+- 말을|말|words + 을
+> 그런데 떡집 할아버지가 생선 가게 아주머니에게 김치를 건네주셨어요.|But the old man from the rice cake shop passed the kimchi to the lady from the fish shop.
+- 아주머니에게|아주머니|ma'am + 에게 ("to")
+- 김치를|김치|kimchi + 를 (object)
+- 건네주셨어요|건네주다|handed over (honorific past)
+> 떡집 할아버지: 이거 좀 드세요. 국수엔 김치지.|Rice cake shop grandpa: Here, have some of this. Noodles need kimchi.
+- 이거|이거|this
+- 좀|좀|some (softener)
+- 드세요|드시다|eat (honorific request)
+- 국수엔|국수|noodles + 에 + 는 → 엔 ("with noodles")
+- 김치지|김치|kimchi + 지 ("of course it's…")
+> 생선 가게 아주머니: … 고마워요. 정말 오랜만이네요, 이렇게 같이 먹는 거.|Fish shop lady: … Thank you. It's really been a long time, eating together like this.
+- 고마워요|고맙다|thank you
+- 오랜만이네요|오랜만|a long time + 이네요 ("oh, it's been…")
+- 이렇게|이렇게|like this
+- 먹는|먹다|eat (before 거)
+- 거|것|thing — 먹는 거 = "eating"
+> 사람들이 조금씩 웃기 시작했어요.|People slowly began to laugh.
+- 조금씩|조금|a little + 씩 → "little by little"
+- 웃기|웃다|laugh + -기 시작하다
+> 다니엘은 할머니를 도와서 그릇을 나르고, 이상한 한국어로 사람들을 웃겼어요.|Daniel helped Grandma carry the bowls and made people laugh with his strange Korean.
+- 다니엘은|다니엘|Daniel + 은 (topic)
+- 할머니를|할머니|grandma + 를 (object)
+- 도와서|돕다|help (ㅂ-irregular) + -아서 ("and")
+- 그릇을|그릇|bowls + 을 (object)
+- 나르고|나르다|carry + -고 ("and")
+- 이상한|이상하다|strange (before a noun)
+- 한국어로|한국어|Korean + 로 ("in")
+- 사람들을|사람|people + 들 + 을 (object)
+- 웃겼어요|웃기다|made (someone) laugh (past)
+> 그때 수아가 갑자기 창밖을 보고 소리쳤어요.|Then Sua suddenly looked out the window and shouted.
+- 수아가|수아|Sua + 가 (subject)
+- 창밖을|창밖|outside the window + 을 (object)
+- 소리쳤어요|소리치다|shouted (past)
+> 수아: 엄마! 저기 봐! 저게 뭐야?|Sua: Mom! Look over there! What's that?
+- 저기|저기|over there
+- 봐|보다|look (casual)
+- 저게|저것|that (저것 + 이 → 저게)
+- 뭐야|뭐|what + 야
+> 시장길 위의 회색 구름에 작은 구멍이 나 있었어요.|There was a small hole in the gray clouds above Market Street.
+- 시장길|시장길|Market Street
+- 위의|위|above + 의 → "above"
+- 회색|회색|gray
+- 구름에|구름|clouds + 에 (in)
+- 구멍이|구멍|hole + 이 (subject)
+- 나|나다|appear, form + -아 있다 ("be (formed)")
+> 그리고 그 구멍으로 노란 빛이 내려오고 있었어요.|And yellow light was coming down through that hole.
+- 구멍으로|구멍|hole + 으로 ("through")
+- 빛이|빛|light + 이 (subject)
+- 내려오고|내려오다|come down + -고 있다 ("be -ing")
+> 햇빛이었어요.|It was sunlight.
+- 햇빛이었어요|햇빛|sunlight + 이었어요 ("was")
+> 가게 안의 사람들이 모두 밖으로 나갔어요.|Everyone in the shop went outside.
+- 안의|안|inside + 의 → "in (the shop)"
+- 모두|모두|all
+- 밖으로|밖|outside + 으로 ("to")
+- 나갔어요|나가다|went out
+> 비가 멈추고, 젖은 길이 금빛으로 반짝였어요.|The rain stopped, and the wet street sparkled golden.
+- 비가|비|rain + 가 (subject)
+- 멈추고|멈추다|stop + -고 ("and")
+- 젖은|젖다|wet (→ 젖은 before a noun)
+- 길이|길|street + 이 (subject)
+- 금빛으로|금빛|golden color + 으로 ("in")
+- 반짝였어요|반짝이다|sparkled (past)
+> 수아는 두 손을 하늘로 들고 얼굴에 햇빛을 받았어요.|Sua raised both hands to the sky and let the sunlight fall on her face.
+- 손을|손|hands + 을 (object)
+- 하늘로|하늘|sky + 로 ("toward")
+- 들고|들다|raise + -고 ("and")
+- 햇빛을|햇빛|sunlight + 을 (object)
+- 받았어요|받다|received — 햇빛을 받다 = soak up the sun
+> 수아: 언니! 진짜 할머니 손 같아요! 따뜻해요!|Sua: Big sister! It really is like a grandma's hand! It's warm!
+- 같아요|같다|is like
+- 따뜻해요|따뜻하다|is warm
+> 하늘은 대답 대신 수아를 꼭 안아 줬어요.|Instead of answering, Haneul hugged Sua tight.
+- 꼭|꼭|tightly
+- 대답|대답|answer
+- 대신|대신|instead of
+- 수아를|수아|Sua + 를 (object)
+- 안아|안다|hug + -아 주다 ("for someone")
+- 줬어요|주다|gave → 안아 줬어요 = "hugged (her)"
+> 가게 문 앞에서 할머니도 하늘을 올려다보고 계셨어요.|At the shop door, Grandma was looking up at the sky too.
+- 문|문|door
+- 할머니도|할머니|grandma + 도 ("also")
+- 하늘을|하늘|sky + 을 (object)
+- 올려다보고|올려다보다|look up at + -고 계시다 (honorific progressive)
+> 할머니의 볼에 물이 흘렀어요. 비인지 눈물인지 아무도 몰랐어요.|Water ran down Grandma's cheek. Nobody knew whether it was rain or tears.
+- 볼에|볼|cheek + 에 (on)
+- 물이|물|water + 이 (subject)
+- 흘렀어요|흐르다|flowed, ran (르-irregular)
+- 비인지|비|rain + 인지 ("whether it's")
+- 눈물인지|눈물|tears + 인지 ("or whether it's")
+- 몰랐어요|모르다|didn't know (르-irregular)
+> 일 분 후, 구멍은 천천히 닫혔고 다시 비가 내리기 시작했어요.|A minute later, the hole slowly closed, and the rain started falling again.
+- 일|일|one (Sino number)
+- 분|분|minute
+- 후|후|later
+- 구멍은|구멍|hole + 은 (topic)
+- 닫혔고|닫히다|closed (by itself) + -고 ("and")
+- 내리기|내리다|fall + -기 시작하다
+> 하지만 아무도 우산을 펴지 않았어요.|But nobody opened their umbrella.
+- 펴지|펴다|open, spread + -지 않다 ("not")
+> 그날 저녁, 박 아저씨는 수첩에 이렇게 적었어요.|That evening, Mr. Park wrote this in his notebook.
+- 저녁|저녁|evening
+- 수첩에|수첩|notebook + 에 (in)
+- 적었어요|적다|wrote down
+> "하늘골, 토요일 오후 1시 12분. 맑음, 1분. 3년 만에 처음."|"Haneulgol, Saturday 1:12 p.m. Clear, 1 minute. First time in three years."
+- "하늘골|하늘골|Haneulgol
+- 1시|시|o'clock (한 시)
+- 12분|분|minutes (십이 분)
+- 맑음|맑다|clear (noun form 맑음, used in forecasts)
+- 1분|분|one minute (일 분)
+- 처음."|처음|first time
+> 그런데 같은 시간, 마을 회관 게시판에 새 종이가 한 장 붙었어요.|But at the same time, a new sheet of paper was posted on the town hall bulletin board.
+- 같은|같다|same (before a noun)
+- 시간|시간|time
+- 회관|회관|hall
+- 게시판에|게시판|bulletin board + 에 (on)
+- 종이가|종이|paper + 가 (subject)
+- 장|장|counter for sheets
+- 붙었어요|붙다|was posted, stuck (past)
+> "하늘골 리조트, 다시 시작합니다. — 이장 강동철"|"Haneulgol Resort: starting again. — Village Head Kang Dongcheol"
+- "하늘골|하늘골|Haneulgol
+- 리조트|리조트|resort
+- 시작합니다|시작하다|start (formal)
+- 이장|이장|village head
+- 강동철"|강동철|Kang Dongcheol (name)
+> 그날 밤, 하늘골에는 오랜만에 바람이 불었어요.|That night, for the first time in a long while, the wind blew in Haneulgol.
+- 오랜만에|오랜만|a long time + 에 → "for the first time in a while"
+- 바람이|바람|wind + 이 (subject)
+- 불었어요|불다|blew (past)
+> 《1부 끝》|《End of Part 1》
+- 《1부|부|part (일 부)
+- 끝》|끝|end

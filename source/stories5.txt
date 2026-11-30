@@ -1,0 +1,408 @@
+@ s19|4|첫 집들이|Our first housewarming|Jake and Sujin host the whole family in their new home.
+> 이사한 지 한 달쯤 지나서 제이크와 수진은 가족들을 초대해 집들이를 하기로 했어요.|About a month after moving, Jake and Sujin decided to invite the family over for a housewarming.
+- 이사한|이사하다|moved (→ 이사한, before 지)
+- 지|지|since — -(으)ㄴ 지 = "since (doing)"
+- 달쯤|달|month + 쯤 ("about")
+- 지나서|지나다|pass + -아서 ("after, and then")
+- 가족들을|가족|family + 들 + 을 (object)
+- 초대해|초대하다|invite + -해 (connecting: "invite and…")
+- 집들이를|집들이|housewarming party + 를 (object)
+- 하기로|하다|do + -기로 하다 ("decide to")
+> 문제는 두 사람 다 열 명이 넘는 손님을 대접해 본 적이 없다는 거였어요.|The problem was that neither of them had ever hosted more than ten guests.
+- 문제는|문제|problem + 는 (topic)
+- 사람|사람|person, people
+- 다|다|both, all
+- 열|열|ten
+- 명이|명|counter for people + 이 (subject)
+- 넘는|넘다|exceed (→ 넘는 before a noun)
+- 손님을|손님|guest + 을 (object)
+- 대접해|대접하다|host, treat (guests) + -해 보다 ("try")
+- 본|보다|-아 본 적 = experience of doing
+- 적이|적|time, experience + 이 — -(으)ㄴ 적이 없다 = "have never"
+- 없다는|없다|not have + -다는 (quoting, before a noun: "the fact that… not")
+- 거였어요|거|thing + 였어요 ("was") — "was the thing that…"
+> 수진: 메뉴는 뭘로 하지? 엄마 음식보다 맛없으면 어떡해.|Sujin: What should we make? What if it's worse than Mom's cooking?
+- 메뉴는|메뉴|menu + 는 (topic)
+- 뭘로|무엇|what + 으로 → "with what" (casual 뭘로)
+- 하지|하다|do + -지 (wondering)
+- 엄마|엄마|mom('s)
+- 음식보다|음식|food + 보다 ("than")
+- 맛없으면|맛없다|not tasty + -(으)면 ("if")
+- 어떡해|어떡하다|what do we do
+> 제이크: 비교하지 마. 우리 스타일로 하면 되지. 나는 갈비찜 해 볼게.|Jake: Don't compare. We can just do it our way. I'll try making braised short ribs.
+- 비교하지|비교하다|compare + -지 마 ("don't")
+- 마|말다|-지 마 = "don't" (casual)
+- 스타일로|스타일|style + 로 ("in")
+- 되지|되다|-(으)면 되지 = "we can just…, it's fine if…"
+- 나는|나|I + 는 (topic)
+- 갈비찜|갈비찜|braised short ribs
+- 해|하다|do + -해 보다 ("try")
+- 볼게|보다|-해 볼게 = "I'll try (doing)"
+> 집들이 전날 밤, 제이크는 유튜브 영상을 보면서 갈비를 찬물에 담가 두었어요.|The night before the party, Jake soaked the ribs in cold water while watching a YouTube video.
+- 집들이|집들이|housewarming
+- 전날|전날|the day before
+- 유튜브|유튜브|YouTube
+- 보면서|보다|watch + -면서 ("while")
+- 영상을|영상|video + 을 (object)
+- 갈비를|갈비|short ribs + 를 (object)
+- 찬물에|찬물|cold water + 에 (in)
+- 담가|담그다|soak + -아 두다 ("do and leave")
+- 두었어요|두다|-아 두었어요 = "left it (soaking)"
+> 핏물을 빼야 고기에서 냄새가 안 난다고 하더라고요.|He'd heard that you have to draw out the blood so the meat doesn't smell.
+- 핏물을|핏물|blood (in meat) + 을 (object)
+- 빼야|빼다|remove + -아야 ("only if, have to")
+- 고기에서|고기|meat + 에서 ("from")
+- 냄새가|냄새|smell + 가 (subject)
+- 안|안|not
+- 난다고|나다|occur, come out + -ㄴ다고 (quoting a statement)
+- 하더라고요|하다|say + -더라고요 ("I found/heard that…", sharing what he learned)
+> 수진은 잡채와 전을 준비하다가 갑자기 소리를 질렀어요.|Sujin was preparing japchae and jeon when she suddenly shouted.
+- 잡채와|잡채|japchae + 와 ("and")
+- 전을|전|jeon + 을 (object)
+- 준비하다가|준비하다|prepare + -다가 ("was doing…, when")
+- 소리를|소리|sound, voice + 를 (object)
+- 질렀어요|지르다|shouted (르-irregular: 지르 → 질렀어요) — 소리를 지르다 = shout
+> 수진: 큰일 났다! 당면을 안 샀어!|Sujin: Oh no! I didn't buy glass noodles!
+- 큰일|큰일|big trouble
+- 났다|나다|happened (plain past exclamation) — 큰일 났다 = "we're in trouble!"
+- 당면을|당면|glass noodles (for japchae) + 을 (object)
+- 샀어|사다|bought (casual)
+> 밤 열한 시라서 마트는 이미 문을 닫았을 시간이었어요.|It was 11 p.m., so the mart would already have been closed.
+- 열한|열하나|eleven (→ 열한 before a counter)
+- 시라서|시|o'clock + 라서 ("because it is")
+- 마트는|마트|supermarket + 는 (topic)
+- 문을|문|door + 을 — 문을 닫다 = to close (for business)
+- 닫았을|닫다|close (past guess form, before 시간)
+- 시간이었어요|시간|time + 이었어요 — "it was a time when… would have"
+> 제이크는 자전거를 타고 24시간 편의점을 세 군데나 돌아다닌 끝에 겨우 당면을 찾았어요.|Jake rode his bike around three 24-hour convenience stores before he finally found glass noodles.
+- 자전거를|자전거|bicycle + 를 (object)
+- 24시간|24시간|24 hours (이십사 시간)
+- 편의점을|편의점|convenience store + 을 (object)
+- 군데나|군데|places (counter) + 나 ("as many as")
+- 돌아다닌|돌아다니다|go around (→ 돌아다닌, past)
+- 끝에|끝|end + 에 — -(으)ㄴ 끝에 = "after (a struggle)"
+- 겨우|겨우|barely, finally
+- 찾았어요|찾다|found
+> 다음 날 정오, 초인종이 울리자마자 가족들이 우르르 들어왔어요.|At noon the next day, the moment the doorbell rang, the family poured in.
+- 정오|정오|noon
+- 초인종이|초인종|doorbell + 이 (subject)
+- 울리자마자|울리다|ring + -자마자 ("as soon as")
+- 가족들이|가족|family + 들 + 이 (subject)
+- 우르르|우르르|in a rush, all at once (sound-symbol word)
+- 들어왔어요|들어오다|came in (past)
+> 장모님은 화장지와 세제를 한 아름 들고 오셨어요.|Mother came carrying an armful of toilet paper and detergent.
+- 화장지와|화장지|toilet paper + 와 ("and")
+- 세제를|세제|detergent + 를 (object)
+- 아름|아름|armful
+- 들고|들다|carry + -고 ("and, while carrying")
+- 오셨어요|오다|came (honorific past)
+> 한국에서는 집들이 선물로 휴지나 세제를 주는데, 일이 술술 풀리고 거품처럼 돈이 불어나라는 뜻이래요.|In Korea people give toilet paper or detergent as housewarming gifts — it's said to mean "may things unroll smoothly and may your money grow like bubbles."
+- 한국에서는|한국|Korea + 에서 + 는 ("in Korea, …")
+- 선물로|선물|gift + 로 ("as")
+- 휴지나|휴지|toilet paper + 나 ("or")
+- 주는데|주다|give + -는데 (background: "…, and")
+- 일이|일|things, matters + 이 (subject)
+- 술술|술술|smoothly (like unrolling)
+- 풀리고|풀리다|work out, unravel + -고 ("and")
+- 거품처럼|거품|bubbles + 처럼 ("like")
+- 돈이|돈|money + 이 (subject)
+- 불어나라는|불어나다|swell, grow + -라는 (quoting a wish: "that it should…")
+- 뜻이래요|뜻|meaning + 이래요 ("they say it's") — reported speech
+> 장인어른은 집 구석구석을 둘러보시더니 고개를 끄덕이셨어요.|Father looked around every corner of the house and then nodded.
+- 구석구석을|구석구석|every nook and corner + 을 (object)
+- 둘러보시더니|둘러보다|look around (honorific) + -더니 ("did…, and then")
+- 고개를|고개|head + 를 (object)
+- 끄덕이셨어요|끄덕이다|nodded (honorific past)
+> 장인어른: 해가 잘 드네. 집 잘 골랐다.|Father: It gets good sunlight. You picked a good place.
+- 해가|해|sun + 가 (subject)
+- 드네|들다|enter + -네 (noticing) — 해가 들다 = sunlight comes in
+- 골랐다|고르다|picked (plain past; approving tone)
+> 드디어 식사 시간이 됐어요.|Finally, it was time to eat.
+- 드디어|드디어|finally
+- 됐어요|되다|became (past) — 시간이 되다 = it's time
+> 갈비찜 뚜껑을 열자 달콤한 간장 냄새가 거실에 퍼졌어요.|When he lifted the lid of the braised ribs, a sweet soy sauce smell spread through the living room.
+- 갈비찜|갈비찜|braised short ribs
+- 뚜껑을|뚜껑|lid + 을 (object)
+- 열자|열다|open + -자 ("as soon as, when")
+- 달콤한|달콤하다|sweet (before a noun)
+- 간장|간장|soy sauce
+- 거실에|거실|living room + 에 (in)
+- 퍼졌어요|퍼지다|spread (past)
+> 처남이 한 입 먹어 보더니 눈을 크게 떴어요.|Sujin's brother took a bite and then his eyes went wide.
+- 처남이|처남|wife's brother + 이 (subject)
+- 입|입|mouth(ful) — 한 입 = one bite
+- 먹어|먹다|eat + -어 보다 ("try")
+- 보더니|보다|-어 보더니 = "tried… and then"
+- 크게|크다|big → "wide"
+- 떴어요|뜨다|opened (eyes) (past)
+> 처남: 형, 이거 진짜 형이 만든 거 맞아요? 식당에서 사 온 것 같은데요.|Brother: Bro, did you really make this? It tastes like it's from a restaurant.
+- 형|형|older brother (a man's way of addressing an older man close to him)
+- 형이|형|bro + 이 (subject)
+- 만든|만들다|made (→ 만든 before 거)
+- 거|것|thing
+- 맞아요|맞다|be right — -(으)ㄴ 거 맞아요? = "is it true that…?"
+- 식당에서|식당|restaurant + 에서 ("from")
+- 사|사다|buy + 오다 → "buy and bring"
+- 온|오다|came (→ 온 before 것) — 사 온 것 = "something bought (and brought)"
+- 같은데요|같다|-(으)ㄴ 것 같은데요 = "it seems like…"
+> 제이크: 어젯밤에 당면 찾느라 고생한 보람이 있네요.|Jake: Looks like the struggle hunting for glass noodles last night paid off.
+- 어젯밤에|어젯밤|last night + 에
+- 당면|당면|glass noodles
+- 찾느라|찾다|look for + -느라 ("while busy doing")
+- 고생한|고생하다|went through trouble (→ 고생한 before a noun)
+- 보람이|보람|worthwhile result + 이 (subject) — 보람이 있다 = "it was worth it"
+- 있네요|있다|there is + -네요 (noticing)
+> 수진: 당면은 잡채에 들어갔거든? 갈비찜이랑은 상관없어.|Sujin: The glass noodles went in the japchae, you know. They have nothing to do with the ribs.
+- 당면은|당면|glass noodles + 은 (topic)
+- 잡채에|잡채|japchae + 에 (into)
+- 들어갔거든|들어가다|went in + -거든 ("you know", explaining)
+- 갈비찜이랑은|갈비찜|braised ribs + 이랑 ("with") + 은 (contrast)
+- 상관없어|상관없다|it has nothing to do with it, doesn't matter
+> 모두가 웃음을 터뜨렸어요.|Everyone burst out laughing.
+- 모두가|모두|everyone + 가 (subject)
+- 웃음을|웃음|laughter + 을 (object)
+- 터뜨렸어요|터뜨리다|burst (out) — 웃음을 터뜨리다 = burst out laughing
+> 식사가 끝나고 장모님이 설거지를 하려고 하시자 수진이 말렸어요.|When the meal was over and Mother tried to do the dishes, Sujin stopped her.
+- 식사가|식사|meal + 가 (subject)
+- 끝나고|끝나다|end + -고 ("and")
+- 설거지를|설거지|dishwashing + 를 (object)
+- 하려고|하다|do + -려고 하다 ("try to, be about to")
+- 하시자|하다|(honorific) + -자 ("when, as soon as")
+- 말렸어요|말리다|stopped, held back (past)
+> 수진: 엄마, 오늘은 손님이세요. 그냥 앉아 계세요.|Sujin: Mom, today you're a guest. Just sit down.
+- 손님이세요|손님|guest + 이세요 (honorific "are")
+- 그냥|그냥|just
+- 앉아|앉다|sit + -아 계시다 ("stay seated", honorific)
+- 계세요|계시다|stay, be (honorific request)
+> 장모님은 잠깐 놀라시더니 웃으면서 소파에 앉으셨어요.|Mother looked surprised for a moment, then sat on the sofa with a smile.
+- 잠깐|잠깐|for a moment
+- 놀라시더니|놀라다|be surprised (honorific) + -더니 ("…, and then")
+- 웃으면서|웃다|smile + -(으)면서 ("while")
+- 소파에|소파|sofa + 에 (on)
+- 앉으셨어요|앉다|sat (honorific past)
+> 장모님: 딸이 이렇게 컸네. 이제 엄마를 대접하네.|Mother: My daughter has grown up so much. Now she's the one hosting her mother.
+- 딸이|딸|daughter + 이 (subject)
+- 컸네|크다|grew up (past) + -네 (noticing, with feeling)
+- 엄마를|엄마|mom + 를 (object)
+- 대접하네|대접하다|host, treat + -네 (noticing)
+> 손님들이 모두 돌아간 뒤, 두 사람은 지친 채로 소파에 누웠어요.|After all the guests had gone home, the two of them lay on the sofa, exhausted.
+- 손님들이|손님|guest + 들 + 이 (subject)
+- 모두|모두|all
+- 돌아간|돌아가다|go back (→ 돌아간, past, before 뒤)
+- 뒤|뒤|after — -(으)ㄴ 뒤 = "after doing"
+- 지친|지치다|exhausted (→ 지친 before 채)
+- 채로|채|state — -(으)ㄴ 채로 = "in the state of"
+- 누웠어요|눕다|lay down (ㅂ-irregular: 눕 → 누웠어요)
+> 제이크: 힘들었는데 이상하게 행복하다.|Jake: It was exhausting, but strangely, I'm happy.
+- 힘들었는데|힘들다|was hard + -었는데 ("but")
+- 이상하게|이상하다|strange → 이상하게 "strangely"
+- 행복하다|행복하다|am happy (plain form, a quiet statement)
+> 수진: 우리 내년에도 또 하자. 대신 당면은 미리 사고.|Sujin: Let's do it again next year. But buy the glass noodles in advance.
+- 내년에도|내년|next year + 에 + 도 ("too")
+- 하자|하다|let's do (it)
+- 대신|대신|instead, but in exchange
+- 미리|미리|in advance
+- 사고|사다|buy + -고 (trailing "and…", softening)
+
+@ s20|4|할머니의 옛날이야기|Grandma's story from long ago|Sujin's grandmother tells how she met her husband.
+> 설 연휴 마지막 날, 제이크는 수진의 외할머니 댁에 처음으로 인사를 드리러 갔어요.|On the last day of the Lunar New Year holiday, Jake went to Sujin's grandmother's house to pay his respects for the first time.
+- 설|설|Lunar New Year
+- 연휴|연휴|holiday (consecutive days off)
+- 마지막|마지막|last
+- 수진의|수진|Sujin + 의 ("'s")
+- 외할머니|외할머니|maternal grandmother (mom's mom)
+- 인사를|인사|greeting + 를 (object)
+- 드리러|드리다|give (humble) + -(으)러 ("in order to") — 인사를 드리다 = pay one's respects
+> 외할머니는 올해 아흔 살이신데도 아직 텃밭을 직접 가꾸실 만큼 정정하셨어요.|Grandmother turned ninety this year, but she was still so spry that she tended her vegetable garden herself.
+- 외할머니는|외할머니|maternal grandmother + 는 (topic)
+- 올해|올해|this year
+- 아흔|아흔|ninety (native number)
+- 살이신데도|살|years old + 이시다 (honorific "is") + -ㄴ데도 ("even though")
+- 아직|아직|still
+- 텃밭을|텃밭|vegetable garden + 을 (object)
+- 직접|직접|personally, herself
+- 가꾸실|가꾸다|tend, cultivate (honorific, before 만큼)
+- 만큼|만큼|to the extent that
+- 정정하셨어요|정정하다|be hale, spry (said of the elderly; honorific)
+> 할머니: 네가 그 미국 사위구나. 손 좀 줘 봐.|Grandmother: So you're the American son-in-law. Give me your hand.
+- 네가|너|you + 가 → 네가
+- 그|그|that (the one I heard about)
+- 미국|미국|American, USA
+- 사위구나|사위|son-in-law + 구나 ("so you're…!", realization)
+- 손|손|hand
+- 줘|주다|give + -어 보다 ("try") → 줘 봐 = "let me see"
+- 봐|보다|-어 봐 = "go ahead and…" (casual)
+> 할머니는 제이크의 손을 한참 만지시더니 고개를 끄덕이셨어요.|Grandmother held Jake's hand for a long while, then nodded.
+- 할머니는|할머니|grandmother + 는 (topic)
+- 제이크의|제이크|Jake + 의 ("'s")
+- 손을|손|hand + 을 (object)
+- 한참|한참|for quite a while
+- 만지시더니|만지다|touch, feel (honorific) + -더니 ("…, and then")
+- 고개를|고개|head + 를 (object)
+- 끄덕이셨어요|끄덕이다|nodded (honorific past)
+> 할머니: 손이 따뜻하네. 마음도 따뜻하겠다.|Grandmother: Your hands are warm. Your heart must be warm too.
+- 손이|손|hand + 이 (subject)
+- 따뜻하네|따뜻하다|warm + -네 (noticing)
+- 마음도|마음|heart + 도 ("also")
+- 따뜻하겠다|따뜻하다|warm + -겠다 ("must be", guess)
+> 점심을 먹고 나서 할머니는 오래된 상자에서 흑백 사진 한 장을 꺼내셨어요.|After lunch, Grandmother took a black-and-white photo out of an old box.
+- 점심을|점심|lunch + 을 (object)
+- 먹고|먹다|eat + -고 나서 ("after")
+- 나서|나다|-고 나서 = "after doing"
+- 오래된|오래되다|old (before a noun)
+- 상자에서|상자|box + 에서 ("from")
+- 흑백|흑백|black and white
+- 사진|사진|photo
+- 장을|장|counter for flat things (photos, sheets) + 을
+- 꺼내셨어요|꺼내다|took out (honorific past)
+> 사진 속에는 수줍게 웃는 젊은 여자와 군복을 입은 남자가 서 있었어요.|In the photo stood a shyly smiling young woman and a man in a military uniform.
+- 속에는|속|inside + 에 + 는 ("in (the photo), …")
+- 수줍게|수줍다|shy → 수줍게 "shyly"
+- 웃는|웃다|smile (→ 웃는 before a noun)
+- 젊은|젊다|young (before a noun)
+- 여자와|여자|woman + 와 ("and")
+- 군복을|군복|military uniform + 을 (object)
+- 입은|입다|wearing (→ 입은, state from having put on)
+- 남자가|남자|man + 가 (subject)
+- 서|서다|stand + -어 있다 ("be standing")
+- 있었어요|있다|-어 있었어요 = "was (standing)"
+> 할머니: 이게 할아버지야. 그때 나는 열아홉 살이었어.|Grandmother: This is Grandpa. I was nineteen then.
+- 이게|이것|this (이것 + 이 → 이게)
+- 할아버지야|할아버지|grandfather + 야 ("is", casual)
+- 그때|그때|then
+- 나는|나|I + 는 (topic)
+- 열아홉|열아홉|nineteen (native)
+- 살이었어|살|years old + 이었어 ("was", casual)
+> 할머니가 사시던 마을은 산골이라서 버스가 하루에 한 번밖에 안 다녔대요.|The village where Grandmother lived was up in the mountains, so the bus only came once a day, she said.
+- 할머니가|할머니|grandmother + 가 (subject)
+- 사시던|살다|lived (honorific + -던: past, recalled)
+- 마을은|마을|village + 은 (topic)
+- 산골이라서|산골|mountain village + 이라서 ("because it is")
+- 버스가|버스|bus + 가 (subject)
+- 하루에|하루|one day + 에 ("per")
+- 번밖에|번|time(s) + 밖에 ("only", with a negative)
+- 다녔대요|다니다|run, go regularly (past) + -대요 ("she said", reported)
+> 할머니: 할아버지는 휴가 나올 때마다 그 버스를 타고 우리 집 앞을 지나가곤 했어.|Grandmother: Every time Grandpa came home on leave, he would take that bus past our house.
+- 할아버지는|할아버지|grandfather + 는 (topic)
+- 휴가|휴가|leave, time off (military)
+- 나올|나오다|come out (before 때)
+- 때마다|때|time + 마다 ("every")
+- 버스를|버스|bus + 를 (object)
+- 집|집|house
+- 앞을|앞|front + 을 (path: "past the front of")
+- 지나가곤|지나가다|pass by + -곤 하다 ("used to, would (habitually)")
+- 했어|하다|-곤 했어 = "used to…" (casual)
+> 할머니: 그런데 어느 날은 버스에서 안 내리고 일부러 종점까지 갔다가 걸어서 돌아왔대.|Grandmother: But one day, they say, he didn't get off — he deliberately rode to the last stop and then walked all the way back.
+- 그런데|그런데|but
+- 어느|어느|one, a certain
+- 날은|날|day + 은 (topic)
+- 버스에서|버스|bus + 에서 ("from")
+- 내리고|내리다|get off + -고 ("and")
+- 일부러|일부러|on purpose
+- 종점까지|종점|last stop, terminal + 까지 ("all the way to")
+- 갔다가|가다|went + -았다가 ("went, and then (reversed)")
+- 걸어서|걷다|walk + -어서 → "on foot"
+- 돌아왔대|돌아오다|came back (past) + -대 ("they say", casual)
+> 제이크: 왜요? 할머니 보려고요?|Jake: Why? To see you, Grandma?
+- 왜요|왜|why + 요 (polite)
+- 할머니|할머니|grandma
+- 보려고요|보다|see + -(으)려고요 ("in order to…?", polite)
+> 할머니: 그렇지. 우물가에서 물을 긷고 있던 나한테 길을 묻는 척하면서 말을 걸었어.|Grandmother: That's right. He started talking to me while I was drawing water at the well, pretending to ask for directions.
+- 그렇지|그렇다|that's right + -지
+- 우물가에서|우물가|beside the well + 에서 (at)
+- 물을|물|water + 을 (object)
+- 긷고|긷다|draw (water) + -고 있다 ("be -ing")
+- 있던|있다|was (-ing) (→ 있던, recalled past, before a noun)
+- 나한테|나|me + 한테 ("to")
+- 길을|길|way, directions + 을 (object)
+- 묻는|묻다|ask (→ 묻는 before 척)
+- 척하면서|척하다|pretend + -면서 ("while")
+- 말을|말|words + 을 — 말을 걸다 = start a conversation with
+- 걸었어|걸다|started (talking) (casual past)
+> 할머니: 그 동네에서 평생 산 사람이 길을 모를 리가 없잖아.|Grandmother: There's no way someone who'd lived his whole life in that area didn't know the way, right?
+- 동네에서|동네|neighborhood + 에서 (in)
+- 평생|평생|whole life
+- 산|살다|lived (→ 산 before a noun; ㄹ drops)
+- 사람이|사람|person + 이 (subject)
+- 모를|모르다|not know (before 리)
+- 리가|리|reason, possibility — -(으)ㄹ 리가 없다 = "there's no way that…"
+- 없잖아|없다|isn't + -잖아 ("you know, right?")
+> 모두가 크게 웃었고 수진은 처음 듣는 이야기라며 눈을 반짝였어요.|Everyone laughed loudly, and Sujin's eyes sparkled, saying she'd never heard this story.
+- 크게|크다|big → "loudly"
+- 웃었고|웃다|laughed + -고 ("and")
+- 처음|처음|first time
+- 듣는|듣다|hear (before a noun)
+- 이야기라며|이야기|story + 라며 ("saying it was…")
+- 눈을|눈|eyes + 을 (object)
+- 반짝였어요|반짝이다|sparkled (past)
+> 할머니: 그 시절엔 다들 가난했지만 정은 많았어.|Grandmother: Back then everyone was poor, but there was a lot of warmth.
+- 시절엔|시절|era, days + 에 + 는 → 엔 ("in those days")
+- 다들|다들|everyone
+- 가난했지만|가난하다|was poor + -지만 ("but")
+- 정은|정|warmth, affection (a deep Korean feeling of attachment) + 은 (contrast)
+- 많았어|많다|was a lot (casual)
+> 할머니: 쌀이 없으면 옆집에서 빌리고, 김치를 담그면 온 동네가 나눠 먹었지.|Grandmother: If you ran out of rice, you borrowed from next door, and when you made kimchi, the whole village shared it.
+- 쌀이|쌀|rice (uncooked) + 이 (subject)
+- 없으면|없다|not have + -(으)면 ("if")
+- 옆집에서|옆집|next door + 에서 ("from")
+- 빌리고|빌리다|borrow + -고 ("and")
+- 김치를|김치|kimchi + 를 (object)
+- 담그면|담그다|make (kimchi) + -면 ("when")
+- 온|온|whole
+- 동네가|동네|village, neighborhood + 가 (subject)
+- 나눠|나누다|share + 먹다 → "share (and eat)"
+- 먹었지|먹다|ate + -지 (recalling)
+> 이야기를 듣던 제이크는 조심스럽게 물어봤어요.|Jake, who had been listening, asked carefully.
+- 듣던|듣다|was listening (→ 듣던, before a noun)
+- 조심스럽게|조심스럽다|careful → "carefully"
+- 물어봤어요|물어보다|asked (past)
+> 제이크: 할머니, 할아버지가 많이 보고 싶으시죠?|Jake: Grandma, you must miss Grandpa a lot, don't you?
+- 할아버지가|할아버지|grandfather + 가 (subject)
+- 많이|많이|a lot
+- 보고|보다|see + -고 싶다 ("want to") → 보고 싶다 = miss
+- 싶으시죠|싶다|want (honorific) + -죠 ("right?")
+> 할머니는 잠시 창밖을 보시다가 천천히 대답하셨어요.|Grandmother looked out the window for a while, then answered slowly.
+- 잠시|잠시|for a moment
+- 창밖을|창밖|outside the window + 을 (object)
+- 보시다가|보다|look (honorific) + -다가 ("was doing…, then")
+- 천천히|천천히|slowly
+- 대답하셨어요|대답하다|answered (honorific past)
+> 할머니: 보고 싶지. 근데 이렇게 손주들이 웃는 걸 보면, 할아버지가 옆에 있는 것 같아.|Grandmother: Of course I miss him. But when I see my grandchildren laughing like this, it feels like he's right beside me.
+- 싶지|싶다|want + -지 ("of course") — 보고 싶지 = "of course I miss him"
+- 근데|그런데|but (casual)
+- 이렇게|이렇게|like this
+- 손주들이|손주|grandchild + 들 + 이 (subject)
+- 웃는|웃다|laugh (before 걸)
+- 걸|것|thing + 을 → "(the) laughing"
+- 보면|보다|see + -면 ("when")
+- 할아버지가|할아버지|grandpa + 가 (subject)
+- 옆에|옆|side + 에 → "beside (me)"
+- 있는|있다|be (before 것)
+- 것|것|thing — part of -는 것 같다
+- 같아|같다|-는 것 같아 = "it feels like"
+> 할머니: 너희도 서로 아끼면서 오래오래 살아라.|Grandmother: You two should also take care of each other and live a long, long life.
+- 너희도|너희|you (plural) + 도 ("also")
+- 서로|서로|each other
+- 아끼면서|아끼다|cherish + -면서 ("while")
+- 오래오래|오래오래|for a very long time
+- 살아라|살다|live (-아라: plain command, a blessing from an elder)
+> 돌아오는 차 안에서 제이크는 아무 말 없이 수진의 손을 꼭 잡았어요.|In the car on the way back, Jake held Sujin's hand tightly without a word.
+- 돌아오는|돌아오다|come back (before a noun)
+- 차|차|car
+- 안에서|안|inside + 에서 (in)
+- 아무|아무|any — 아무 말 없이 = "without a word"
+- 말|말|word
+- 없이|없이|without
+- 손을|손|hand + 을 (object)
+- 꼭|꼭|tightly
+- 잡았어요|잡다|held (past)
+> 수진: 왜 그래?|Sujin: What's up?
+- 왜|왜|why — 왜 그래? = "what's wrong? why are you acting like that?"
+- 그래|그렇다|be like that (casual)
+> 제이크: 그냥. 우리도 할머니 할아버지처럼 늙고 싶어서.|Jake: No reason. I just want us to grow old like Grandma and Grandpa.
+- 그냥|그냥|just, no reason
+- 우리도|우리|we + 도 ("also")
+- 할머니|할머니|grandma
+- 할아버지처럼|할아버지|grandpa + 처럼 ("like")
+- 늙고|늙다|grow old + -고 싶다 ("want to")
+- 싶어서|싶다|want + -어서 ("because") — trailing: "(it's) because I want…"

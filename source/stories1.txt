@@ -1,0 +1,231 @@
+@ s01|1|마트에 가요|Going to the mart|Jake and Sujin shop for dinner.
+> 오늘은 토요일이에요.|Today is Saturday.
+- 오늘은|오늘|today + 은 (topic marker): "as for today"
+- 토요일이에요|토요일|Saturday + 이에요 ("is", polite)
+> 제이크와 수진은 마트에 가요.|Jake and Sujin go to the supermarket.
+- 제이크와|제이크|Jake + 와 ("and", after a vowel)
+- 수진은|수진|Sujin + 은 (topic marker)
+- 마트에|마트|supermarket + 에 (to, destination)
+- 가요|가다|go (polite present)
+> 저녁에 김치찌개를 만들 거예요.|They're going to make kimchi stew for dinner.
+- 저녁에|저녁|evening/dinner + 에 (at, time)
+- 김치찌개를|김치찌개|kimchi stew + 를 (object marker)
+- 만들|만들다|make: future stem form, used before 거예요
+- 거예요|-(으)ㄹ 거예요|"will / going to": future plan
+> 수진: 두부 샀어?|Sujin: Did you get tofu?
+- 두부|두부|tofu (object marker dropped, normal in speech)
+- 샀어|사다|bought: 사 + 았 → 샀, casual 반말 question
+> 제이크: 응, 두부하고 돼지고기 샀어.|Jake: Yeah, I got tofu and pork.
+- 응|응|yeah (casual "yes")
+- 두부하고|두부|tofu + 하고 ("and")
+- 돼지고기|돼지고기|pork
+> 수진: 고마워. 파도 하나 사자.|Sujin: Thanks. Let's buy a green onion too.
+- 고마워|고맙다|thanks (casual form of 고맙다)
+- 파도|파|green onion + 도 ("also, too")
+- 하나|하나|one
+- 사자|사다|let's buy: -자 = "let's" (casual)
+> 마트에 사람이 많아요.|There are a lot of people at the mart.
+- 사람이|사람|people + 이 (subject marker)
+- 많아요|많다|are many, a lot (polite)
+> 그래서 줄이 길어요.|So the line is long.
+- 그래서|그래서|so, therefore
+- 줄이|줄|line, queue + 이 (subject)
+- 길어요|길다|is long (polite)
+> 제이크는 과자도 하나 골라요.|Jake picks out a snack too.
+- 제이크는|제이크|Jake + 는 (topic)
+- 과자도|과자|snack + 도 ("too")
+- 골라요|고르다|picks, chooses: 르-irregular (고르 → 골라)
+> 수진이 웃어요. "또 과자야?"|Sujin laughs. "Snacks again?"
+- 수진이|수진|Sujin + 이 (subject marker after a name ending in ㄴ)
+- 웃어요|웃다|laughs, smiles (polite)
+- 또|또|again
+- 과자야|과자|snack + 야 ("is it?", casual 이다 after a vowel)
+
+@ s02|1|비 오는 아침|A rainy morning|A morning at home before work.
+> 아침에 비가 와요.|It's raining in the morning.
+- 아침에|아침|morning + 에 (at, time)
+- 비가|비|rain + 가 (subject)
+- 와요|오다|comes: rain "comes" in Korean (= it rains)
+> 수진은 일찍 일어났어요.|Sujin got up early.
+- 일찍|일찍|early
+- 일어났어요|일어나다|got up: 일어나 + 았 → 일어났어요
+> 제이크는 아직 자요.|Jake is still sleeping.
+- 아직|아직|still, (not) yet
+- 자요|자다|sleeps, is sleeping
+> 수진: 자기야, 일어나. 늦겠다.|Sujin: Honey, wake up. We'll be late.
+- 자기야|자기|honey (term of endearment) + 야 (calling someone)
+- 일어나|일어나다|wake up (casual, gentle here)
+- 늦겠다|늦다|will be late: -겠- = guess about what's about to happen
+> 제이크: 몇 시야?|Jake: What time is it?
+- 몇|몇|how many / what (number)
+- 시야|시|o'clock + 야 (casual "is it")
+- 시|시|o'clock
+> 수진: 일곱 시 반이야.|Sujin: It's seven thirty.
+- 일곱|일곱|seven (native number, used for hours)
+- 반이야|반|half + 이야 (casual "is", after a consonant)
+> 제이크는 빨리 샤워해요.|Jake showers quickly.
+- 빨리|빨리|quickly
+- 샤워해요|샤워하다|showers (polite)
+> 수진은 커피를 두 잔 만들어요.|Sujin makes two cups of coffee.
+- 커피를|커피|coffee + 를 (object)
+- 두|둘|two (native number; 둘 → 두 before a counter)
+- 잔|잔|counter for cups/glasses
+- 만들어요|만들다|makes (polite)
+> 제이크: 우산 어디 있어?|Jake: Where's the umbrella?
+- 우산|우산|umbrella
+- 어디|어디|where
+- 있어|있다|is (located), casual
+> 수진: 현관에 있어. 잘 다녀와!|Sujin: It's by the front door. Have a good day!
+- 현관에|현관|entryway + 에 (at, location)
+- 잘|잘|well
+- 다녀와|다녀오다|go and come back: 잘 다녀와 = "have a good day / come back safe"
+
+@ s03|1|장모님 댁에서|At Mother's house|A Sunday lunch with the in-laws.
+> 일요일에 장모님 댁에 갔어요.|On Sunday we went to Sujin's mom's house.
+- 일요일에|일요일|Sunday + 에 (on, time)
+- 장모님|장모님|mother-in-law (wife's mother)
+- 댁에|댁|home (honorific for 집) + 에 (to)
+- 갔어요|가다|went (가 + 았 → 갔어요)
+> 제이크: 안녕하세요, 어머님!|Jake: Hello, Mother!
+- 안녕하세요|안녕하다|hello (polite greeting)
+- 어머님|어머님|Mother (respectful; how a son-in-law often addresses her)
+> 장모님: 어서 와. 배고프지?|Mother: Come on in. You must be hungry, right?
+- 어서|어서|quickly, come on (used in welcomes)
+- 와|오다|come (casual, warm here)
+- 배고프지|배고프다|hungry + -지 ("right?", seeking agreement)
+> 식탁에 음식이 정말 많아요.|There's so much food on the table.
+- 식탁에|식탁|dining table + 에 (on, location)
+- 음식이|음식|food + 이 (subject)
+- 정말|정말|really
+- 많아요|많다|is a lot
+> 불고기, 잡채, 그리고 반찬이 많아요.|Bulgogi, japchae, and lots of side dishes.
+- 불고기|불고기|bulgogi (marinated grilled beef)
+- 잡채|잡채|japchae (glass noodles with vegetables)
+- 그리고|그리고|and
+- 반찬이|반찬|side dishes + 이 (subject)
+> 제이크: 잘 먹겠습니다!|Jake: Thank you for the meal! (before eating)
+- 먹겠습니다|먹다|"I will eat": -겠습니다 is formal intention; 잘 먹겠습니다 is the set phrase said before eating
+> 장모님: 많이 먹어. 더 있어.|Mother: Eat plenty. There's more.
+- 많이|많이|a lot
+- 먹어|먹다|eat (casual; elders speak this way warmly)
+- 더|더|more
+> 제이크: 어머님, 이 잡채 진짜 맛있어요.|Jake: Mother, this japchae is really delicious.
+- 이|이|this
+- 진짜|진짜|really
+- 맛있어요|맛있다|is delicious (polite)
+> 장모님이 웃으세요.|Mother smiles.
+- 장모님이|장모님|mother-in-law + 이 (subject)
+- 웃으세요|웃다|smiles: -(으)세요 here is the honorific present (respect for the subject)
+> 제이크: 잘 먹었습니다. 설거지는 제가 할게요.|Jake: Thank you for the meal. I'll do the dishes.
+- 먹었습니다|먹다|"I ate": 잘 먹었습니다 is said after a meal to thank the host
+- 설거지는|설거지|dishwashing + 는 (topic: "as for the dishes")
+- 제가|저|I (humble) + 가 (subject)
+- 할게요|하다|I'll do it: -(으)ㄹ게요 = an offer or promise
+
+@ s04|2|김치찌개 만들기|Making kimchi stew|Jake cooks dinner for the first time.
+> 오늘은 제이크가 처음으로 김치찌개를 만들어요.|Today Jake is making kimchi stew for the first time.
+- 제이크가|제이크|Jake + 가 (subject)
+- 처음으로|처음|first time + 으로 → "for the first time"
+> 수진은 회사에서 늦게 와서 제이크가 요리하기로 했어요.|Sujin is coming home late from work, so Jake decided to cook.
+- 회사에서|회사|company, office + 에서 (from)
+- 늦게|늦다|late: -게 turns the adjective into an adverb
+- 와서|오다|comes + -아서 ("so, because")
+- 요리하기로|요리하다|cook + -기로 하다 = "decide to"
+- 했어요|하다|did (past of 하다); after -기로 it means "decided to"
+> 먼저 김치를 썰고 돼지고기를 볶아요.|First he chops the kimchi and stir-fries the pork.
+- 먼저|먼저|first
+- 김치를|김치|kimchi + 를 (object)
+- 썰고|썰다|chop + -고 ("and then")
+- 돼지고기를|돼지고기|pork + 를 (object)
+- 볶아요|볶다|stir-fries
+> 그다음에 물을 넣고 끓여요.|After that, he adds water and brings it to a boil.
+- 그다음에|그다음|after that, next + 에
+- 물을|물|water + 을 (object)
+- 넣고|넣다|put in + -고 ("and")
+- 끓여요|끓이다|boils (cooks in liquid)
+> 맛을 봤는데 좀 싱거워요.|He tasted it, but it's a bit bland.
+- 맛을|맛|taste + 을 (object)
+- 봤는데|보다|saw/tried (맛을 보다 = to taste) + -는데 ("but", sets up what comes next)
+- 좀|좀|a bit
+- 싱거워요|싱겁다|is bland: ㅂ-irregular (싱겁 → 싱거워요)
+> 그래서 고춧가루와 간장을 조금 더 넣었어요.|So he added a little more chili powder and soy sauce.
+- 고춧가루와|고춧가루|red chili powder + 와 ("and")
+- 간장을|간장|soy sauce + 을 (object)
+- 조금|조금|a little
+- 넣었어요|넣다|put in (past)
+> 여덟 시에 수진이 집에 왔어요.|At eight, Sujin came home.
+- 여덟|여덟|eight (native number for hours)
+- 시에|시|o'clock + 에 (at)
+- 집에|집|home + 에 (to)
+- 왔어요|오다|came (오 + 았 → 왔어요)
+> 수진: 와, 냄새 좋다! 네가 만들었어?|Sujin: Wow, it smells great! You made this?
+- 와|와|wow
+- 냄새|냄새|smell
+- 좋다|좋다|is good: plain form used as an exclamation
+- 네가|너|you (casual) + 가 → 네가 (often pronounced 니가)
+- 만들었어|만들다|made (casual question)
+> 제이크: 응. 맛있을지 모르겠어.|Jake: Yeah. I'm not sure if it'll taste good.
+- 맛있을지|맛있다|whether it will be tasty: -(으)ㄹ지 = "whether"
+- 모르겠어|모르다|"I don't know": -겠- softens it ("I'm not sure")
+> 수진은 한 숟가락 먹고 크게 웃었어요.|Sujin took a spoonful and broke into a big smile.
+- 한|하나|one (하나 → 한 before a noun)
+- 숟가락|숟가락|spoon(ful)
+- 먹고|먹다|eat + -고 ("and then")
+- 크게|크다|big: -게 makes it an adverb ("in a big way" → a big smile, loudly)
+- 웃었어요|웃다|laughed, smiled (past)
+> 수진: 우리 엄마 찌개보다 맛있는데?|Sujin: It's tastier than my mom's stew, you know?
+- 우리|우리|our; Koreans say "our mom" for "my mom"
+- 엄마|엄마|mom
+- 찌개보다|찌개|stew + 보다 ("than")
+- 맛있는데|맛있다|is tasty + -는데 (trailing, playful "you know?")
+> 제이크: 그 말은 어머님한테 하지 마.|Jake: Don't tell your mom that.
+- 그|그|that
+- 말은|말|words, remark + 은 (topic)
+- 어머님한테|어머님|Mother + 한테 ("to" a person)
+- 하지|하다|do/say + -지 마 (part of "don't")
+- 마|말다|don't: -지 마 = "don't (do)", casual
+
+@ s05|2|지하철에서|On the subway|Jake loses his umbrella.
+> 제이크는 지하철을 타고 출근해요.|Jake takes the subway to work.
+- 지하철을|지하철|subway + 을 (object)
+- 타고|타다|ride + -고 ("and" → by taking)
+- 출근해요|출근하다|goes to work
+> 오늘은 지하철에 사람이 너무 많았어요.|Today there were way too many people on the subway.
+- 지하철에|지하철|subway + 에 (in/on)
+- 너무|너무|too, very
+- 많았어요|많다|were many (past)
+> 회사 앞 역에서 내렸는데 손이 좀 가벼웠어요.|He got off at the station in front of his office, but his hands felt a bit light.
+- 회사|회사|company, office
+- 앞|앞|front
+- 역에서|역|station + 에서 (at, where an action happens)
+- 내렸는데|내리다|got off + -는데 ("but", background)
+- 손이|손|hand + 이 (subject)
+- 가벼웠어요|가볍다|was light: ㅂ-irregular (가볍 → 가벼웠어요)
+> 우산을 지하철에 두고 내렸어요!|He'd left his umbrella on the subway!
+- 우산을|우산|umbrella + 을 (object)
+- 두고|두다|leave (somewhere) + -고 → "left it and…"
+- 내렸어요|내리다|got off (past)
+> 밖에는 비가 많이 오고 있었어요.|Outside, it was raining hard.
+- 밖에는|밖|outside + 에 + 는 (contrast: "outside, though")
+- 오고|오다|come + -고 있다 (progressive)
+- 있었어요|있다|was (-고 있었어요 = "was …-ing")
+> 제이크는 수진한테 문자를 보냈어요.|Jake texted Sujin.
+- 수진한테|수진|Sujin + 한테 ("to" a person)
+- 문자를|문자|text message + 를 (object)
+- 보냈어요|보내다|sent (보내 + 었 → 보냈어요)
+> 제이크: 우산 또 잃어버렸어. ㅠㅠ|Jake: I lost my umbrella again. 😢
+- 잃어버렸어|잃어버리다|lost (casual past); -어 버리다 adds "oops, it's gone"
+- ㅠㅠ|ㅠㅠ|crying eyes emoticon
+> 수진: 또? 괜찮아. 편의점에서 하나 사.|Sujin: Again? It's okay. Just buy one at a convenience store.
+- 또|또|again
+- 괜찮아|괜찮다|it's okay (casual)
+- 편의점에서|편의점|convenience store + 에서 (at)
+- 사|사다|buy (casual; here a gentle suggestion)
+> 제이크는 편의점에서 노란 우산을 샀어요.|Jake bought a yellow umbrella at the convenience store.
+- 노란|노랗다|yellow (노랗다 → 노란 before a noun; ㅎ-irregular)
+- 샀어요|사다|bought (past)
+> 집에 이제 우산이 일곱 개 있어요.|Now there are seven umbrellas at home.
+- 이제|이제|now
+- 우산이|우산|umbrella + 이 (subject)
+- 개|개|counter for things
+- 있어요|있다|there are

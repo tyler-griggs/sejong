@@ -1,0 +1,69 @@
+#life|Work, tech & daily life
+일|work; task; matter|오늘 일 많아.|I have a lot of work today.|무슨 일 하세요?|What do you do for work?|무슨 일이야? = What's going on?
+회사|company, office|회사 끝나고 갈게.|I'll go after work.|회사가 어디에 있어요?|Where's your company?|
+직장|workplace, job|직장 옮겼어.|I changed jobs.|직장 생활 어떠세요?|How's work life?|
+출근하다|to go to work|오늘 출근해?|Are you working today?|몇 시에 출근하세요?|What time do you go to work?|
+퇴근하다|to get off work|퇴근했어?|Are you off work?|퇴근하고 들를게요.|I'll stop by after work.|
+회의|meeting|회의 중이야.|I'm in a meeting.|회의가 길어졌어요.|The meeting ran long.|
+휴가|vacation, time off|휴가 내고 한국 가.|I'm taking time off to go to Korea.|휴가 잘 보내세요.|Enjoy your vacation.|
+월급|monthly salary|월급날이다!|It's payday!|월급이 들어왔어요.|My salary came in.|
+연구|research|AI 연구해.|I do AI research.|어떤 연구 하세요?|What kind of research do you do?|
+인공지능|artificial intelligence|인공지능 회사에서 일해.|I work at an AI company.|인공지능을 만드는 일을 해요.|My work is building AI.|AI (에이아이) is also used.
+컴퓨터|computer|컴퓨터 좀 켜 줄래?|Could you turn on the computer?|컴퓨터 잘하시네요.|You're good with computers.|
+노트북|laptop|노트북 가져왔어?|Did you bring your laptop?|노트북으로 일해요.|I work on my laptop.|
+휴대폰|cell phone|휴대폰 어디 있지?|Where's my phone?|휴대폰 번호 알려 주세요.|Please tell me your phone number.|핸드폰 is just as common.
+충전하다|to charge|폰 충전해야 돼.|I need to charge my phone.|충전기 있으세요?|Do you have a charger?|
+배터리|battery|배터리 다 됐어.|My battery's dead.|배터리가 얼마 없어요.|I don't have much battery.|
+문자|text message|문자 보내 줘.|Text me.|문자 드릴게요.|I'll text you.|카톡 (KakaoTalk) is how most people message.
+카톡|KakaoTalk message|도착하면 카톡 해 줘.|Message me on Kakao when you get there.|카톡으로 보내 드릴게요.|I'll send it on KakaoTalk.|
+사진|photo|사진 찍어 줄게.|I'll take your picture.|사진 잘 나왔어요.|The photo came out well.|
+영상|video|영상 통화 하자.|Let's video call.|영상 보내 드릴게요.|I'll send you the video.|영상통화 = video call.
+인터넷|internet|인터넷이 안 돼.|The internet isn't working.|인터넷 빨라요?|Is the internet fast?|
+와이파이|Wi-Fi|와이파이 연결됐어?|Are you connected to Wi-Fi?|와이파이 비밀번호 있어요?|Do you have the Wi-Fi password?|
+앱|app|이 앱 써 봐.|Try this app.|앱 깔아 드릴게요.|I'll install the app for you.|깔다 = to install.
+비밀|secret|이건 비밀이야.|This is a secret.|비밀 지켜 주세요.|Please keep it a secret.|
+문제|problem; question|문제없어.|No problem.|무슨 문제 있어요?|Is there a problem?|
+이유|reason|이유가 뭐야?|What's the reason?|특별한 이유는 없어요.|There's no special reason.|
+소식|news (personal)|좋은 소식 있어!|I have good news!|좋은 소식 들었어요.|I heard the good news.|
+뉴스|news (media)|뉴스 봤어?|Did you see the news?|뉴스에 나왔어요.|It was on the news.|
+경험|experience|좋은 경험이었어.|It was a good experience.|경험이 많으세요.|You have a lot of experience.|
+기회|opportunity|좋은 기회다.|It's a good opportunity.|기회가 되면 또 올게요.|If I get the chance, I'll come again.|
+도움|help|도움이 많이 됐어.|It was a big help.|도움이 필요하면 말씀하세요.|Tell me if you need help.|
+실수|mistake|실수했어.|I made a mistake.|제 실수예요.|It's my mistake.|
+습관|habit|나쁜 습관이야.|It's a bad habit.|좋은 습관이네요.|That's a good habit.|
+취미|hobby|취미가 뭐야?|What's your hobby?|취미가 어떻게 되세요?|What are your hobbies?|
+운동|exercise; sports|운동 좀 해야겠다.|I should exercise.|무슨 운동 하세요?|What sports do you do?|
+영화|movie|영화 보러 갈래?|Want to go see a movie?|영화 좋아하세요?|Do you like movies?|
+드라마|TV drama|요즘 무슨 드라마 봐?|What drama are you watching these days?|그 드라마 보세요?|Do you watch that drama?|
+음악|music|음악 좀 틀어 줘.|Put on some music.|무슨 음악 좋아하세요?|What music do you like?|
+노래|song|이 노래 좋다.|I like this song.|노래 한 곡 부르세요.|Sing a song.|노래를 부르다 = to sing a song.
+노래방|karaoke room|노래방 가자!|Let's go to karaoke!|노래방 자주 가세요?|Do you go to karaoke often?|
+게임|game|게임 하자.|Let's play a game.|게임 좋아하세요?|Do you like games?|
+책|book|무슨 책 읽어?|What book are you reading?|책 많이 읽으세요?|Do you read a lot of books?|
+등산|hiking|주말에 등산 가자.|Let's go hiking this weekend.|등산 좋아하세요?|Do you like hiking?|Hiking is a huge pastime for Korean elders.
+캠핑|camping|캠핑 가고 싶다.|I want to go camping.|캠핑 자주 가세요?|Do you go camping often?|
+요가|yoga|요가 시작했어.|I started yoga.|요가 하세요?|Do you do yoga?|
+수영|swimming|수영할 줄 알아?|Can you swim?|수영 잘하세요?|Are you a good swimmer?|
+축구|soccer|축구 보자.|Let's watch soccer.|축구 좋아하세요?|Do you like soccer?|
+야구|baseball|야구 보러 가자.|Let's go to a baseball game.|어느 팀 응원하세요?|Which team do you root for?|응원하다 = to cheer for.
+골프|golf|아빠 골프 치러 갔어.|Dad went to play golf.|골프 치세요?|Do you play golf?|
+낚시|fishing|낚시하러 가자.|Let's go fishing.|낚시 좋아하세요?|Do you like fishing?|
+사진 찍다|to take a picture|여기서 사진 찍자.|Let's take a picture here.|사진 찍어 드릴까요?|Shall I take your picture?|
+파티|party|파티 하자!|Let's have a party!|파티 준비하셨어요?|Did you prepare for the party?|
+모임|gathering, get-together|오늘 모임 있어.|I have a get-together today.|모임 잘 다녀오세요.|Enjoy your gathering.|
+한국어|Korean language|한국어 더 잘하고 싶어.|I want to get better at Korean.|한국어 많이 늘었어요?|Has my Korean improved a lot?|늘다 = to improve, increase.
+영어|English|영어로 뭐야?|What is it in English?|영어 잘하시네요.|Your English is good.|
+발음|pronunciation|발음 좋다.|Your pronunciation is good.|발음이 어려워요.|Pronunciation is hard.|
+단어|word|이 단어 무슨 뜻이야?|What does this word mean?|단어를 많이 외웠어요.|I memorized a lot of words.|외우다 = to memorize.
+뜻|meaning|무슨 뜻이야?|What does it mean?|그게 무슨 뜻이에요?|What does that mean?|
+외국인|foreigner|외국인 손님 많다.|There are many foreign customers.|외국인인데 한국어 잘하시네요.|You speak Korean well for a foreigner.|
+미국|USA|미국에서 왔어.|I came from the US.|미국 어디에 사세요?|Where in the US do you live?|
+한국|Korea|한국 진짜 좋아.|I really like Korea.|한국 생활 어떠세요?|How's life in Korea?|
+고향|hometown|고향이 어디야?|Where's your hometown?|고향이 어디세요?|Where is your hometown?|
+나라|country|어느 나라 사람이야?|What country are you from?|어느 나라에서 오셨어요?|Which country are you from?|
+문화|culture|문화가 많이 달라.|The culture is very different.|한국 문화가 재미있어요.|Korean culture is interesting.|
+번호|number (phone, etc.)|번호 줄래?|Can I have your number?|번호가 어떻게 되세요?|What's your number?|
+주소|address|주소 보내 줘.|Send me the address.|주소 알려 주세요.|Please tell me the address.|
+날짜|date|날짜 정했어?|Did you set the date?|날짜가 언제예요?|What's the date?|
+돈 벌다|to earn money|돈 벌어야지.|Gotta make money.|돈 많이 버세요.|Make lots of money. (a common well-wish)|
+그만두다|to quit|회사 그만뒀어.|I quit my job.|왜 그만두셨어요?|Why did you quit?|

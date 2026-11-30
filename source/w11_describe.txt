@@ -1,0 +1,60 @@
+#desc|Describing things
+좋다|(be) good|좋아!|Sounds good!|좋아요.|Okay. / Good.|
+나쁘다|(be) bad|나쁘지 않네.|Not bad.|날씨가 나빠요.|The weather is bad.|
+크다|(be) big|너무 커.|It's too big.|키가 크시네요.|You're tall.|키가 크다 = to be tall.
+작다|(be) small|이거 좀 작아.|This is a bit small.|좀 작은 걸로 주세요.|A smaller one, please.|
+많다|(be) many, a lot|사람 많다.|There are so many people.|음식이 너무 많아요.|There's too much food.|
+적다|(be) few, little|양이 적어.|The portion is small.|생각보다 적네요.|It's less than I expected.|Also "to write down".
+길다|(be) long|줄이 너무 길어.|The line is too long.|머리가 많이 기셨네요.|Your hair has gotten long.|
+짧다|(be) short (length)|머리 짧게 잘랐어.|I cut my hair short.|시간이 너무 짧았어요.|The time was too short.|키가 작다 for short height.
+높다|(be) high|산이 높다.|The mountain is high.|건물이 정말 높네요.|The building is really tall.|
+낮다|(be) low|의자가 좀 낮아.|The chair is a bit low.|소리가 낮아요.|The volume is low.|
+무겁다|(be) heavy|이거 무거워.|This is heavy.|무거우시죠? 제가 들게요.|It's heavy, right? I'll carry it.|
+가볍다|(be) light (weight)|생각보다 가벼워.|It's lighter than I thought.|가방이 가벼워요.|The bag is light.|
+뜨겁다|(be) hot (to touch)|뜨거우니까 조심해.|It's hot, be careful.|국이 뜨거워요.|The soup is hot.|
+차갑다|(be) cold (to touch)|손이 차가워.|Your hands are cold.|물이 차가워요.|The water is cold.|
+새롭다|(be) new, fresh|느낌이 새롭다.|It feels fresh.|새로운 걸 배웠어요.|I learned something new.|
+오래되다|(be) old (things)|이 집 오래됐어.|This house is old.|오래된 사진이네요.|It's an old photo.|For people, 나이가 많다 is more polite than 늙다.
+젊다|(be) young|아직 젊어.|You're still young.|정말 젊어 보이세요.|You look really young.|A great compliment for in-laws.
+어리다|(be) young (child-like)|아직 어려.|He's still little.|제가 제일 어려요.|I'm the youngest.|
+쉽다|(be) easy|생각보다 쉬워.|It's easier than I thought.|쉽게 설명해 주세요.|Please explain it simply.|
+어렵다|(be) difficult|한국어 어려워.|Korean is hard.|좀 어려워요.|It's a bit difficult.|
+바쁘다|(be) busy|요즘 너무 바빠.|I'm so busy these days.|바쁘신데 감사해요.|Thank you, even though you're busy.|
+한가하다|(be) free, not busy|오늘 좀 한가해.|I'm pretty free today.|한가하실 때 연락 주세요.|Contact me when you're free.|
+빠르다|(be) fast|진짜 빠르다.|That's really fast.|말이 너무 빨라요.|You're speaking too fast.|르-irregular: 빨라요.
+느리다|(be) slow|인터넷이 느려.|The internet is slow.|제가 좀 느려요.|I'm a bit slow.|
+비다|(be) empty|자리 비었어?|Is this seat empty?|이 자리 비었어요?|Is this seat taken?|
+가득하다|(be) full (of)|사람으로 가득해.|It's packed with people.|냉장고가 가득해요.|The fridge is full.|
+똑같다|(be) exactly the same|똑같네!|They're identical!|아버님이랑 똑같으세요.|You're just like your father.|
+특별하다|(be) special|특별한 날이야.|It's a special day.|특별히 준비했어요.|I prepared it specially.|
+유명하다|(be) famous|여기 유명해.|This place is famous.|뭐가 유명해요?|What is it famous for?|
+중요하다|(be) important|이거 중요해.|This is important.|건강이 제일 중요해요.|Health is the most important.|
+위험하다|(be) dangerous|위험해!|Watch out!|위험하니까 조심하세요.|It's dangerous, so be careful.|
+안전하다|(be) safe|여기 안전해.|It's safe here.|안전하게 운전하세요.|Drive safely.|
+부드럽다|(be) soft, tender|고기가 부드럽다.|The meat is tender.|부드럽고 맛있어요.|It's tender and tasty.|
+딱딱하다|(be) hard, stiff|빵이 딱딱해.|The bread is hard.|분위기가 좀 딱딱하네요.|The mood is a bit stiff.|
+두껍다|(be) thick|두꺼운 옷 입어.|Wear thick clothes.|책이 두꺼워요.|The book is thick.|
+얇다|(be) thin (material)|옷이 너무 얇아.|Your clothes are too thin.|얇게 썰어 주세요.|Slice it thin, please.|
+날씬하다|(be) slim|날씬해졌네.|You've slimmed down.|날씬하세요.|You're slim.|
+뚱뚱하다|(be) fat|나 뚱뚱해졌어.|I've gotten fat.|강아지가 좀 뚱뚱하네요.|The puppy is a bit chubby.|Be careful using this about people.
+어둡다|(be) dark|방이 어두워.|The room is dark.|밖이 벌써 어두워요.|It's already dark outside.|
+색깔|color|무슨 색깔 좋아해?|What color do you like?|색깔이 예쁘네요.|The color is pretty.|
+빨간색|red|빨간색 잘 어울려.|Red looks good on you.|빨간색으로 주세요.|Red, please.|빨갛다 = (be) red.
+파란색|blue|파란색 가방 어때?|How about the blue bag?|파란색이 시원해 보여요.|Blue looks cool and fresh.|
+노란색|yellow|노란색 꽃이 예쁘다.|The yellow flowers are pretty.|노란색 우산이에요.|It's a yellow umbrella.|
+초록색|green|초록색 좋아해.|I like green.|초록색이 많네요.|There's a lot of green.|
+하얀색|white|하얀색 셔츠 입는 거 어때?|How about wearing the white shirt?|하얀색이 깔끔해요.|White looks clean.|흰색 is also common.
+검은색|black|검은색 코트 샀어.|I bought a black coat.|검은색이 무난해요.|Black is a safe choice.|까만색 is also common.
+맛있어 보이다|to look delicious|와, 맛있어 보인다!|Wow, that looks good!|정말 맛있어 보여요.|It looks really delicious.|-아/어 보이다 = to look/seem.
+이상하다|(be) strange|좀 이상해.|It's a bit weird.|이상하네요.|That's strange.|
+대단하다|(be) amazing, impressive|와, 대단하다!|Wow, impressive!|정말 대단하세요.|You're really amazing.|
+훌륭하다|(be) excellent|훌륭해.|Excellent.|음식이 정말 훌륭해요.|The food is excellent.|
+완벽하다|(be) perfect|완벽해!|Perfect!|완벽하네요.|It's perfect.|
+충분하다|(be) enough|이거면 충분해.|This is enough.|충분해요, 감사합니다.|That's enough, thank you.|
+부족하다|(be) lacking|돈이 좀 부족해.|I'm a bit short on money.|제가 아직 부족해요.|I still have a lot to learn. (humble)|
+간단하다|(be) simple|간단하게 먹자.|Let's eat something simple.|간단해요.|It's simple.|
+복잡하다|(be) complicated; crowded|좀 복잡해.|It's a bit complicated.|길이 복잡해요.|The roads are confusing.|
+가능하다|(be) possible|그거 가능해?|Is that possible?|가능할까요?|Would that be possible?|
+불가능하다|(be) impossible|그건 불가능해.|That's impossible.|오늘은 불가능해요.|Today isn't possible.|
+진짜|real; really|진짜?|Really?|진짜 맛있어요.|It's really delicious.|정말 is a bit more polite than 진짜.
+가짜|fake|이거 가짜야.|This is fake.|가짜 같아요.|It looks fake.|

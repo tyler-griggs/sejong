@@ -1,0 +1,55 @@
+#body|Body & health
+몸|body|몸이 좀 안 좋아.|I'm not feeling well.|몸은 좀 괜찮으세요?|Are you feeling better?|
+머리|head; hair|머리 아파.|I have a headache.|머리 자르셨어요?|Did you get a haircut?|머리 can mean both head and hair.
+얼굴|face|얼굴이 좋아 보인다.|You look well.|얼굴이 많이 좋아지셨네요.|You look much better.|
+눈|eye|눈이 피곤해.|My eyes are tired.|눈이 빨개지셨어요.|Your eyes have gotten red.|Same word as "snow" — context tells them apart.
+코|nose|코 막혔어.|My nose is stuffed up.|콧물이 나요.|I have a runny nose.|
+입|mouth|입 벌려 봐, 한 입 줄게.|Open up, I'll give you a bite.|입맛이 없어요.|I have no appetite.|입맛 = appetite.
+귀|ear|귀가 아파.|My ear hurts.|귀가 밝으시네요.|You have sharp hearing.|
+이|tooth|이가 시려.|My teeth are sensitive.|이 닦으세요.|Brush your teeth.|이빨 is casual; 치아 is formal.
+목|neck; throat|목이 아파.|My throat hurts.|목 마르시죠?|You must be thirsty.|목마르다 = to be thirsty.
+어깨|shoulder|어깨 좀 주물러 줄래?|Can you rub my shoulders?|어깨 주물러 드릴게요.|I'll massage your shoulders.|
+팔|arm|팔이 저려.|My arm is numb.|팔 다치셨어요?|Did you hurt your arm?|
+손|hand|손 차갑다.|Your hands are cold.|손 씻으세요.|Wash your hands.|
+손가락|finger|손가락 베었어.|I cut my finger.|손가락 괜찮아요?|Is your finger okay?|
+다리|leg; bridge|다리 아파.|My legs hurt.|다리 쭉 펴세요.|Stretch your legs out.|
+발|foot|발이 시려.|My feet are freezing.|발 조심하세요.|Watch your feet.|
+무릎|knee|무릎이 안 좋아.|My knees are bad.|무릎 괜찮으세요?|Are your knees okay?|
+허리|lower back; waist|허리 아파 죽겠어.|My back is killing me.|허리 조심하세요.|Be careful with your back.|
+배|belly, stomach|배 아파.|My stomach hurts.|배탈 나셨어요?|Do you have an upset stomach?|
+등|back (upper)|등 좀 긁어 줄래?|Could you scratch my back?|등이 결려요.|My back is stiff.|
+피부|skin|피부 좋다.|Your skin is nice.|피부가 정말 좋으세요.|Your skin is really nice.|
+아프다|(be) sick; to hurt|어디 아파?|Where does it hurt?|어디 아프세요?|Are you unwell?|Honorific for elders: 편찮으시다.
+다치다|to get hurt|다쳤어?|Did you get hurt?|다치지 마세요.|Don't get hurt.|
+감기|cold (illness)|감기 걸렸어.|I caught a cold.|감기 조심하세요.|Watch out for colds.|걸리다 = to catch (an illness).
+열|fever|열 나?|Do you have a fever?|열이 좀 있어요.|I have a bit of a fever.|
+기침|cough|기침이 계속 나.|I keep coughing.|기침 많이 하시네요.|You're coughing a lot.|
+약|medicine|약 먹었어?|Did you take your medicine?|약 드셨어요?|Did you take your medicine?|Medicine is "eaten" (먹다) in Korean.
+약국|pharmacy|약국 어디 있지?|Where's a pharmacy?|약국에 다녀올게요.|I'll go to the pharmacy and come back.|
+병원|hospital; clinic|계속 아프면 병원 가 보자.|If it keeps hurting, let's go to the doctor.|병원에 가 보셨어요?|Have you been to the doctor?|Even small clinics are called 병원.
+의사|doctor|의사가 쉬래.|The doctor said to rest.|의사 선생님이 뭐라고 하셨어요?|What did the doctor say?|
+간호사|nurse|간호사가 불렀어.|The nurse called me.|간호사분께 물어볼게요.|I'll ask the nurse.|
+건강|health|건강이 최고야.|Health is the most important thing.|건강 잘 챙기세요.|Take good care of your health.|
+건강하다|(be) healthy|건강해 보여.|You look healthy.|오래오래 건강하세요.|Stay healthy for a long, long time.|
+피곤하다|(be) tired|오늘 너무 피곤해.|I'm so tired today.|많이 피곤하시죠?|You must be very tired.|
+졸리다|(be) sleepy|졸려 죽겠어.|I'm dying of sleepiness.|졸리면 들어가서 주무세요.|If you're sleepy, go in and sleep.|
+자다|to sleep|잘 자.|Good night.|안녕히 주무세요.|Good night. (to an elder)|Honorific: 주무시다.
+일어나다|to wake up; get up|자기야, 일어나. 늦겠다.|Honey, wake up. We'll be late.|일찍 일어나셨네요.|You got up early.|
+쉬다|to rest|좀 쉬어.|Get some rest.|푹 쉬세요.|Have a good rest.|
+숨|breath|숨 좀 쉬자.|Let me catch my breath.|숨이 차요.|I'm out of breath.|
+땀|sweat|땀 많이 났어.|I sweated a lot.|땀 좀 닦으세요.|Wipe off your sweat.|
+살|flesh; weight|살쪘어.|I gained weight.|살 빠지셨어요?|Did you lose weight?|살찌다 = gain weight, 살 빠지다 = lose weight.
+운동하다|to exercise|요즘 운동해?|Are you exercising these days?|매일 운동하세요?|Do you exercise every day?|
+걷다|to walk|좀 걷자.|Let's walk a bit.|많이 걸으셨어요?|Did you walk a lot?|ㄷ-irregular: 걸어요.
+산책하다|to take a walk|밥 먹고 산책하자.|Let's take a walk after eating.|산책 가실래요?|Would you like to go for a walk?|
+낫다|to get better, recover|빨리 나아.|Get well soon.|빨리 나으세요.|Get well soon.|ㅅ-irregular. Also "(be) better": 이게 더 나아.
+괜찮다|(be) okay, fine|괜찮아?|Are you okay?|괜찮아요.|It's okay. / No thanks.|Also a polite way to decline: 괜찮아요 = "I'm fine, thanks."
+어지럽다|(be) dizzy|머리가 어지러워.|I feel dizzy.|어지러우세요?|Do you feel dizzy?|
+붓다|to swell|얼굴이 부었어.|My face is puffy.|다리가 부었어요.|My legs are swollen.|ㅅ-irregular: 부어요.
+멍|bruise|멍 들었어.|I got a bruise.|멍이 들었네요.|You've got a bruise.|
+상처|wound; emotional hurt|상처 났어.|I got a cut.|상처 받으셨어요?|Were your feelings hurt?|
+안경|glasses|안경 어디 있지?|Where are my glasses?|안경 새로 맞추셨어요?|Did you get new glasses?|
+마스크|face mask|마스크 챙겼어?|Did you bring a mask?|미세먼지 때문에 마스크 쓰세요.|Wear a mask because of the fine dust.|
+목마르다|(be) thirsty|목말라.|I'm thirsty.|목마르시면 물 드세요.|If you're thirsty, have some water.|
+몸살|aches and fatigue (from overwork, cold)|몸살 났어.|I'm aching all over.|몸살 나신 것 같아요.|I think you're run-down and achy.|A very Korean concept: full-body achiness and exhaustion.
+체하다|to have indigestion|급하게 먹어서 체했어.|I ate too fast and got indigestion.|체하셨어요?|Do you have indigestion?|

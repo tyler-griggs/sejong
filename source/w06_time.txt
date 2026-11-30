@@ -1,0 +1,63 @@
+#time|Time & plans
+시간|time; hour|시간 있어?|Do you have time?|시간 괜찮으세요?|Is the time okay for you?|
+지금|now|지금 어디야?|Where are you now?|지금 가요.|I'm going now.|
+오늘|today|오늘 뭐 해?|What are you doing today?|오늘 정말 즐거웠어요.|Today was really fun.|
+내일|tomorrow|내일 봐.|See you tomorrow.|내일 뵐게요.|I'll see you tomorrow. (humble)|뵙다 = humble "to see/meet".
+어제|yesterday|어제 뭐 했어?|What did you do yesterday?|어제 잘 들어가셨어요?|Did you get home okay yesterday?|
+모레|day after tomorrow|모레 출발해.|We leave the day after tomorrow.|모레 시간 되세요?|Are you free the day after tomorrow?|
+그저께|day before yesterday|그저께 왔어.|I came the day before yesterday.|그저께 전화드렸어요.|I called you the day before yesterday.|
+주말|weekend|주말에 뭐 할 거야?|What are you doing this weekend?|주말 잘 보내세요.|Have a good weekend.|
+평일|weekday|평일엔 바빠.|I'm busy on weekdays.|평일에도 시간 되세요?|Are you free on weekdays too?|
+이번 주|this week|이번 주 금요일 어때?|How about this Friday?|이번 주에 찾아뵐게요.|I'll come visit this week.|찾아뵙다 = humble "to visit".
+다음 주|next week|다음 주에 만나자.|Let's meet next week.|다음 주에 다시 올게요.|I'll come again next week.|
+지난주|last week|지난주에 갔다 왔어.|I went last week.|지난주에 연락 못 드려서 죄송해요.|Sorry I didn't contact you last week.|
+오전|morning (a.m.)|오전에 회의 있어.|I have a meeting in the morning.|오전 10시에 만나요.|Let's meet at 10 a.m.|
+오후|afternoon (p.m.)|오후에 시간 돼?|Are you free this afternoon?|오후 세 시쯤 갈게요.|I'll go around 3 p.m.|
+밤|night|밤에 뭐 해?|What are you doing tonight?|밤늦게 죄송해요.|Sorry for calling so late at night.|
+새벽|dawn; early hours|새벽 두 시에 잤어.|I went to sleep at 2 a.m.|새벽에 출발하세요?|Are you leaving at dawn?|새벽 covers roughly midnight to sunrise.
+낮|daytime|낮에는 따뜻해.|It's warm during the day.|낮잠 주무셨어요?|Did you take a nap?|낮잠 = nap.
+요즘|these days|요즘 어떻게 지내?|How are you doing these days?|요즘 바쁘세요?|Are you busy these days?|
+나중에|later|나중에 얘기하자.|Let's talk later.|나중에 다시 연락드릴게요.|I'll contact you again later.|
+이따가|in a bit, later today|이따가 봐.|See you in a bit.|이따가 전화드릴게요.|I'll call you in a little while.|이따가 = later today; 나중에 = some later time.
+아까|a little while ago|아까 뭐라고 했어?|What did you say earlier?|아까 말씀하신 거요.|The thing you mentioned earlier.|
+방금|just now|방금 도착했어.|I just arrived.|방금 나가셨어요.|He just stepped out.|
+벌써|already|벌써 12시야?|It's already 12?|벌써 가세요?|You're leaving already?|
+아직|still; (not) yet|아직 안 먹었어.|I haven't eaten yet.|아직 멀었어요?|Is it still far off?|
+곧|soon|곧 도착해.|I'll arrive soon.|곧 시작해요.|It starts soon.|
+금방|right away; in a moment|금방 갈게.|I'll be right there.|금방 끝나요.|It'll be done in a moment.|
+먼저|first; ahead|먼저 가.|Go ahead first.|먼저 드세요.|Please eat first.|
+처음|first time; beginning|처음 와 봤어.|It's my first time here.|처음 뵙겠습니다.|Nice to meet you. (lit. "seeing you for the first time")|
+마지막|last|마지막 하나 먹어.|Eat the last one.|이게 마지막이에요.|This is the last one.|
+매일|every day|매일 운동해.|I work out every day.|매일 산책하세요?|Do you walk every day?|
+가끔|sometimes|가끔 생각나.|I think of it sometimes.|가끔 놀러 오세요.|Come visit sometimes.|
+자주|often|자주 와.|Come often.|여기 자주 오세요?|Do you come here often?|
+항상|always|항상 고마워.|Thanks, always.|항상 감사합니다.|Thank you for everything, always.|늘 and 언제나 are close synonyms.
+보통|usually; normal|보통 몇 시에 자?|What time do you usually sleep?|보통 주말엔 집에 있어요.|I'm usually home on weekends.|
+전혀|(not) at all|전혀 몰랐어.|I had no idea at all.|전혀 안 매워요.|It's not spicy at all.|Used with negatives.
+다시|again|다시 해 보자.|Let's try again.|다시 한번 말씀해 주시겠어요?|Could you say that once more?|
+또|again; also|또 늦었어?|Late again?|또 오세요.|Come again.|
+언제|when|언제 와?|When are you coming?|언제 시간 괜찮으세요?|When is a good time for you?|
+몇 시|what time|몇 시에 만날까?|What time shall we meet?|지금 몇 시예요?|What time is it?|
+시|o'clock|세 시에 봐.|See you at three.|일곱 시까지 갈게요.|I'll be there by seven.|Hours use native numbers: 한 시, 두 시, 세 시.
+분|minute|10분만 기다려 줄래?|Could you wait just ten minutes?|5분 후에 도착해요.|I'll arrive in five minutes.|Minutes use Sino numbers: 오 분, 십 분.
+반|half|두 시 반에 만나자.|Let's meet at 2:30.|한 시간 반 걸려요.|It takes an hour and a half.|
+날|day|그날 기억나?|Remember that day?|좋은 날이네요.|It's a good day.|
+주|week|일주일에 두 번.|Twice a week.|한 주 잘 보내세요.|Have a good week.|
+년|year|몇 년 됐어?|How many years has it been?|한국에 온 지 3년 됐어요.|It's been three years since I came to Korea.|
+작년|last year|작년에 결혼했어.|We married last year.|작년보다 더 추워요.|It's colder than last year.|
+올해|this year|올해 목표가 뭐야?|What's your goal this year?|올해도 건강하세요.|Stay healthy this year too.|
+내년|next year|내년에 한국 갈 거야.|I'm going to Korea next year.|내년에 또 올게요.|I'll come again next year.|
+약속|appointment; promise|오늘 약속 있어.|I have plans today.|약속 시간에 늦어서 죄송해요.|Sorry I'm late for our appointment.|약속 = plans with someone, or a promise.
+계획|plan|무슨 계획 있어?|Do you have any plans?|계획이 어떻게 되세요?|What are your plans?|
+일정|schedule|일정 어떻게 돼?|What's the schedule?|일정 맞춰 볼게요.|I'll try to fit the schedule.|
+늦다|(be) late|늦어서 미안해.|Sorry I'm late.|늦어서 죄송해요.|Sorry for being late.|
+일찍|early|오늘은 일찍 자자.|Let's go to bed early tonight.|일찍 오셨네요.|You came early.|
+빨리|quickly|빨리 와, 보고 싶어!|Come quick, I miss you!|빨리 나으세요.|Get well soon.|
+천천히|slowly|천천히 먹어.|Eat slowly.|천천히 말씀해 주세요.|Please speak slowly.|
+기다리다|to wait|잠깐만 기다려 줘.|Wait just a moment for me.|오래 기다리셨죠?|You've been waiting a long time, right?|
+시작하다|to start|언제 시작해?|When does it start?|이제 시작할게요.|I'll start now.|
+끝나다|to end, finish|언제 끝나?|When does it end?|다 끝났어요.|It's all done.|
+걸리다|to take (time)|얼마나 걸려?|How long does it take?|30분쯤 걸려요.|It takes about 30 minutes.|Also "to catch (a cold)" and "to get caught".
+동안|during; for (a duration)|방학 동안 뭐 했어?|What did you do over the break?|한 달 동안 한국에 있을 거예요.|I'll be in Korea for a month.|
+쯤|around, about|다섯 시쯤 갈게.|I'll go around five.|열 명쯤 와요.|About ten people are coming.|
+요일|day of the week|오늘 무슨 요일이야?|What day is it today?|무슨 요일이 편하세요?|What day works for you?|월화수목금토일.

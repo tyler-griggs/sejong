@@ -1,0 +1,43 @@
+#verbs|Everyday actions
+갈아입다|to change (clothes)|편한 옷으로 갈아입어.|Change into something comfy.|편한 옷으로 갈아입으세요.|Change into something comfortable.|
+개다|to fold (clothes, blankets)|이불 개 줄래?|Can you fold the blanket?|빨래 제가 갤게요.|I'll fold the laundry.|
+널다|to hang out (laundry)|빨래는 내가 널게.|I'll hang up the laundry.|빨래 널어 드릴게요.|I'll hang the laundry for you.|
+다리다|to iron|셔츠 좀 다려 줄래?|Could you iron my shirt?|제가 다릴게요.|I'll iron it.|
+깎다|to peel; to cut (price, hair)|사과 깎아 줄게.|I'll peel you an apple.|좀 깎아 주세요.|Please give me a discount.|Haggling: 좀 깎아 주세요!
+따르다|to pour|물 따라 줄게.|I'll pour you some water.|한 잔 따라 드릴게요.|Let me pour you a glass.|
+흘리다|to spill; to drop|국 흘렸어.|I spilled soup.|흘리지 않게 조심하세요.|Be careful not to spill.|
+쏟다|to spill (a lot)|커피 다 쏟았어.|I spilled all the coffee.|물을 쏟았어요.|I spilled the water.|
+닮아 가다|to come to resemble|우리 점점 닮아 가.|We're starting to look alike.|부부가 닮아 가네요.|The couple is starting to look alike.|
+떠나다|to leave, depart|내일 떠나.|I leave tomorrow.|언제 떠나세요?|When are you leaving?|
+따라가다|to follow|나 따라와.|Follow me.|따라오세요.|Please follow me.|
+부르다|to call; to sing|이름 불러 봐.|Call his name.|노래 한 곡 불러 주세요.|Please sing us a song.|Also "(be) full": 배불러.
+깨우다|to wake (someone)|내일 일찍 깨워 줘.|Wake me up early tomorrow.|7시에 깨워 드릴게요.|I'll wake you at 7.|
+씹다|to chew|꼭꼭 씹어 먹어.|Chew it well.|잘 씹어 드세요.|Please chew it well.|
+삼키다|to swallow|약 삼켰어?|Did you swallow the pill?|못 삼키겠어요.|I can't swallow it.|
+맡기다|to entrust, leave with|나한테 맡겨.|Leave it to me.|저한테 맡기세요.|Leave it to me.|
+맡다|to take charge of; to smell|이 냄새 맡아 봐.|Smell this.|제가 맡을게요.|I'll take care of it.|
+고생하다|to go through hardship|고생했어.|You worked hard. (good job)|고생 많으셨어요.|Thank you for all your hard work.|A go-to phrase to thank someone for their effort.
+수고하다|to put in effort|수고했어.|Good work.|수고하셨습니다.|Thank you for your hard work.|수고하세요 is a common goodbye to staff.
+양보하다|to yield, give way|자리 양보하자.|Let's give up our seats.|자리 양보해 드릴게요.|I'll give you my seat.|
+참다|to endure, hold back|조금만 참아.|Hold on just a bit.|좀 참으세요.|Please bear with it a little.|
+견디다|to endure|더위를 못 견디겠어.|I can't stand the heat.|잘 견디셨어요.|You held up well.|
+허락하다|to permit|아빠가 허락했어.|Dad said yes.|허락해 주셔서 감사합니다.|Thank you for your permission.|
+반대하다|to oppose|난 반대야.|I'm against it.|부모님이 반대하셨어요.|My parents were against it.|
+찬성하다|to agree with (a proposal)|나도 찬성!|I'm in!|저도 찬성이에요.|I agree too.|
+설명하다|to explain|한 번만 다시 설명해 줄래?|Could you explain it once more?|설명해 주셔서 감사해요.|Thank you for explaining.|
+소개하다|to introduce|내 남편 소개할게.|Let me introduce my husband.|제 소개를 할게요.|Let me introduce myself.|
+자랑하다|to show off, brag|자랑 좀 할게.|Let me brag a little.|사위 자랑을 하셨어요.|They bragged about their son-in-law.|
+걱정 끼치다|to cause worry|걱정 끼쳐서 미안.|Sorry to worry you.|걱정 끼쳐 드려서 죄송해요.|I'm sorry to have caused you worry.|
+신경 쓰다|to pay attention; to care|신경 쓰지 마.|Don't worry about it.|신경 써 주셔서 감사해요.|Thank you for being so thoughtful.|
+상관없다|to not matter|난 상관없어.|It doesn't matter to me.|아무거나 상관없어요.|Anything is fine with me.|
+어쩔 수 없다|to have no choice|어쩔 수 없지.|Oh well, nothing we can do.|어쩔 수 없었어요.|There was no other choice.|
+#desc|Describing things
+맛나다|(be) tasty (casual)|이거 맛나!|This is tasty!|맛나게 드세요.|Enjoy your meal.|
+푸짐하다|(be) plentiful, generous (food)|반찬이 푸짐하다.|So many side dishes.|정말 푸짐하게 차리셨네요.|You've laid out such a generous spread.|A lovely compliment for the host's table.
+아늑하다|(be) cozy|방이 아늑하다.|The room is cozy.|집이 아늑하네요.|Your home is cozy.|
+그대로|as it is|그대로 둬, 내가 할게.|Leave it, I'll do it.|하나도 안 변하셨어요, 그대로세요.|You haven't changed at all.|
+엉망|a mess|방이 엉망이야.|The room is a mess.|엉망이라 죄송해요.|Sorry it's such a mess.|
+깔끔하다|(be) neat, clean-cut|깔끔하게 정리했네.|You tidied it up neatly.|맛이 깔끔해요.|It has a clean taste.|
+촉촉하다|(be) moist|케이크가 촉촉해.|The cake is moist.|피부가 촉촉해요.|Your skin is moist.|
+바삭하다|(be) crispy|튀김이 바삭해.|The tempura is crispy.|겉은 바삭하고 속은 촉촉해요.|It's crispy outside and moist inside.|
+쫄깃하다|(be) chewy (pleasantly)|떡이 쫄깃해.|The rice cake is chewy.|면이 쫄깃쫄깃해요.|The noodles are nice and chewy.|A big compliment for noodles and rice cakes.

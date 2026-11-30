@@ -1,0 +1,63 @@
+#places|Getting around & places
+길|road; way|길 막힌다.|Traffic is jammed.|길을 잃었어요.|I got lost.|길이 막히다 = to be stuck in traffic.
+차|car|차 가지고 갈까?|Should we take the car?|차 막히죠?|Traffic's bad, right?|
+운전하다|to drive|내가 운전할게.|I'll drive.|운전 조심하세요.|Drive safely.|
+주차하다|to park|어디에 주차해?|Where do we park?|주차할 데 있어요?|Is there a place to park?|
+버스|bus|버스 타고 가자.|Let's take the bus.|버스 정류장이 어디예요?|Where's the bus stop?|
+지하철|subway|지하철이 더 빨라.|The subway is faster.|지하철 몇 호선 타요?|Which subway line do I take?|
+택시|taxi|택시 부를까?|Should I call a taxi?|택시 잡아 드릴게요.|I'll get you a taxi.|
+비행기|airplane|비행기 몇 시야?|What time is the flight?|비행기 잘 타고 가세요.|Have a good flight.|
+공항|airport|공항까지 데려다줄게.|I'll take you to the airport.|공항에 마중 나갈게요.|I'll come pick you up at the airport.|마중 = going out to meet someone arriving.
+기차|train|기차로 가면 두 시간이야.|It's two hours by train.|KTX 타고 가세요.|Take the KTX.|
+역|station|역 앞에서 만나자.|Let's meet in front of the station.|역까지 걸어서 얼마나 걸려요?|How long to walk to the station?|
+타다|to ride, get on|버스 타고 가자.|Let's take the bus.|타세요.|Get in, please.|Also "to burn": 고기가 탔어.
+내리다|to get off; to fall (rain/snow)|다음 역에서 내리자.|Let's get off at the next stop.|여기서 내려 주세요.|Please let me off here.|
+갈아타다|to transfer|여기서 갈아타야 돼.|We have to transfer here.|어디서 갈아타요?|Where do I transfer?|
+가다|to go|어디 가?|Where are you going?|어디 가세요?|Where are you going?|
+오다|to come|언제 와?|When are you coming?|어서 오세요.|Welcome. / Come on in.|
+다녀오다|to go and come back|다녀올게.|I'll be back.|다녀오겠습니다.|I'm heading out (and will be back).|Said when leaving home; reply: 잘 다녀와(요).
+들르다|to stop by|가는 길에 마트 들를게.|I'll stop by the mart on the way.|잠깐 들를게요.|I'll stop by for a bit.|
+데려다주다|to take someone (somewhere)|집까지 데려다줄게.|I'll take you home.|역까지 데려다 드릴게요.|I'll take you to the station.|
+데리러 가다|to go pick someone up|내가 데리러 갈게.|I'll come pick you up.|공항으로 데리러 갈게요.|I'll pick you up at the airport.|
+도착하다|to arrive|도착했어?|Did you arrive?|도착하면 연락드릴게요.|I'll contact you when I arrive.|
+출발하다|to depart|지금 출발해.|I'm leaving now.|몇 시에 출발하세요?|What time are you leaving?|
+가깝다|(be) close, near|여기서 가까워.|It's close to here.|집이 역에서 가까워요.|The house is close to the station.|
+멀다|(be) far|너무 멀다.|It's too far.|여기서 멀어요?|Is it far from here?|
+근처|nearby; vicinity|근처에 카페 있어?|Is there a café nearby?|이 근처에 사세요?|Do you live around here?|
+앞|front|집 앞이야.|I'm in front of the house.|앞에 앉으세요.|Please sit in front.|
+뒤|back, behind|짐은 뒤에 실을게.|I'll put the bags in the back.|뒤를 조심하세요.|Watch behind you.|
+옆|side; next to|내 옆에 앉아.|Sit next to me.|옆집에 사세요?|Do you live next door?|
+위|top; above|책상 위에 있어.|It's on the desk.|위층에 계세요.|They're upstairs.|
+아래|bottom; below|아래 서랍 봤어?|Did you check the bottom drawer?|아래층으로 내려가세요.|Go downstairs.|밑 is also common.
+안|inside|추운데 안으로 들어와.|It's cold, come inside.|안으로 들어오세요.|Please come in.|
+밖|outside|밖에 추워.|It's cold outside.|밖에서 기다릴게요.|I'll wait outside.|
+여기|here|여기 앉아.|Sit here.|여기 있어요.|Here it is.|
+거기|there (near you)|거기 어때?|How is it there?|거기서 만나요.|Let's meet there.|
+저기|over there|저기 봐!|Look over there!|저기요!|Excuse me! (to get attention)|저기요 is how you call a server.
+어디|where|어디야?|Where are you?|화장실이 어디예요?|Where's the restroom?|
+오른쪽|right side|오른쪽으로 가면 돼.|You just go to the right.|오른쪽에 있어요.|It's on the right.|
+왼쪽|left side|여기서 왼쪽으로 돌면 돼.|Just turn left here.|왼쪽 건물이에요.|It's the building on the left.|
+똑바로|straight|쭉 똑바로 가면 돼.|Just go straight ahead.|쭉 똑바로 가세요.|Go straight ahead.|
+건너다|to cross|길 건너자.|Let's cross the street.|횡단보도로 건너세요.|Cross at the crosswalk.|
+동네|neighborhood|우리 동네 조용해.|Our neighborhood is quiet.|동네가 참 좋네요.|It's a really nice neighborhood.|
+카페|café|카페 가서 얘기하자.|Let's talk at a café.|카페에서 기다릴게요.|I'll wait at the café.|
+공원|park|공원에서 산책할까?|Shall we walk in the park?|공원이 넓네요.|The park is big.|
+학교|school|학교 다닐 때 생각나.|It reminds me of my school days.|학교 어디 나오셨어요?|Where did you go to school?|
+교회|church|일요일에 교회 가.|I go to church on Sundays.|교회 다니세요?|Do you attend church?|
+절|Buddhist temple; a deep bow|절에 가 봤어?|Have you been to a temple?|큰절 올리겠습니다.|I'll do a deep bow. (formal greeting)|
+여행|travel, trip|여행 가고 싶다.|I want to go on a trip.|여행 잘 다녀오세요.|Have a good trip.|
+여행하다|to travel|제주도 여행하자.|Let's travel to Jeju.|어디 여행하셨어요?|Where did you travel?|
+호텔|hotel|호텔 예약했어.|I booked a hotel.|호텔이 깨끗해요.|The hotel is clean.|
+예약하다|to reserve, book|식당 예약했어?|Did you book the restaurant?|예약했는데요.|I have a reservation.|
+짐|luggage; stuff to carry|짐 싸야 돼.|I need to pack.|짐 들어 드릴게요.|I'll carry your bags.|짐을 싸다 = to pack.
+여권|passport|여권 챙겼어?|Did you pack your passport?|여권 보여 주세요.|Please show your passport.|
+교통|traffic; transportation|여기 교통 편해.|Transport is convenient here.|교통이 복잡하네요.|The traffic is complicated.|
+사고|accident|사고 났대.|They say there was an accident.|사고 안 나게 조심하세요.|Be careful not to get into an accident.|
+막히다|to be blocked, jammed|차 엄청 막혀.|Traffic is terrible.|길이 많이 막히네요.|The road is really jammed.|
+서두르다|to hurry|서둘러야겠다, 늦겠어!|We'd better hurry, we'll be late!|서두르지 마세요.|Don't rush.|르-irregular: 서둘러요.
+걸어가다|to walk (there)|걸어가자.|Let's walk.|걸어가도 돼요.|You can walk there.|
+돌아가다|to go back, return|이제 돌아가자.|Let's head back now.|미국으로 언제 돌아가세요?|When do you go back to the US?|
+돌아오다|to come back|언제 돌아와?|When are you coming back?|금방 돌아올게요.|I'll be right back.|
+지나다|to pass (by)|벌써 지나쳤어.|We already passed it.|시간이 빨리 지나가네요.|Time is flying.|
+찾다|to look for; to find|열쇠 찾았어?|Did you find the key?|뭐 찾으세요?|What are you looking for?|
+잃어버리다|to lose (something)|휴대폰 잃어버렸어.|I lost my phone.|지갑을 잃어버렸어요.|I lost my wallet.|

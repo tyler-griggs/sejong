@@ -1,0 +1,48 @@
+#weather|Weather & nature
+날씨|weather|오늘 날씨 좋다.|The weather's nice today.|날씨가 많이 추워졌어요.|It's gotten a lot colder.|
+비|rain|비 온다.|It's raining.|비 올 것 같아요.|It looks like it'll rain.|Rain and snow "come" (오다).
+우산|umbrella|우산 챙겨.|Take an umbrella.|우산 빌려 드릴까요?|Shall I lend you an umbrella?|
+눈|snow|눈 온다!|It's snowing!|눈이 많이 왔네요.|It snowed a lot.|
+바람|wind|바람 많이 분다.|It's really windy.|바람이 차가워요.|The wind is cold.|바람이 불다 = the wind blows. 바람피우다 = to cheat on someone.
+구름|cloud|구름 한 점 없네.|Not a cloud in the sky.|구름이 많이 꼈어요.|It's very cloudy.|
+하늘|sky|하늘 진짜 파랗다.|The sky is so blue.|하늘이 맑네요.|The sky is clear.|
+해|sun; year|해가 졌어.|The sun has set.|해가 길어졌어요.|The days have gotten longer.|
+달|moon; month|달 진짜 밝다.|The moon is so bright.|보름달이 떴어요.|There's a full moon.|
+별|star|별 보러 가자.|Let's go stargazing.|별이 많이 보여요.|You can see lots of stars.|
+덥다|(be) hot (weather)|오늘 너무 덥다.|It's so hot today.|많이 덥죠?|It's really hot, isn't it?|ㅂ-irregular: 더워요. 뜨겁다 is for hot objects.
+춥다|(be) cold (weather)|추워 죽겠어.|I'm freezing.|춥지 않으세요?|Aren't you cold?|차갑다 is for cold objects.
+따뜻하다|(be) warm|오늘 좀 따뜻하네.|It's a bit warm today.|따뜻하게 입으세요.|Dress warmly.|
+시원하다|(be) cool; refreshing|바람이 시원하다.|The breeze feels nice and cool.|국물이 시원해요.|The broth is so refreshing.|Hot soup can be 시원하다 too — it means "refreshing/satisfying".
+쌀쌀하다|(be) chilly|아침저녁으로 쌀쌀해.|It's chilly mornings and evenings.|날씨가 좀 쌀쌀하네요.|The weather is a bit chilly.|
+맑다|(be) clear (sky)|내일은 맑대.|They say it'll be clear tomorrow.|날씨가 맑아요.|It's clear out.|
+흐리다|(be) cloudy, overcast|하늘이 흐리다.|The sky is overcast.|오후에 흐려진대요.|They say it'll cloud over this afternoon.|
+습하다|(be) humid|너무 습해.|It's so humid.|여름에는 많이 습해요.|It's very humid in summer.|
+건조하다|(be) dry|공기가 건조해.|The air is dry.|겨울엔 너무 건조해요.|It's too dry in winter.|
+미세먼지|fine dust (air pollution)|오늘 미세먼지 심해.|The fine dust is bad today.|미세먼지 때문에 창문 닫았어요.|I closed the window because of the fine dust.|Checking the 미세먼지 forecast is a daily habit in Korea.
+장마|monsoon season|장마 시작됐어.|The rainy season started.|장마철이라 비가 많이 와요.|It's monsoon season so it rains a lot.|
+태풍|typhoon|태풍 온대.|They say a typhoon is coming.|태풍 조심하세요.|Be careful of the typhoon.|
+천둥|thunder|천둥 쳤어.|There was thunder.|천둥소리에 놀랐어요.|The thunder startled me.|번개 = lightning.
+일기예보|weather forecast|일기예보 봤어?|Did you check the forecast?|일기예보에서 비 온다고 했어요.|The forecast said rain.|
+기온|temperature (air)|기온이 많이 떨어졌어.|The temperature dropped a lot.|오늘 기온이 영하래요.|They say it's below freezing today.|영하 = below zero.
+계절|season|무슨 계절 제일 좋아해?|What season do you like best?|한국은 계절이 뚜렷해요.|Korea has distinct seasons.|
+봄|spring|봄이 왔네.|Spring has come.|봄에 벚꽃 보러 가요.|Let's see the cherry blossoms in spring.|
+여름|summer|여름휴가 어디 가?|Where are you going for summer vacation?|여름에는 너무 더워요.|It's too hot in summer.|
+가을|autumn|가을 하늘 예쁘다.|The autumn sky is lovely.|가을에 단풍 구경 가요.|Let's go see the fall foliage.|
+겨울|winter|겨울엔 붕어빵이지.|Winter means fish-shaped pastries.|겨울에 감기 조심하세요.|Watch out for colds in winter.|
+단풍|autumn leaves|단풍 들었다.|The leaves have turned.|단풍이 정말 예쁘네요.|The fall colors are so pretty.|
+꽃|flower|꽃 사 왔어.|I bought flowers.|꽃이 예쁘게 피었어요.|The flowers bloomed beautifully.|피다 = to bloom.
+나무|tree; wood|나무 그늘에 앉자.|Let's sit in the shade of the tree.|나무가 많이 컸네요.|The tree has grown a lot.|
+산|mountain|주말에 산에 가자.|Let's go to the mountains this weekend.|등산 좋아하세요?|Do you like hiking?|
+바다|sea, ocean|바다 보고 싶다.|I want to see the ocean.|바다가 정말 넓어요.|The sea is really vast.|
+강|river|한강에서 치킨 먹자.|Let's eat chicken by the Han River.|강변 산책 좋아해요.|I like walking along the river.|
+공기|air|공기가 맑다.|The air is clean.|시골은 공기가 좋아요.|The air is good in the countryside.|
+동물|animal|동물 좋아해?|Do you like animals?|동물원 가 봤어요?|Have you been to the zoo?|
+강아지|puppy; dog|강아지 산책시켜야 돼.|I need to walk the dog.|강아지 이름이 뭐예요?|What's the dog's name?|개 = dog; 강아지 is used affectionately for any dog.
+고양이|cat|고양이가 자꾸 울어.|The cat keeps meowing.|고양이 키우세요?|Do you have a cat?|
+새|bird; new|새 소리 들려.|I hear birds.|새 신발이에요.|They're new shoes.|
+벌레|bug, insect|벌레다! 잡아 줘!|A bug! Get it!|모기 때문에 못 잤어요.|I couldn't sleep because of mosquitoes.|
+시골|countryside|시골에 가면 편해.|It's relaxing when I go to the countryside.|시골에 할머니가 사세요.|Grandma lives in the countryside.|
+해 뜨다|(the sun) to rise|해 뜨는 거 보자.|Let's watch the sunrise.|해 뜨기 전에 출발해요.|Let's leave before sunrise.|
+얼다|to freeze|길이 얼었어.|The road is frozen.|길이 얼어서 미끄러워요.|The road is icy and slippery.|
+녹다|to melt|아이스크림 녹는다.|The ice cream is melting.|눈이 다 녹았어요.|The snow has all melted.|
+젖다|to get wet|비 맞아서 다 젖었어.|I got soaked in the rain.|옷이 젖으셨네요.|Your clothes got wet.|

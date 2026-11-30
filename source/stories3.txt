@@ -1,0 +1,516 @@
+@ s11|2|동네 산책|A walk around the neighborhood|Jake and Sujin walk the dog and meet the neighbors.
+> 일요일 오후에 날씨가 아주 좋았어요.|On Sunday afternoon, the weather was really nice.
+- 일요일|일요일|Sunday
+- 오후에|오후|afternoon + 에 (at, time)
+- 날씨가|날씨|weather + 가 (subject)
+- 아주|아주|very
+- 좋았어요|좋다|was good (past)
+> 하늘이 맑고 바람도 시원했어요.|The sky was clear and the breeze was cool too.
+- 하늘이|하늘|sky + 이 (subject)
+- 맑고|맑다|is clear + -고 ("and")
+- 바람도|바람|wind, breeze + 도 ("too")
+- 시원했어요|시원하다|was cool, refreshing (past)
+> 수진: 우리 콩이 데리고 산책 갈까?|Sujin: Shall we take Kongi for a walk?
+- 우리|우리|our
+- 콩이|콩이|Kongi (the dog's name; 콩 = bean, 이 is a cute name ending)
+- 데리고|데리다|take along (a person/animal) + -고 → "taking … with us"
+- 산책|산책|walk, stroll
+- 갈까|가다|go + -(으)ㄹ까 ("shall we?")
+> 제이크: 좋아! 콩이야, 산책 가자!|Jake: Sure! Kongi, let's go for a walk!
+- 좋아|좋다|sounds good (casual)
+- 콩이야|콩이|Kongi + 야 (calling a name that ends in a vowel)
+- 가자|가다|let's go
+> 콩이는 '산책'이라는 말을 듣자마자 문 앞으로 뛰어갔어요.|As soon as Kongi heard the word "walk," she ran to the door.
+- 콩이는|콩이|Kongi + 는 (topic)
+- 산책이라는|산책|"walk" + 이라는 ("called, the word…")
+- 말을|말|word + 을 (object)
+- 듣자마자|듣다|hear + -자마자 ("as soon as")
+- 문|문|door
+- 앞으로|앞|front + 으로 ("toward")
+- 뛰어갔어요|뛰어가다|ran (over to) (past)
+> 두 사람은 집 근처 공원으로 걸어갔어요.|The two of them walked to the park near their house.
+- 두|둘|two (before a noun)
+- 사람은|사람|people + 은 (topic)
+- 집|집|house, home
+- 근처|근처|near, nearby
+- 공원으로|공원|park + 으로 ("to, toward")
+- 걸어갔어요|걸어가다|walked (there) (past)
+> 공원에는 아이들과 강아지가 많았어요.|There were a lot of kids and dogs at the park.
+- 공원에는|공원|park + 에 + 는 ("at the park, …")
+- 아이들과|아이|child + 들 (plural) + 과 ("and")
+- 강아지가|강아지|dog, puppy + 가 (subject)
+- 많았어요|많다|were many (past)
+> 벤치에 옆집 할머니가 앉아 계셨어요.|The grandmother from next door was sitting on a bench.
+- 벤치에|벤치|bench + 에 (on)
+- 옆집|옆집|next-door house, the neighbors
+- 할머니가|할머니|grandmother, elderly woman + 가 (subject)
+- 앉아|앉다|sit + -아 있다 ("be in a sitting state")
+- 계셨어요|계시다|was (honorific of 있다) → 앉아 계셨어요 = "was sitting"
+> 제이크: 안녕하세요! 산책 나오셨어요?|Jake: Hello! Are you out for a walk?
+- 안녕하세요|안녕하다|hello
+- 나오셨어요|나오다|came out (honorific past question) — 산책 나오다 = come out for a walk
+> 할머니: 어머, 제이크 씨! 한국말을 정말 잘하네요.|Grandmother: Oh my, Jake! Your Korean is really good.
+- 어머|어머|oh my (surprise, often said by women)
+- 제이크|제이크|Jake
+- 씨|씨|polite title after a name (like Mr./Ms.)
+- 한국말을|한국말|Korean (language) + 을 (object)
+- 정말|정말|really
+- 잘하네요|잘하다|be good at + -네요 (noticing: "oh, you're good at it!")
+> 제이크: 아니에요. 아직 많이 부족해요.|Jake: Oh, not at all. I still have a long way to go.
+- 아니에요|아니다|no, not at all (modest reply to a compliment)
+- 아직|아직|still
+- 많이|많이|a lot
+- 부족해요|부족하다|lacking — humble way to say "I still have a lot to learn"
+> 할머니는 콩이를 보고 웃으셨어요.|The grandmother looked at Kongi and smiled.
+- 할머니는|할머니|grandmother + 는 (topic)
+- 콩이를|콩이|Kongi + 를 (object)
+- 보고|보다|see, look at + -고 ("and")
+- 웃으셨어요|웃다|smiled (honorific past)
+> 할머니: 강아지가 참 귀엽네. 몇 살이에요?|Grandmother: What a cute dog. How old is she?
+- 강아지가|강아지|dog + 가 (subject)
+- 참|참|truly, really
+- 귀엽네|귀엽다|is cute + -네 (noticing, casual)
+- 몇|몇|how many
+- 살이에요|살|years old + 이에요 ("is")
+> 수진: 세 살이에요. 근데 아직 아기 같아요.|Sujin: She's three. But she's still like a baby.
+- 세|셋|three (before a counter)
+- 근데|그런데|but (casual)
+- 아기|아기|baby
+- 같아요|같다|is like, seems like
+> 그때 콩이가 갑자기 할머니 가방 냄새를 맡기 시작했어요.|Just then, Kongi suddenly started sniffing the grandmother's bag.
+- 그때|그때|then, at that moment
+- 콩이가|콩이|Kongi + 가 (subject)
+- 갑자기|갑자기|suddenly
+- 할머니|할머니|grandmother('s)
+- 가방|가방|bag
+- 냄새를|냄새|smell + 를 (object)
+- 맡기|맡다|smell + -기 시작하다 ("start to")
+- 시작했어요|시작하다|started (past)
+> 가방 안에 떡이 있었어요.|There was rice cake inside the bag.
+- 안에|안|inside + 에
+- 떡이|떡|rice cake + 이 (subject)
+- 있었어요|있다|there was (past)
+> 수진: 콩이야, 안 돼! 죄송해요.|Sujin: Kongi, no! I'm sorry.
+- 안|안|not
+- 돼|되다|안 돼 = "no! / not allowed" (casual)
+- 죄송해요|죄송하다|I'm sorry (polite)
+> 할머니: 괜찮아요. 개가 떡을 좋아하나 봐.|Grandmother: It's fine. I guess dogs like rice cake.
+- 괜찮아요|괜찮다|it's okay
+- 개가|개|dog + 가 (subject)
+- 떡을|떡|rice cake + 을 (object)
+- 좋아하나|좋아하다|like + -나 보다 ("I guess, it seems")
+- 봐|보다|-나 봐 = "it seems" (casual)
+> 할머니는 떡을 두 개 꺼내서 제이크와 수진에게 주셨어요.|The grandmother took out two rice cakes and gave them to Jake and Sujin.
+- 개|개|counter for things
+- 꺼내서|꺼내다|take out + -서 ("and then")
+- 제이크와|제이크|Jake + 와 ("and")
+- 수진에게|수진|Sujin + 에게 ("to")
+- 주셨어요|주다|gave (honorific past)
+> 할머니: 콩이 말고 두 사람이 먹어요.|Grandmother: You two eat them, not Kongi.
+- 콩이|콩이|Kongi
+- 말고|말다|not … (but) — N 말고 = "not N, (instead)"
+- 사람이|사람|person + 이 (subject)
+- 먹어요|먹다|eat (polite; here a friendly suggestion)
+> 제이크: 감사합니다. 잘 먹을게요!|Jake: Thank you. We'll enjoy them!
+- 감사합니다|감사하다|thank you (formal)
+- 잘|잘|well
+- 먹을게요|먹다|I'll eat: -(으)ㄹ게요 = promise
+> 집에 돌아오는 길에 수진이 말했어요.|On the way home, Sujin said something.
+- 집에|집|home + 에 (to)
+- 돌아오는|돌아오다|come back (→ 돌아오는 before 길)
+- 길에|길|road, way + 에 → "on the way"
+- 수진이|수진|Sujin + 이 (subject)
+- 말했어요|말하다|said (past)
+> 수진: 우리 동네 사람들 진짜 친절하지?|Sujin: The people in our neighborhood are really kind, aren't they?
+- 동네|동네|neighborhood
+- 사람들|사람|people + 들 (plural)
+- 진짜|진짜|really
+- 친절하지|친절하다|kind + -지 ("right?")
+> 제이크: 응. 그리고 콩이가 제일 인기 많아.|Jake: Yeah. And Kongi is the most popular one.
+- 응|응|yeah
+- 그리고|그리고|and
+- 제일|제일|most
+- 인기|인기|popularity
+- 많아|많다|is a lot — 인기(가) 많다 = to be popular
+> 콩이는 꼬리를 흔들면서 집까지 신나게 걸었어요.|Kongi happily walked all the way home, wagging her tail.
+- 꼬리를|꼬리|tail + 를 (object)
+- 흔들면서|흔들다|wag, shake + -면서 ("while")
+- 집까지|집|home + 까지 ("all the way to")
+- 신나게|신나다|excited → 신나게 "excitedly, happily"
+- 걸었어요|걷다|walked (ㄷ-irregular: 걷 → 걸었어요)
+
+@ s12|2|처제의 생일 선물|A birthday present for Sujin's sister|Jake and Sujin go gift shopping.
+> 다음 주 토요일은 처제 민지의 생일이에요.|Next Saturday is Minji's birthday — Sujin's younger sister.
+- 운동복|운동복|workout clothes
+- 다음|다음|next
+- 주|주|week
+- 토요일은|토요일|Saturday + 은 (topic)
+- 처제|처제|wife's younger sister
+- 민지의|민지|Minji + 의 ("'s")
+- 생일이에요|생일|birthday + 이에요 ("is")
+> 그래서 제이크와 수진은 백화점에 선물을 사러 갔어요.|So Jake and Sujin went to the department store to buy a present.
+- 그래서|그래서|so
+- 백화점에|백화점|department store + 에 (to)
+- 선물을|선물|present, gift + 을 (object)
+- 사러|사다|buy + -(으)러 ("in order to", with go/come)
+- 갔어요|가다|went
+> 제이크: 민지는 뭘 좋아해?|Jake: What does Minji like?
+- 민지는|민지|Minji + 는 (topic)
+- 뭘|무엇|what (뭐 + 를 → 뭘)
+- 좋아해|좋아하다|like (casual question)
+> 수진: 요즘 운동을 시작해서 운동복을 좋아할 것 같아.|Sujin: She just started working out, so I think she'd like workout clothes.
+- 요즘|요즘|these days
+- 운동을|운동|exercise + 을 (object)
+- 시작해서|시작하다|start + -해서 ("so, because")
+- 운동복을|운동복|workout clothes + 을 (object)
+- 좋아할|좋아하다|like (future/guess form, before 것)
+- 것|것|thing — part of -(으)ㄹ 것 같다
+- 같아|같다|-(으)ㄹ 것 같아 = "I think she'll …"
+> 두 사람은 3층 스포츠 매장으로 올라갔어요.|They went up to the sports store on the third floor.
+- 3층|층|floor (삼 층)
+- 스포츠|스포츠|sports
+- 매장으로|매장|store, shop + 으로 ("to")
+- 올라갔어요|올라가다|went up (past)
+> 매장에는 예쁜 옷이 정말 많았어요.|There were really a lot of pretty clothes in the store.
+- 매장에는|매장|store + 에 + 는 ("in the store, …")
+- 예쁜|예쁘다|pretty (before a noun)
+- 옷이|옷|clothes + 이 (subject)
+> 직원: 어서 오세요. 뭐 찾으세요?|Clerk: Welcome. Are you looking for something?
+- 어서|어서|(welcome) — 어서 오세요 = "welcome"
+- 오세요|오다|come (honorific)
+- 뭐|뭐|something, what
+- 찾으세요|찾다|look for (honorific question)
+> 수진: 동생 선물을 사려고 하는데요. 요가 바지 있어요?|Sujin: I'm trying to buy a present for my sister. Do you have yoga pants?
+- 동생|동생|younger sibling
+- 사려고|사다|buy + -(으)려고 하다 ("intend to")
+- 하는데요|하다|-(으)려고 하는데요 = "I'm trying to… (so…)", polite background
+- 요가|요가|yoga
+- 바지|바지|pants
+- 있어요|있다|do you have
+> 직원: 네, 이쪽으로 오세요. 이게 요즘 제일 인기 있는 거예요.|Clerk: Yes, this way please. This one is the most popular these days.
+- 네|네|yes
+- 이쪽으로|이쪽|this way + 으로 ("toward")
+- 이게|이것|this (이것 + 이 → 이게)
+- 있는|있다|be, have (→ 있는 before 거) — 인기 있는 = popular
+- 거예요|거|thing + 예요 ("is")
+> 제이크는 가격표를 보고 깜짝 놀랐어요.|Jake looked at the price tag and was shocked.
+- 가격표를|가격표|price tag + 를 (object)
+- 깜짝|깜짝|with a start
+- 놀랐어요|놀라다|was surprised (past)
+> 제이크: 바지 하나에 십오만 원? 너무 비싸다!|Jake: 150,000 won for one pair of pants? That's too expensive!
+- 하나에|하나|one + 에 ("for, per")
+- 십오만|십오만|150,000 (십오 × 만)
+- 원|원|won (Korean currency)
+- 비싸다|비싸다|is expensive (plain form as an exclamation)
+> 수진이 작은 목소리로 말했어요. "쉿, 직원분이 들어."|Sujin said in a small voice, "Shh, the clerk can hear you."
+- 작은|작다|small (before a noun)
+- 목소리로|목소리|voice + 로 ("with, in")
+- 쉿|쉿|shh
+- 직원분이|직원분|staff member (polite) + 이 (subject)
+- 들어|듣다|hears (ㄷ-irregular: 듣 → 들어)
+> 두 사람은 다른 매장도 구경했어요.|The two of them looked around other stores too.
+- 다른|다른|other
+- 매장도|매장|store + 도 ("also")
+- 구경했어요|구경하다|looked around, browsed (past)
+> 결국 세일하는 매장에서 예쁜 운동복 세트를 찾았어요.|In the end, they found a pretty workout set at a store having a sale.
+- 결국|결국|in the end
+- 세일하는|세일하다|have a sale (→ 세일하는 before a noun)
+- 매장에서|매장|store + 에서 (at)
+- 세트를|세트|set + 를 (object)
+- 찾았어요|찾다|found (past)
+> 가격도 반값이었어요.|It was half price, too.
+- 가격도|가격|price + 도 ("also")
+- 반값이었어요|반값|half price + 이었어요 ("was")
+> 제이크: 이거 어때? 색깔도 민지한테 잘 어울릴 것 같은데.|Jake: How about this? I think the color would suit Minji well, too.
+- 이거|이거|this
+- 어때|어떻다|how is it (casual)
+- 색깔도|색깔|color + 도 ("also")
+- 민지한테|민지|Minji + 한테 ("to/on" a person)
+- 어울릴|어울리다|suit (future/guess form)
+- 같은데|같다|-(으)ㄹ 것 같은데 = "I think it would… (what do you think?)"
+> 수진: 오, 좋다! 너 쇼핑 잘하네.|Sujin: Oh, nice! You're good at shopping.
+- 오|오|oh
+- 좋다|좋다|nice! (plain form exclamation)
+- 너|너|you (casual)
+- 쇼핑|쇼핑|shopping
+- 잘하네|잘하다|be good at + -네 (noticing)
+> 계산하고 나서 두 사람은 카드도 하나 골랐어요.|After paying, they also picked out a card.
+- 계산하고|계산하다|pay + -고 나서 ("after")
+- 나서|나다|-고 나서 = "after doing"
+- 카드도|카드|card + 도 ("also")
+- 골랐어요|고르다|picked (르-irregular: 고르 → 골랐어요)
+> 집에 와서 제이크는 카드에 한국어로 메시지를 썼어요.|When they got home, Jake wrote a message on the card in Korean.
+- 와서|오다|come + -아서 ("and then")
+- 카드에|카드|card + 에 (on)
+- 한국어로|한국어|Korean + 로 ("in")
+- 메시지를|메시지|message + 를 (object)
+- 썼어요|쓰다|wrote (쓰 + 었 → 썼어요)
+> "민지야, 생일 축하해! 운동 열심히 해. 형부가."|"Minji, happy birthday! Work out hard. From your brother-in-law."
+- 민지야|민지|Minji + 야 (calling a name ending in a vowel)
+- 생일|생일|birthday
+- 축하해|축하하다|congratulate (casual) — 생일 축하해 = happy birthday
+- 운동|운동|exercise
+- 열심히|열심히|hard, diligently
+- 해|하다|do (casual)
+- 형부가|형부|older sister's husband + 가 → "from (your) 형부" in a letter
+> 수진은 카드를 읽고 맞춤법을 하나만 고쳐 줬어요.|Sujin read the card and fixed just one spelling mistake for him.
+- 카드를|카드|card + 를 (object)
+- 읽고|읽다|read + -고 ("and")
+- 맞춤법을|맞춤법|spelling + 을 (object)
+- 하나만|하나|one + 만 ("only")
+- 고쳐|고치다|fix + -어 주다 ("for someone")
+- 줬어요|주다|gave → 고쳐 줬어요 = "fixed it for him"
+
+@ s13|2|이사 준비|Getting ready to move|Packing up the old apartment.
+> 제이크와 수진은 다음 달에 새 아파트로 이사해요.|Jake and Sujin are moving to a new apartment next month.
+- 토요일|토요일|Saturday
+- 짐|짐|stuff to pack, luggage
+- 달에|달|month + 에 (in)
+- 새|새|new
+- 아파트로|아파트|apartment + 로 ("to")
+- 이사해요|이사하다|move (house)
+> 새 아파트는 지금 집보다 조금 더 넓고 회사에서도 가까워요.|The new apartment is a bit bigger than their current place and close to work, too.
+- 아파트는|아파트|apartment + 는 (topic)
+- 지금|지금|now, current
+- 집보다|집|home + 보다 ("than")
+- 조금|조금|a little
+- 더|더|more
+- 넓고|넓다|spacious + -고 ("and")
+- 회사에서도|회사|work + 에서 ("from") + 도 ("also")
+- 가까워요|가깝다|is close (ㅂ-irregular: 가깝 → 가까워요)
+> 그런데 이사 준비는 생각보다 힘들었어요.|But getting ready to move was harder than they expected.
+- 그런데|그런데|but
+- 이사|이사|moving (house)
+- 준비는|준비|preparation + 는 (topic)
+- 생각보다|생각|thought + 보다 ("than") → "than expected"
+- 힘들었어요|힘들다|was hard (past)
+> 토요일 아침부터 두 사람은 짐을 싸기 시작했어요.|From Saturday morning, they started packing.
+- 아침부터|아침|morning + 부터 ("from")
+- 짐을|짐|stuff, luggage + 을 (object)
+- 싸기|싸다|pack + -기 시작하다 ("start to")
+> 수진: 우리 물건이 왜 이렇게 많지?|Sujin: Why do we have so much stuff?
+- 물건이|물건|things, stuff + 이 (subject)
+- 왜|왜|why
+- 이렇게|이렇게|this much, like this
+- 많지|많다|is a lot + -지 (wondering)
+> 제이크: 대부분 네 옷이야.|Jake: It's mostly your clothes.
+- 대부분|대부분|mostly, most
+- 네|너|your (너 + 의 → 네)
+- 옷이야|옷|clothes + 이야 ("is", casual)
+> 수진: 뭐? 네 게임기랑 책도 많거든!|Sujin: What? You've got a lot of game consoles and books too, you know!
+- 뭐|뭐|what?!
+- 게임기랑|게임기|game console + 랑 ("and")
+- 책도|책|books + 도 ("also")
+- 많거든|많다|is a lot + -거든 ("you know", explaining)
+> 두 사람은 웃으면서 계속 상자에 물건을 넣었어요.|Laughing, they kept putting things into boxes.
+- 웃으면서|웃다|laugh + -(으)면서 ("while")
+- 계속|계속|continuously, kept on
+- 상자에|상자|box + 에 (into)
+- 물건을|물건|things + 을 (object)
+- 넣었어요|넣다|put in (past)
+> 옷장 안에서 오래된 사진 앨범이 나왔어요.|An old photo album turned up in the closet.
+- 옷장|옷장|closet, wardrobe
+- 안에서|안|inside + 에서 ("from")
+- 오래된|오래되다|old (→ 오래된 before a noun)
+- 사진|사진|photo
+- 앨범이|앨범|album + 이 (subject)
+- 나왔어요|나오다|came out, turned up (past)
+> 수진: 와, 이거 우리 처음 만났을 때 사진이다!|Sujin: Wow, these are photos from when we first met!
+- 와|와|wow
+- 처음|처음|first
+- 만났을|만나다|met (past + -을, before 때)
+- 때|때|time, when — -았을 때 = "when (in the past)"
+- 사진이다|사진|photo + 이다 (plain "is", exclamation)
+> 제이크: 그때 나 진짜 말랐었네.|Jake: I was really skinny back then.
+- 그때|그때|back then
+- 나|나|I (casual)
+- 말랐었네|마르다|was thin (마르 → 말랐었, past-past = "used to be") + -네 (noticing)
+> 두 사람은 한 시간 동안 사진만 봤어요.|They spent an hour just looking at photos.
+- 한|하나|one (before a noun)
+- 시간|시간|hour
+- 동안|동안|during, for (a duration)
+- 사진만|사진|photo + 만 ("only")
+- 봤어요|보다|looked (past)
+> 그래서 짐 싸기는 하나도 안 끝났어요.|So the packing wasn't finished at all.
+- 싸기는|싸다|packing (싸 + -기 makes it a noun) + 는 (topic)
+- 하나도|하나|one + 도 → (not) even one, "not at all"
+- 끝났어요|끝나다|finished, ended (past)
+> 오후에는 장인어른과 처남이 도와주러 왔어요.|In the afternoon, Sujin's father and brother came to help.
+- 오후에는|오후|afternoon + 에 + 는 ("in the afternoon, …")
+- 장인어른과|장인어른|father-in-law + 과 ("and")
+- 처남이|처남|wife's brother + 이 (subject)
+- 도와주러|도와주다|help + -(으)러 ("in order to", with come/go)
+- 왔어요|오다|came (past)
+> 장인어른: 아직도 이것밖에 못 쌌어?|Father: You've only packed this much so far?
+- 아직도|아직|still + 도 (emphasis: "even now")
+- 이것밖에|이것|this + 밖에 ("only", with a negative)
+- 못|못|couldn't
+- 쌌어|싸다|packed (casual past)
+> 수진: 아빠, 사진 보느라고 시간이 다 갔어요.|Sujin: Dad, all our time went to looking at photos.
+- 아빠|아빠|dad
+- 보느라고|보다|look + -느라고 ("because I was busy doing")
+- 시간이|시간|time + 이 (subject)
+- 다|다|all
+- 갔어요|가다|went → 시간이 가다 = time passes
+> 장인어른은 웃으시면서 바로 테이프를 들고 상자를 붙이셨어요.|Father laughed and immediately grabbed the tape and sealed the boxes.
+- 장인어른은|장인어른|father-in-law + 은 (topic)
+- 웃으시면서|웃다|laugh (honorific) + -면서 ("while")
+- 바로|바로|right away
+- 테이프를|테이프|tape + 를 (object)
+- 들고|들다|hold, pick up + -고 ("and")
+- 상자를|상자|box + 를 (object)
+- 붙이셨어요|붙이다|stuck, sealed (honorific past)
+> 처남은 무거운 책 상자를 혼자 다 옮겼어요.|Sujin's brother moved all the heavy book boxes by himself.
+- 처남은|처남|wife's brother + 은 (topic)
+- 무거운|무겁다|heavy (ㅂ-irregular → 무거운 before a noun)
+- 책|책|book
+- 상자를|상자|box + 를 (object)
+- 혼자|혼자|alone, by oneself
+- 옮겼어요|옮기다|moved (something) (past)
+> 네 사람이 같이 하니까 저녁 전에 거의 다 끝났어요.|With the four of them working together, they were nearly done before dinner.
+- 네|넷|four (before a noun)
+- 사람이|사람|people + 이 (subject)
+- 같이|같이|together
+- 하니까|하다|do + -니까 ("since, as")
+- 저녁|저녁|dinner
+- 전에|전|before + 에
+- 거의|거의|almost
+> 제이크: 정말 감사합니다. 저녁은 제가 살게요!|Jake: Thank you so much. Dinner's on me!
+- 저녁은|저녁|dinner + 은 (topic)
+- 제가|저|I (humble) + 가
+- 살게요|사다|I'll buy/treat (promise)
+> 장인어른: 그럼 짜장면 시키자. 이사하는 날엔 짜장면이지!|Father: Then let's order jjajangmyeon. Moving day means jjajangmyeon!
+- 그럼|그럼|then
+- 짜장면|짜장면|jjajangmyeon (black bean noodles)
+- 시키자|시키다|order (food) + -자 ("let's")
+- 이사하는|이사하다|move (→ 이사하는 before 날)
+- 날엔|날|day + 에 + 는 → 엔 (contracted)
+- 짜장면이지|짜장면|jjajangmyeon + 이지 ("of course it's…") — eating it on moving day is a Korean tradition
+> 상자들 사이에 앉아서 먹은 짜장면은 정말 맛있었어요.|The jjajangmyeon they ate sitting among the boxes was really delicious.
+- 상자들|상자|box + 들 (plural)
+- 사이에|사이|between + 에 → "among"
+- 앉아서|앉다|sit + -아서 ("and then")
+- 먹은|먹다|ate (→ 먹은 before a noun)
+- 짜장면은|짜장면|jjajangmyeon + 은 (topic)
+- 맛있었어요|맛있다|was delicious (past)
+
+@ s14|2|영상 통화|A video call|Calling Sujin's parents from abroad.
+> 제이크와 수진은 지금 미국에 살아요.|Jake and Sujin live in the US now.
+- 미국에|미국|USA + 에 (in)
+- 살아요|살다|live
+> 그래서 일주일에 한 번 수진의 부모님께 영상 통화를 해요.|So once a week they video call Sujin's parents.
+- 일주일에|일주일|one week + 에 ("per")
+- 번|번|time(s) — 한 번 = once
+- 수진의|수진|Sujin + 의 ("'s")
+- 부모님께|부모님|parents + 께 ("to", honorific)
+- 영상|영상|video
+- 통화를|통화|phone call + 를 (object) — 영상 통화 = video call
+- 해요|하다|do
+> 미국은 일요일 저녁이지만 한국은 월요일 아침이에요.|It's Sunday evening in the US, but Monday morning in Korea.
+- 미국은|미국|USA + 은 (topic)
+- 저녁이지만|저녁|evening + 이지만 ("is, but")
+- 한국은|한국|Korea + 은 (topic)
+- 월요일|월요일|Monday
+- 아침이에요|아침|morning + 이에요 ("is")
+> 화면에 장모님 얼굴이 나왔어요.|Mother's face appeared on the screen.
+- 화면에|화면|screen + 에 (on)
+- 얼굴이|얼굴|face + 이 (subject)
+> 장모님: 아이고, 우리 사위! 잘 지냈어?|Mother: Oh my, our son-in-law! Have you been well?
+- 아이고|아이고|oh my (warm exclamation, common with older people)
+- 사위|사위|son-in-law
+- 지냈어|지내다|got along, been (casual question) — 잘 지냈어? = how have you been?
+> 제이크: 네, 어머님. 잘 지냈어요. 어머님은 건강하세요?|Jake: Yes, Mother. I've been well. Are you in good health?
+- 지냈어요|지내다|have been (polite)
+- 어머님은|어머님|Mother + 은 (topic)
+- 건강하세요|건강하다|be healthy (honorific question)
+> 장모님: 나야 늘 건강하지. 밥은 잘 먹고 다녀?|Mother: Me? I'm always healthy. Are you eating properly?
+- 나야|나|me + 야 ("as for me", casual emphasis)
+- 늘|늘|always
+- 건강하지|건강하다|be healthy + -지 ("of course")
+- 밥은|밥|meals + 은 (topic)
+- 다녀|다니다|go around — 밥 잘 먹고 다녀? = "are you eating well (as you go about life)?"
+> 제이크는 웃었어요. 장모님은 통화할 때마다 밥 이야기를 하세요.|Jake smiled. Every time they talk, Mother asks about food.
+- 제이크는|제이크|Jake + 는 (topic)
+- 웃었어요|웃다|smiled (past)
+- 장모님은|장모님|mother-in-law + 은 (topic)
+- 통화할|통화하다|talk on the phone (before 때)
+- 때마다|때|time + 마다 ("every") → "every time"
+- 밥|밥|food, meals
+- 이야기를|이야기|talk, topic + 를 (object)
+- 하세요|하다|do (honorific)
+> 제이크: 네, 어제 수진이가 김치볶음밥 만들어 줬어요.|Jake: Yes, yesterday Sujin made me kimchi fried rice.
+- 어제|어제|yesterday
+- 수진이가|수진|Sujin + 이 (affectionate name ending) + 가 (subject)
+- 김치볶음밥|김치볶음밥|kimchi fried rice
+- 만들어|만들다|make + -어 주다 ("for someone")
+- 줬어요|주다|gave → 만들어 줬어요 = "made it for me"
+> 수진: 엄마, 제이크도 요즘 요리 많이 해요.|Sujin: Mom, Jake cooks a lot these days too.
+- 엄마|엄마|mom
+- 제이크도|제이크|Jake + 도 ("also")
+- 요리|요리|cooking
+> 장모님: 정말? 뭐 만들었어?|Mother: Really? What did you make?
+- 만들었어|만들다|made (casual question)
+> 제이크: 지난주에 된장찌개를 만들었는데 조금 짰어요.|Jake: Last week I made doenjang stew, but it was a little salty.
+- 지난주에|지난주|last week + 에
+- 된장찌개를|된장찌개|soybean paste stew + 를 (object)
+- 만들었는데|만들다|made + -었는데 ("but")
+- 짰어요|짜다|was salty (past)
+> 장모님: 된장은 처음에 조금만 넣고 맛을 보면서 넣어야 돼.|Mother: With doenjang, you should put in just a little at first and add more while tasting.
+- 된장은|된장|soybean paste + 은 (topic)
+- 처음에|처음|beginning + 에 → "at first"
+- 조금만|조금|a little + 만 ("only")
+- 넣고|넣다|put in + -고 ("and")
+- 맛을|맛|taste + 을 (object)
+- 보면서|보다|see (맛을 보다 = taste) + -면서 ("while")
+- 넣어야|넣다|put in + -어야 되다 ("have to")
+- 돼|되다|-어야 돼 = "should, must"
+> 제이크는 휴대폰에 메모했어요.|Jake made a note on his phone.
+- 휴대폰에|휴대폰|phone + 에 (on)
+- 메모했어요|메모하다|took a note (past)
+> 그때 화면 뒤에서 장인어른 목소리가 들렸어요.|Just then, Father's voice could be heard behind the screen.
+- 화면|화면|screen
+- 뒤에서|뒤|behind + 에서 ("from")
+- 장인어른|장인어른|father-in-law('s)
+- 목소리가|목소리|voice + 가 (subject)
+- 들렸어요|들리다|was heard (past)
+> 장인어른: 제이크! 다음 달에 한국 언제 와?|Father: Jake! When are you coming to Korea next month?
+- 제이크|제이크|Jake
+- 한국|한국|Korea
+- 언제|언제|when
+- 와|오다|come (casual question)
+> 제이크: 십오일에 가요. 아버님, 그때 같이 낚시 가요!|Jake: On the 15th. Father, let's go fishing together then!
+- 십오일에|십오일|the 15th (day) + 에 (on)
+- 가요|가다|go (polite; also "let's go")
+- 아버님|아버님|Father (respectful address)
+- 낚시|낚시|fishing
+> 장인어른: 좋지! 바다 낚시 가자. 내가 다 준비할게.|Father: Sounds great! Let's go sea fishing. I'll prepare everything.
+- 좋지|좋다|good + -지 ("of course it's good!")
+- 바다|바다|sea
+- 내가|나|I + 가 → 내가
+- 준비할게|준비하다|prepare + -ㄹ게 (promise)
+> 통화는 한 시간이나 계속됐어요.|The call went on for a whole hour.
+- 통화는|통화|call + 는 (topic)
+- 한|하나|one
+- 시간이나|시간|hour + 이나 ("as much as", surprise)
+- 계속됐어요|계속되다|continued (past)
+> 마지막에 장모님이 말씀하셨어요.|At the end, Mother said something.
+- 마지막에|마지막|last, end + 에 → "at the end"
+- 장모님이|장모님|mother-in-law + 이 (subject)
+- 말씀하셨어요|말씀하다|said (honorific)
+> 장모님: 둘이 싸우지 말고, 감기 조심하고, 밥 잘 챙겨 먹어.|Mother: Don't fight, watch out for colds, and make sure you eat well.
+- 둘이|둘|the two of you + 이 (subject)
+- 싸우지|싸우다|fight + -지 말고 ("don't … and")
+- 말고|말다|-지 말고 = "don't … and (instead)"
+- 감기|감기|cold (illness)
+- 조심하고|조심하다|be careful + -고 ("and")
+- 챙겨|챙기다|take care to (do) + 먹다 → "make sure to eat"
+- 먹어|먹다|eat (casual)
+> 수진: 엄마, 그 말 매주 해요.|Sujin: Mom, you say that every week.
+- 그|그|that
+- 말|말|words, saying
+- 매주|매주|every week
+> 장모님: 그러니까 너희가 잘 지내는 거야.|Mother: That's exactly why you two are doing well.
+- 그러니까|그러니까|that's why, so
+- 너희가|너희|you (plural, casual) + 가 (subject)
+- 지내는|지내다|live, get along (→ 지내는 before 거)
+- 거야|거|thing + 야 — -는 거야 = "that's why…, it's that…"

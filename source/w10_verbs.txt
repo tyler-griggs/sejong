@@ -1,0 +1,112 @@
+#verbs|Everyday actions
+하다|to do|뭐 해?|What are you doing?|뭐 하세요?|What are you doing?|
+있다|to be (there); to have|시간 있어?|Do you have time?|어머님 집에 계세요?|Is Mother at home?|Honorific "to be (somewhere)": 계시다.
+없다|to not be; to not have|돈이 없어.|I have no money.|괜찮아요, 아무것도 없어요.|It's fine, there's nothing.|
+되다|to become; to be okay|이거 돼?|Does this work?|이거 해도 돼요?|Is it okay if I do this?|-아/어도 되다 = may I...
+보다|to see, watch|이거 봐!|Look at this!|드라마 보세요?|Do you watch dramas?|
+듣다|to listen, hear|내 얘기 좀 들어 줄래?|Will you hear me out?|말씀 잘 들었어요.|I heard you well. (I'll take it to heart)|ㄷ-irregular: 들어요.
+말하다|to speak, say|조금만 천천히 말해 줘.|Talk a little slower for me.|말씀하세요.|Please go ahead (and speak).|Honorific noun: 말씀.
+이야기하다|to talk|나중에 이야기하자.|Let's talk later.|이야기 많이 들었어요.|I've heard a lot about you.|Often shortened to 얘기.
+물어보다|to ask|선생님한테 물어봐.|Ask the teacher.|하나 여쭤봐도 될까요?|May I ask you something?|Humble form: 여쭤보다.
+대답하다|to answer|왜 대답 안 해?|Why aren't you answering?|대답 좀 해 주세요.|Please give me an answer.|
+알다|to know|알아.|I know.|알겠습니다.|Understood.|ㄹ-irregular: 아세요?
+모르다|to not know|몰라.|I don't know.|잘 모르겠어요.|I'm not sure.|르-irregular: 몰라요.
+이해하다|to understand|이해했어?|Did you get it?|이해가 잘 안 돼요.|I don't quite understand.|
+생각하다|to think|어떻게 생각해?|What do you think?|어떻게 생각하세요?|What do you think?|
+읽다|to read|이 책 읽어 봐.|Read this book.|신문 읽으세요?|Do you read the newspaper?|
+쓰다|to write|이름 여기 쓰면 돼.|Just write your name here.|편지 써 드릴게요.|I'll write you a letter.|
+배우다|to learn|한국어 배우고 있어.|I'm learning Korean.|어디서 배우셨어요?|Where did you learn it?|
+가르치다|to teach|나 좀 가르쳐 줘.|Teach me.|가르쳐 주셔서 감사해요.|Thank you for teaching me.|
+공부하다|to study|매일 공부해.|I study every day.|한국어 공부 열심히 하고 있어요.|I'm studying Korean hard.|
+연습하다|to practice|발음 연습하자.|Let's practice pronunciation.|매일 연습해요.|I practice every day.|
+주다|to give|이거 줄래?|Can you give me this?|이거 드릴게요.|I'll give you this.|Humble: 드리다 (giving to elders).
+받다|to receive|선물 받았어.|I got a present.|잘 받았어요.|I received it, thank you.|
+보내다|to send; to spend (time)|사진 보내 줘.|Send me the picture.|주말 잘 보내세요.|Have a good weekend.|
+가져오다|to bring|우산 내가 가져올게.|I'll bring the umbrella.|제가 가져올게요.|I'll bring it.|
+가져가다|to take (away)|이거 가져가.|Take this with you.|남은 음식 가져가세요.|Take the leftovers with you.|
+들다|to lift; to hold|이거 좀 들어 줘.|Hold this for me.|제가 들게요.|I'll carry it.|ㄹ-irregular. Also: 돈이 들다 = to cost.
+놓다|to put, place|여기 놓으면 돼.|You can put it here.|여기 놓을게요.|I'll put it here.|
+두다|to put; leave|어디 뒀어?|Where did you leave it?|그냥 두세요.|Just leave it.|
+열다|to open|문 열어 줘.|Open the door for me.|창문 열어도 돼요?|May I open the window?|
+닫다|to close|추운데 문 좀 닫아 줄래?|It's cold — could you close the door?|몇 시에 닫아요?|What time do you close?|
+잡다|to grab, catch|손 잡아.|Hold my hand.|택시 잡을게요.|I'll catch a taxi.|
+만들다|to make|내가 만들었어.|I made it.|직접 만드셨어요?|Did you make it yourself?|
+만지다|to touch|만지지 마.|Don't touch.|만져 봐도 돼요?|May I touch it?|
+찍다|to take (a photo); to dip|사진 찍자.|Let's take a picture.|사진 좀 찍어 주시겠어요?|Could you take a picture for us?|
+돕다|to help|도와줄까?|Want me to help?|도와드릴까요?|Shall I help you?|ㅂ-irregular: 도와요. Humble: 도와드리다.
+도와주다|to help (someone)|이거 좀 도와줘.|Help me with this.|도와주셔서 감사해요.|Thank you for helping.|
+부탁하다|to ask a favor|부탁 하나 해도 돼?|Can I ask a favor?|잘 부탁드립니다.|I'm in your hands. (lit. "please treat me well")|
+빌리다|to borrow|펜 좀 빌려 줘.|Lend me a pen.|우산 빌려도 돼요?|Can I borrow an umbrella?|빌려주다 = to lend.
+갚다|to pay back|돈 갚을게.|I'll pay you back.|꼭 갚을게요.|I'll definitely repay you.|
+바꾸다|to change, swap|자리 바꿀래?|Want to switch seats?|바꿔 드릴게요.|I'll change it for you.|
+바뀌다|to be changed|계획이 바뀌었어.|The plan changed.|많이 바뀌었네요.|It's changed a lot.|
+정하다|to decide, set|네가 정해, 난 다 좋아.|You decide, I'm happy with anything.|날짜 정하셨어요?|Did you decide on a date?|
+결정하다|to decide|아직 결정 못 했어.|I haven't decided yet.|결정하시면 알려 주세요.|Let me know when you decide.|
+준비하다|to prepare|준비 다 됐어?|Are you all ready?|준비 다 됐어요.|Everything's ready.|
+챙기다|to pack; take care of|우산 챙겼어?|Did you bring an umbrella?|건강 잘 챙기세요.|Take care of your health.|A very versatile, caring verb: making sure something/someone is looked after.
+시도하다|to try, attempt|한번 시도해 봐.|Give it a try.|처음 시도해 봐요.|I'm trying it for the first time.|-아/어 보다 is the everyday way to say "try doing".
+노력하다|to make an effort|노력하고 있어.|I'm trying hard.|더 노력할게요.|I'll try harder.|
+놀다|to play; hang out|주말에 놀자.|Let's hang out this weekend.|놀러 오세요.|Come over (to hang out).|ㄹ-irregular. 놀러 가다 = go out for fun.
+일하다|to work|오늘도 일해?|Working today too?|어디서 일하세요?|Where do you work?|
+살다|to live|어디 살아?|Where do you live?|어디 사세요?|Where do you live?|
+지내다|to get along; to spend time|잘 지냈어?|How have you been?|잘 지내셨어요?|Have you been well?|A standard catch-up greeting.
+태어나다|to be born|어디서 태어났어?|Where were you born?|미국에서 태어났어요.|I was born in the US.|
+죽다|to die|배고파 죽겠어.|I'm starving to death.|더워 죽겠어요.|I'm dying of the heat.|-아/어 죽겠다 = "dying of..." exaggeration. Honorific: 돌아가시다.
+앉다|to sit|여기 앉아.|Sit here.|앉으세요.|Please have a seat.|
+서다|to stand|줄 서야 돼.|We need to line up.|여기 서 계세요.|Please stand here.|줄 서다 = to stand in line.
+눕다|to lie down|좀 누워.|Lie down for a bit.|잠깐 누우세요.|Please lie down for a moment.|ㅂ-irregular: 누워요.
+들어가다|to go in|먼저 들어가.|Go in first.|들어가세요.|Please go in. / (also: "Get home safe")|들어가세요 is also a goodbye: "go home safely."
+나가다|to go out|잠깐 나갔다 올게.|I'll step out for a bit.|어디 나가세요?|Are you going out?|
+들어오다|to come in|들어와.|Come in.|들어오세요.|Please come in.|
+나오다|to come out|준비되면 나와.|Come out when you're ready.|음식 나왔습니다.|Your food is here.|
+올라가다|to go up|위로 올라가자.|Let's go upstairs.|계단으로 올라가세요.|Take the stairs up.|
+내려가다|to go down|1층으로 내려가자.|Let's go down to the first floor.|내려가실 때 조심하세요.|Be careful going down.|
+뛰다|to run; jump|뛰지 마.|Don't run.|심장이 뛰어요.|My heart is racing.|
+움직이다|to move|움직이지 마.|Don't move.|좀 움직이세요.|Move around a bit.|
+옮기다|to move (something)|이거 좀 옮기자.|Let's move this.|제가 옮겨 드릴게요.|I'll move it for you.|
+닦다|to wipe; to brush (teeth)|이 닦고 자자.|Let's brush our teeth and go to bed.|식탁 닦을게요.|I'll wipe the table.|
+입히다|to dress (someone)|애기 옷 좀 입혀 줄래?|Could you dress the baby?|따뜻하게 입혀 주세요.|Dress them warmly.|
+빼다|to remove; take out|오이 빼 주세요.|No cucumber, please.|파 빼고 주세요.|Without green onion, please.|Useful for ordering: X 빼 주세요.
+더하다|to add|소금 조금 더할까?|Should I add a bit more salt?|더 하실래요?|Would you like more?|
+남다|to be left over|밥 남았어?|Is there rice left?|시간이 좀 남았어요.|We have some time left.|
+떨어지다|to fall; run out|우유 떨어졌어.|We're out of milk.|시험에 떨어졌어요.|I failed the exam.|Very versatile: fall, run out of, fail, drop.
+떨어뜨리다|to drop (something)|휴대폰 떨어뜨렸어.|I dropped my phone.|떨어뜨리지 마세요.|Don't drop it.|
+깨다|to wake; to break|애기 깼어.|The baby woke up.|컵을 깼어요.|I broke a cup.|
+깨지다|to break (by itself)|접시 깨졌어.|The plate broke.|조심하세요, 깨져요.|Careful, it'll break.|
+잃다|to lose|길을 잃었어.|I got lost.|입맛을 잃었어요.|I lost my appetite.|
+이기다|to win|우리가 이겼어!|We won!|아버님이 이기셨어요.|Father won.|
+지다|to lose (a game)|또 졌어.|I lost again.|일부러 져 드렸어요.|I let you win on purpose.|
+놓치다|to miss (bus, chance)|버스 놓쳤어.|I missed the bus.|기회를 놓치지 마세요.|Don't miss the chance.|
+맞다|to be correct; to fit|맞아!|Right!|맞아요.|That's right.|Also: 사이즈가 맞다 = it fits; 비를 맞다 = get rained on.
+틀리다|to be wrong|내가 틀렸어.|I was wrong.|틀리면 고쳐 주세요.|Correct me if I'm wrong.|
+다르다|(be) different|생각이 달라.|We think differently.|많이 다르네요.|It's quite different.|르-irregular: 달라요.
+같다|(be) same|우리 생각이 같네.|We think the same.|저도 같은 걸로 주세요.|I'll have the same, please.|
+비슷하다|(be) similar|둘이 비슷하다.|The two are similar.|맛이 비슷해요.|They taste similar.|
+필요하다|(be) necessary; to need|뭐 필요해?|Do you need anything?|필요한 거 있으면 말씀하세요.|Tell me if you need anything.|
+원하다|to want|뭘 원해?|What do you want?|원하시는 대로 하세요.|Do as you wish.|
+바라다|to hope, wish|그러길 바라.|I hope so.|건강하시길 바랍니다.|I wish you good health.|
+축하하다|to congratulate|축하해!|Congratulations!|축하드려요!|Congratulations!|
+초대하다|to invite|집들이에 초대할게.|I'll invite you to our housewarming.|초대해 주셔서 감사해요.|Thank you for inviting me.|집들이 = housewarming party.
+방문하다|to visit|다음 달에 방문할게.|I'll visit next month.|방문해 주셔서 감사합니다.|Thank you for visiting.|
+놀러 가다|to go somewhere for fun|바다로 놀러 가자.|Let's go to the beach for fun.|언제 놀러 가실래요?|When would you like to go out somewhere?|
+구하다|to look for, get; to save|집 구하고 있어.|I'm looking for a place.|일자리 구하셨어요?|Did you find a job?|
+걱정시키다|to make someone worry|걱정시켜서 미안해.|Sorry for making you worry.|걱정시켜 드려서 죄송해요.|I'm sorry for worrying you.|
+기대하다|to look forward to|기대된다!|I can't wait!|기대할게요.|I'll look forward to it.|기대되다 = to be looked forward to.
+약속하다|to promise|약속해.|Promise.|꼭 약속할게요.|I promise for sure.|
+늦잠 자다|to oversleep|늦잠 잤어.|I overslept.|늦잠 주무셨어요?|Did you sleep in?|
+잠들다|to fall asleep|소파에서 잠들었어.|I fell asleep on the sofa.|애기가 잠들었어요.|The baby fell asleep.|
+꿈꾸다|to dream|이상한 꿈 꿨어.|I had a weird dream.|좋은 꿈 꾸세요.|Sweet dreams.|
+노래하다|to sing|노래 한 곡 해 줘!|Sing me a song!|노래 정말 잘하세요.|You sing really well.|
+춤추다|to dance|같이 춤추자.|Let's dance together.|춤 잘 추세요?|Are you a good dancer?|
+그리다|to draw|그림 그려 줄게.|I'll draw you a picture.|그림 잘 그리시네요.|You draw well.|
+치다|to hit; to play (piano, tennis)|피아노 칠 줄 알아?|Can you play piano?|골프 치세요?|Do you play golf?|
+잊다|to forget|잊지 마.|Don't forget.|잊지 않을게요.|I won't forget.|
+가지다|to have, own|이거 너 가져.|You keep this.|가지세요.|Please keep it.|
+켜 놓다|to leave on|불 켜 놓을게.|I'll leave the light on.|TV 켜 놓을게요.|I'll leave the TV on.|-아/어 놓다 = do and leave in that state.
+알려 주다|to let know, inform|나중에 알려 줘.|Let me know later.|알려 주셔서 감사해요.|Thanks for letting me know.|
+보여 주다|to show|사진 보여 줘.|Show me the picture.|보여 드릴게요.|I'll show you.|
+기르다|to grow (hair); raise|머리 기르는 중이야.|I'm growing my hair out.|수염을 기르셨네요.|You grew a beard.|
+자르다|to cut|머리 잘랐어.|I got a haircut.|케이크 자를게요.|I'll cut the cake.|르-irregular: 잘라요.
+때리다|to hit|때리지 마.|Don't hit.|형이 때렸어요.|My brother hit me.|
+던지다|to throw|공 던져.|Throw the ball.|던지지 마세요.|Don't throw it.|
+피우다|to smoke|담배 피워?|Do you smoke?|여기서 담배 피우시면 안 돼요.|You can't smoke here.|

@@ -180,7 +180,7 @@ nav button.on{color:var(--red)}
 <script>
 {
 /* ---------- constants & helpers ---------- */
-const CATS={food:'Food & cooking',home:'Home',family:'Family & people',body:'Body & health',weather:'Weather & nature',time:'Time & plans',shop:'Shopping & clothes',places:'Getting around',feel:'Feelings & personality',verbs:'Everyday actions',desc:'Describing things',adv:'Glue words',life:'Work, tech & hobbies',more:'Useful extras',grammar:'Grammar patterns',phrase:'Set phrases'};
+const CATS={reading:'From your reading',food:'Food & cooking',home:'Home',family:'Family & people',body:'Body & health',weather:'Weather & nature',time:'Time & plans',shop:'Shopping & clothes',places:'Getting around',feel:'Feelings & personality',verbs:'Everyday actions',desc:'Describing things',adv:'Glue words',life:'Work, tech & hobbies',more:'Useful extras',grammar:'Grammar patterns',phrase:'Set phrases'};
 const TYPE={w:'Word',g:'Grammar',p:'Phrase'};
 const W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
 const DECAY=-0.5,FACTOR=19/81,DAY=864e5,NSH=16;
@@ -203,11 +203,11 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
-const S={read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Nov 30 · Ask Claude opens Claude, swipe back';
+const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
+const APP_VERSION='Nov 30 · 하늘골 Part 1, practice today, swipe back';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
-function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
 let lsT=0;function saveLocal(){clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}},400)}
 const shardOf=id=>'s'+(hash(id)%NSH);
 const dirty=new Set(),inflight=new Set();let flushT=0;
@@ -215,7 +215,7 @@ function touch(doc){S.u[doc]=Date.now();dirty.add(doc);saveLocal();clearTimeout(
 function markItem(id){touch(shardOf(id))}
 function markSettings(){touch('settings')}
 function docBody(doc){
-  if(doc==='settings')return{u:S.u.settings||0,set:S.set,day:S.day,hist:S.hist,quiz:S.quiz.slice(-30),pri:S.pri,read:S.read};
+  if(doc==='settings')return{u:S.u.settings||0,set:S.set,day:S.day,hist:S.hist,quiz:S.quiz.slice(-30),pri:S.pri,read:S.read,custom:S.custom};
   const m={};for(const id in S.items)if(shardOf(id)===doc)m[id]=S.items[id];return{u:S.u[doc]||0,m};
 }
 async function flush(){
@@ -236,7 +236,7 @@ async function pull(){
   for(const d of snap.docs){
     const b=d.data()||{};seen.add(d.id);const ru=b.u||0,lu=S.u[d.id]||0;
     if(ru>lu){
-      if(d.id==='settings'){if(b.set)S.set=Object.assign(S.set,b.set);if(b.day)S.day=b.day;if(b.hist)S.hist=b.hist;if(b.quiz)S.quiz=b.quiz;if(b.pri)S.pri=b.pri;if(b.read)S.read=b.read}
+      if(d.id==='settings'){if(b.set)S.set=Object.assign(S.set,b.set);if(b.day)S.day=b.day;if(b.hist)S.hist=b.hist;if(b.quiz)S.quiz=b.quiz;if(b.pri)S.pri=b.pri;if(b.read)S.read=b.read;if(b.custom){S.custom=b.custom;mergeCustom()}}
       else if(/^s\d+$/.test(d.id)){for(const id in S.items)if(shardOf(id)===d.id)delete S.items[id];Object.assign(S.items,b.m||{})}
       S.u[d.id]=ru;
     }else if(lu>ru)dirty.add(d.id);
@@ -258,9 +258,16 @@ function sched(p,g,now){
   if(days>=4)days=Math.round(days*(0.95+(hash(String(now))%100)/1000));
   return[s,d,t0+Math.min(days,36500),now,reps,lapses,2];
 }
-function rollDay(){const t=today();if(S.day.d!==t){S.day={d:t,n:0,p:0,x:0};markSettings()}}
+function rollDay(){const t=today();if(S.day.d!==t){const keep=(S.day.add||[]).filter(id=>!S.items[id]?.r);S.day={d:t,n:0,p:0,x:0,add:keep};markSettings()}}
+function mergeCustom(){if(!CARDS.length)return;for(const id in S.custom)if(!BYID[id]){const c=S.custom[id];CARDS.push(c);BYID[id]=c}}
+const addList=()=>(S.day.add||[]).filter(id=>BYID[id]&&!S.items[id]?.r&&!S.items[id]?.k);
+function practiceToday(id){rollDay();const it=S.items[id]??={};let msg;
+  if(it.k)delete it.k;
+  if(it.r){if(it.r[2]>today())it.r[2]=today();msg='Added to today’s reviews.'}
+  else{S.day.add=[...(S.day.add||[]).filter(x=>x!==id),id];markSettings();msg='Added to today’s cards.'}
+  markItem(id);toast(msg);}
 function buildOrder(){
-  const by={};for(const c of CARDS)(by[c.c]??=[]).push(c);
+  const by={};for(const c of CARDS)if(c.c!=='reading')(by[c.c]??=[]).push(c);
   const keys=S.set.focus.length?S.set.focus:Object.keys(by);
   const arr=[];for(const k of keys)(by[k]||[]).forEach((c,i,L)=>arr.push([(i+0.5)/L.length+(hash(c.id)%997)*1e-7,c.id]));
   arr.sort((a,b)=>a[0]-b[0]);
@@ -270,10 +277,10 @@ function buildOrder(){
 const newCands=()=>ORDER.filter(id=>{const it=S.items[id];return!it||(!it.r&&!it.k)});
 function prodCands(){const out=[];for(const id in S.items){const it=S.items[id];if(BYID[id]&&!it.k&&it.r&&!it.p&&it.r[6]===2&&it.r[0]>=3&&dayOf(it.r[3])<today())out.push([it.r[3],id])}return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 function dueKeys(){const t=today(),out=[];for(const id in S.items){const it=S.items[id];if(it.k||!BYID[id])continue;for(const dir of['r','p']){const c=it[dir];if(c&&c[2]<=t)out.push([c[2]+(hash(id+dir+t)%1000)/1e4,id+'|'+dir])}}return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
-function counts(){rollDay();const due=dueKeys().length;const n=Math.min(Math.max(0,S.set.newPerDay+(S.day.x||0)-S.day.n),newCands().length);const p=Math.min(Math.max(0,S.set.newPerDay-S.day.p),prodCands().length);return{due:Math.min(due,S.set.revMax),n,p}}
+function counts(){rollDay();const due=dueKeys().length;const ad=addList();const n=Math.min(Math.max(0,S.set.newPerDay+(S.day.x||0)-S.day.n),newCands().filter(id=>!ad.includes(id)).length)+ad.length;const p=Math.min(Math.max(0,S.set.newPerDay-S.day.p),prodCands().length);return{due:Math.min(due,S.set.revMax),n,p,a:ad.length}}
 function buildSession(){
   const c=counts();const rev=dueKeys().slice(0,S.set.revMax);
-  const news=[...newCands().slice(0,c.n).map(id=>id+'|r'),...prodCands().slice(0,c.p).map(id=>id+'|p')];
+  const ad=addList();const news=[...ad.map(id=>id+'|r'),...newCands().filter(id=>!ad.includes(id)).slice(0,c.n-ad.length).map(id=>id+'|r'),...prodCands().slice(0,c.p).map(id=>id+'|p')];
   for(let i=news.length-1;i>c.n;i--){const j=c.n+(hash(news[i]+today())%(i-c.n+1));[news[i],news[j]]=[news[j],news[i]]}
   const q=[];let ri=0,ni=0;
   while(ri<rev.length||ni<news.length){for(let k=0;k<3&&ri<rev.length;k++)q.push(rev[ri++]);if(ni<news.length)q.push(news[ni++])}
@@ -300,8 +307,8 @@ function mark(sent,c){
 const say=t=>`<button class="spk" data-say="${esc(t)}" aria-label="Play audio">${spkSvg}</button>`;
 function tagsHtml(c,dir,isNew){return`<div class="tags">${isNew?'<span class="new">New</span>':''}<span>${esc(TYPE[c.t])}</span><span>${esc(CATS[c.c]||c.c)}</span>${dir?`<span>${dir==='r'?'Korean → English':'English → Korean'}</span>`:''}</div>`}
 function examples(c){return`
-  <div class="ex"><div class="lv b">반말</div><div class="k ko">${mark(c.b,c)}</div>${say(c.b)}<div class="e">${esc(c.be)}</div></div>
-  <div class="ex"><div class="lv j">존댓말</div><div class="k ko">${mark(c.j,c)}</div>${say(c.j)}<div class="e">${esc(c.je)}</div></div>
+  <div class="ex"><div class="lv b">${c.c==='reading'?'From the story':'반말'}</div><div class="k ko">${mark(c.b,c)}</div>${say(c.b)}<div class="e">${esc(c.be)}</div></div>
+  ${c.j?`<div class="ex"><div class="lv j">존댓말</div><div class="k ko">${mark(c.j,c)}</div>${say(c.j)}<div class="e">${esc(c.je)}</div></div>`:''}
   ${c.n?`<div class="note">${esc(c.n)}</div>`:''}`}
 function backHtml(c){return`<div class="word ko">${esc(c.ko)} ${say(c.ko)}</div><p class="gloss">${esc(c.en)}</p>${examples(c)}`}
 
@@ -369,10 +376,11 @@ function renderStudy(){
 function answer(g){
   const key=sess.q[sess.i],[id,dir]=key.split('|');const it=S.items[id]??={};const prev=it[dir]?[...it[dir]]:null;
   it[dir]=sched(prev,g,Date.now());
-  if(!prev){if(dir==='r')S.day.n++;else S.day.p++}
+  const wasAdd=!prev&&dir==='r'&&(S.day.add||[]).includes(id);
+  if(!prev&&!wasAdd){if(dir==='r')S.day.n++;else S.day.p++}
   const tk=String(today());S.hist[tk]=(S.hist[tk]||0)+1;
   let ins=-1;if(g===1){ins=Math.min(sess.i+4,sess.q.length);sess.q.splice(ins,0,key)}
-  sess.undo={id,dir,prev,i:sess.i,ins,known:false};
+  sess.undo={id,dir,prev,i:sess.i,ins,known:false,wasAdd};
   sess.i++;sess.done++;sess.shown=false;sess.hint=false;
   markItem(id);markSettings();renderStudy();
 }
@@ -386,7 +394,7 @@ function markKnown(id){
 function undo(){
   const u=sess.undo;if(!u)return;const it=S.items[u.id]||{};
   if(u.known){delete it.k;sess.q.splice(u.i,0,u.id+'|r')}
-  else{if(u.prev)it[u.dir]=u.prev;else{delete it[u.dir];if(u.dir==='r')S.day.n=Math.max(0,S.day.n-1);else S.day.p=Math.max(0,S.day.p-1)}
+  else{if(u.prev)it[u.dir]=u.prev;else{delete it[u.dir];if(!u.wasAdd){if(u.dir==='r')S.day.n=Math.max(0,S.day.n-1);else S.day.p=Math.max(0,S.day.p-1)}}
     if(u.ins>=0)sess.q.splice(u.ins,1);const tk=String(today());S.hist[tk]=Math.max(0,(S.hist[tk]||1)-1);sess.done=Math.max(0,sess.done-1)}
   S.items[u.id]=it;sess.i=u.i;sess.shown=!u.known;sess.undo=null;markItem(u.id);markSettings();renderStudy();
 }
@@ -416,10 +424,10 @@ function openCard(id){
   sheet(`<div class="phead"><b>${esc(TYPE[c.t])} · ${esc(CATS[c.c])}</b><button class="x" data-close aria-label="Close">×</button></div>
    <div class="pbody"><div class="card" style="border:0;padding:0;background:none">${backHtml(c)}</div><p class="small muted">${esc(info)}</p>
    <div style="display:grid;gap:8px;margin-top:8px"><button class="btn" id="cAsk">Ask Claude</button>
-   ${st==='new'?'<button class="btn ghost" id="cNext">Learn this next</button>':''}
+   <button class="btn ghost" id="cPr">Practice this today</button>
    <button class="btn ghost" id="cKnow">${it.k?'Bring it back into my reviews':'Already know'}</button></div></div>`);
   $('#cAsk').onclick=()=>openChat(cardContext(c,null),c.ko,starters(c));
-  if($('#cNext'))$('#cNext').onclick=()=>{S.pri=[id,...S.pri.filter(x=>x!==id)];buildOrder();markSettings();closeSheet();toast('It’ll be one of your next new cards.')};
+  $('#cPr').onclick=()=>{practiceToday(id);closeSheet();if(tab==='words')list();else render()};
   $('#cKnow').onclick=()=>{const x=S.items[id]??={};if(x.k)delete x.k;else x.k=1;markItem(id);closeSheet();if(tab==='words')list();else render()};
 }
 
@@ -548,23 +556,29 @@ function renderSettings(){
 
 /* ---------- reading ---------- */
 let STORIES=[],story=null,showEn=false,openEn=new Set();
+const PARTS={1:'비 (Rain)',2:'안개 (Fog)',3:'바람 (Wind)',4:'눈 (Snow)',5:'해 (Sun)'};
 const LV=['','Level 1 · Simple sentences','Level 2 · Linking ideas','Level 3 · Real conversation','Level 4 · Longer stories'];
 function renderRead(){
   if(story){renderStory();return}
   if(!STORIES.length){$('#view').innerHTML='<h1>Read</h1><p class="sub">Loading stories…</p>';return}
-  let html='<h1>Read</h1><p class="sub">Short stories that build in difficulty. Tap any word to see what it means in that sentence.</p>';
-  for(let lv=1;lv<LV.length;lv++){const L=STORIES.filter(s=>s.lv===lv);if(!L.length)continue;
+  let html='<h1>Read</h1><p class="sub">Tap any word to see what it means in that sentence, or add it to today’s practice.</p>';
+  const ser=STORIES.filter(s=>s.ser==='hg');
+  if(ser.length){const parts=[...new Set(ser.map(s=>s.pt))];
+    html+=`<div class="lvl"><h2 style="margin:0 0 2px" class="ko">하늘골 · 마음 날씨</h2><p class="small muted" style="margin:0 0 4px">A series on 마음별, a world where the sky follows people’s feelings.</p>`+
+    parts.map(pt=>`<p class="small" style="margin:12px 0 0;font-weight:600">Part ${pt} · ${esc(PARTS[pt]||'')} · Level ${ser.find(s=>s.pt===pt).lv}</p>`+ser.filter(s=>s.pt===pt).map(s=>`<button class="story" data-s="${esc(s.id)}"><span class="t ko">${esc(s.t)}</span><span class="d">${esc(s.d)}</span>${S.read[s.id]?'<span class="ck">Read ✓</span>':''}</button>`).join('')).join('')+'</div>'}
+  html+='<h2 style="margin:28px 0 0">Short stories</h2>';
+  for(let lv=1;lv<LV.length;lv++){const L=STORIES.filter(s=>s.lv===lv&&!s.ser);if(!L.length)continue;
     html+=`<div class="lvl"><h2 style="margin:0 0 2px">${esc(LV[lv])}</h2>`+L.map(s=>`<button class="story" data-s="${esc(s.id)}"><span class="t ko">${esc(s.t)}</span><span class="d">${esc(s.te)} · ${esc(s.d)}</span>${S.read[s.id]?'<span class="ck">Read ✓</span>':''}</button>`).join('')+'</div>'}
   $('#view').innerHTML=html;
   document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{story=b.dataset.s;openEn=new Set();renderRead();window.scrollTo(0,0)});
 }
 function paras(s){const out=[];s.s.forEach((se,si)=>{const L=out[out.length-1];if(!se.sp&&L&&!s.s[L[0]].sp)L.push(si);else out.push([si])});return out}
 function renderStory(){
-  const s=STORIES.find(x=>x.id===story),i=STORIES.indexOf(s),nx=STORIES[i+1];
+  const s=STORIES.find(x=>x.id===story),grp=STORIES.filter(x=>(x.ser||'')===(s.ser||'')),nx=grp[grp.indexOf(s)+1];
   $('#view').innerHTML=`<button class="back" id="bk">← Stories</button>
-   <h1 class="ko" style="margin-top:8px">${esc(s.t)}</h1><p class="sub">${esc(s.te)} · ${esc(LV[s.lv].split(' · ')[0])}</p>
+   <h1 class="ko" style="margin-top:8px">${esc(s.t)}</h1><p class="sub">${s.ser?`하늘골 · Part ${s.pt} · `:''}${esc(s.te)} · ${esc(LV[s.lv].split(' · ')[0])}</p>
    <div class="row" style="margin:12px 0 4px;gap:8px"><button class="chip ${showEn?'on':''}" id="en">${showEn?'Hide English':'Translate to English'}</button><button class="chip" id="pl">▶ Listen to it all</button></div>
-   <div class="book">${paras(s).map(g=>{const toks=g.map(si=>s.s[si].tk.map((t,ti)=>`<button class="tok" data-si="${si}" data-ti="${ti}">${esc(t[0])}</button>`).join(' ')).join(' ');const sp=s.s[g[0]].sp;
+   <div class="book">${paras(s).map(g=>{const toks=g.map(si=>s.s[si].tk.map((t,ti)=>t[1]===null?esc(t[0]):`<button class="tok" data-si="${si}" data-ti="${ti}">${esc(t[0])}</button>`).join(' ')).join(' ');const sp=s.s[g[0]].sp;
      return`<p class="${sp?'dlg':'nar'}">${sp?`<span class="who">${esc(sp)}</span>“${toks}”`:toks}</p>${showEn?`<p class="en">${esc(g.map(si=>s.s[si].en.replace(/^[^:]{1,12}: /,'')).join(' '))}</p>`:''}`}).join('')}</div>
    <div style="display:grid;gap:8px;margin-top:18px">
     <button class="btn ${S.read[s.id]?'ghost':'red'}" id="done">${S.read[s.id]?'Read ✓':'Mark as read'}</button>
@@ -576,7 +590,7 @@ function renderStory(){
   document.querySelectorAll('.tok').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');openWord(s,+b.dataset.si,+b.dataset.ti)});
   $('#done').onclick=()=>{if(!S.read[s.id]){S.read[s.id]=Date.now();markSettings()}renderStory()};
   if($('#nx'))$('#nx').onclick=()=>{story=nx.id;openEn=new Set();renderStory();window.scrollTo(0,0)};
-  $('#sa').onclick=()=>openChat(`${LEARNER}\n\nHe is reading this short graded story (level ${s.lv} of 4), titled "${s.t}":\n${s.s.map(x=>(x.sp?x.sp+': ':'')+x.ko+'  ('+x.en+')').join('\n')}`,s.t,['Explain the grammar in this story','Which expressions are most useful?','Ask me questions about the story in Korean']);
+  $('#sa').onclick=()=>openChat(`${LEARNER}\n\nHe is reading ${s.ser?`a chapter of a graded Korean novella series set on 마음별, a world where each town's weather follows its residents' shared feelings (level ${s.lv} of 4)`:`this short graded story (level ${s.lv} of 4)`}, titled "${s.t}":\n${s.s.map(x=>(x.sp?x.sp+': ':'')+x.ko+'  ('+x.en+')').join('\n')}`,s.t,['Explain the grammar in this story','Which expressions are most useful?','Ask me questions about the story in Korean']);
 }
 function openWord(s,si,ti){
   const se=s.s[si],[disp,key]=se.tk[ti],g=s.g[key]||['',''];const base=g[0];
@@ -593,15 +607,17 @@ function openWord(s,si,ti){
     <div style="display:grid;gap:8px;margin-top:14px">
      <button class="btn" id="wAsk">Ask Claude about this word</button>
      ${card?`<button class="btn ghost" id="wCard">Open the flashcard</button>`:''}
-     ${card&&status(card.id)[0]==='new'?'<button class="btn ghost" id="wNext">Learn this card next</button>':''}
+     <button class="btn ghost" id="wPr">Practice this today</button>
     </div></div>`);
   $('#wAsk').onclick=()=>openChat(`${LEARNER}\n\nHe is reading a graded story and tapped the word "${key}" (dictionary form: ${base}).\nSentence: ${(se.sp?se.sp+': ':'')+se.ko}\nTranslation: ${se.en}\nNote shown to him: ${g[1]}`,key,['Break this word down for me','Give me more examples of this form','Why is it used this way here?']);
   if($('#wCard'))$('#wCard').onclick=()=>openCard(card.id);
-  if($('#wNext'))$('#wNext').onclick=()=>{S.pri=[card.id,...S.pri.filter(x=>x!==card.id)];buildOrder();markSettings();closeSheet();toast('It’ll be one of your next new cards.')};
+  $('#wPr').onclick=()=>{let id=card&&card.id;
+    if(!id){id='c:'+base;if(!BYID[id]){const c={id,t:'w',c:'reading',ko:base,en:(g[1].split(/ \+ | — | → |: |; /)[0]||g[1]).replace(/\s*\(.*$/,'')||base,b:se.ko,be:se.en.replace(/^[^:]{1,12}: /,''),j:'',je:'',n:`${key}: ${g[1]} — from “${s.t}”`};S.custom[id]=c;CARDS.push(c);BYID[id]=c;markSettings()}}
+    practiceToday(id);closeSheet()};
 }
 
 /* ---------- move progress ---------- */
-function exportText(){return JSON.stringify({app:'sejong',v:1,at:Date.now(),items:S.items,hist:S.hist,day:S.day,set:S.set,read:S.read})}
+function exportText(){return JSON.stringify({app:'sejong',v:1,at:Date.now(),items:S.items,hist:S.hist,day:S.day,set:S.set,read:S.read,custom:S.custom})}
 async function copyProgress(){
   const t=exportText();
   try{await navigator.clipboard.writeText(t);toast('Progress copied. Paste it in the other version.');return}catch(e){}
@@ -620,6 +636,7 @@ function mergeProgress(o){
     for(const d of['r','p']){if(Array.isArray(b[d])&&b[d].length===7&&(!a[d]||b[d][3]>a[d][3])){m[d]=b[d];ch=true}}
     if(b.k&&!a.k){m.k=1;ch=true}
     if(ch){S.items[id]=m;markItem(id);n++}}
+  for(const k in o.custom||{})if(!S.custom[k])S.custom[k]=o.custom[k];mergeCustom();
   for(const k in o.read||{})if(!S.read[k])S.read[k]=o.read[k];
   for(const k in o.hist||{})S.hist[k]=Math.max(S.hist[k]||0,+o.hist[k]||0);
   if(o.day&&o.day.d===today()){rollDay();S.day.n=Math.max(S.day.n,o.day.n||0);S.day.p=Math.max(S.day.p||0,o.day.p||0)}
@@ -634,7 +651,7 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];edge=(e.touches.
 document.addEventListener('touchend',e=>{if(!edge)return;const t=e.changedTouches[0],dx=t.clientX-edge.x,dy=Math.abs(t.clientY-edge.y);edge=null;if(dx>70&&dy<dx/2&&$('#bk'))$('#bk').click()},{passive:true});
 document.addEventListener('touchcancel',()=>{edge=null},{passive:true});
 fetch('stories.json').then(r=>r.json()).then(x=>{STORIES=x;if(tab==='read')render()}).catch(()=>{});
-fetch('cards.json').then(r=>r.json()).then(list=>{CARDS=list;BYID=Object.fromEntries(list.map(c=>[c.id,c]));buildOrder();render()})
+fetch('cards.json').then(r=>r.json()).then(list=>{CARDS=list;BYID=Object.fromEntries(list.map(c=>[c.id,c]));mergeCustom();buildOrder();render()})
  .catch(()=>{$('#view').innerHTML='<p>Couldn’t load the cards. Reload the page to try again.</p>'});
 (async()=>{
   if(typeof claude==='undefined'||!claude.use)return;

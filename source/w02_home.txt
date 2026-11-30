@@ -1,0 +1,76 @@
+#home|Home & household
+집|house; home|집에 언제 와?|When are you coming home?|집이 정말 예쁘네요.|Your home is really pretty.|Honorific: 댁 (어머님 댁 = Mother's home).
+방|room|방 같이 치우자.|Let's tidy the room together.|방이 따뜻해요.|The room is warm.|
+거실|living room|거실에서 영화 보자.|Let's watch a movie in the living room.|거실에 앉아 계세요.|Please sit in the living room.|
+부엌|kitchen|부엌에 있어.|I'm in the kitchen.|부엌 정리 도와드릴게요.|I'll help tidy the kitchen.|주방 is also common.
+화장실|bathroom|화장실 어디야?|Where's the bathroom?|화장실 좀 써도 될까요?|May I use the bathroom?|
+침실|bedroom|침실이 좀 춥다.|The bedroom is a bit cold.|침실은 위층에 있어요.|The bedroom is upstairs.|
+베란다|balcony; veranda|빨래 베란다에 널어 줄래?|Could you hang the laundry on the balcony?|베란다에 화분이 많네요.|There are lots of plants on the balcony.|
+현관|entryway (where shoes come off)|신발은 현관에 벗으면 돼.|You can leave your shoes at the entryway.|현관 비밀번호가 뭐예요?|What's the door code?|
+문|door|문 좀 닫아 줘.|Close the door for me.|문 열어 드릴게요.|I'll open the door for you.|
+창문|window|창문 좀 열자.|Let's open the window.|창문 닫을까요?|Shall I close the window?|
+바닥|floor|바닥이 차가워.|The floor is cold.|바닥에 앉으셔도 돼요.|You can sit on the floor.|Korean floors are heated (ondol), so sitting on the floor is normal.
+벽|wall|벽에 그림 걸까?|Should we hang a picture on the wall?|벽 색깔이 예뻐요.|The wall color is pretty.|
+계단|stairs|계단 조심해.|Watch the stairs.|계단이 좀 가팔라요.|The stairs are a bit steep.|
+엘리베이터|elevator|엘리베이터 고장 났어.|The elevator is broken.|엘리베이터 타세요.|Please take the elevator.|
+아파트|apartment (building)|우리 아파트 몇 층이야?|What floor is our apartment?|아파트가 넓네요.|The apartment is spacious.|In Korea 아파트 usually means a high-rise complex unit.
+층|floor; story|몇 층이야?|What floor?|10층에 살아요.|I live on the 10th floor.|
+이사하다|to move (house)|다음 달에 이사해.|We're moving next month.|이사 언제 하세요?|When are you moving?|
+청소하다|to clean|주말에 대청소하자.|Let's do a big clean this weekend.|청소는 제가 할게요.|I'll do the cleaning.|
+정리하다|to tidy, organize|옷장 좀 정리해야겠다.|I need to organize the closet.|제가 정리할게요.|I'll tidy up.|Also used for organizing thoughts: 생각을 정리하다.
+치우다|to clear away, clean up|식탁 좀 치워 줄래?|Can you clear the table?|제가 치울게요, 앉아 계세요.|I'll clear it, please stay seated.|
+설거지|washing dishes|설거지는 내가 할게.|I'll do the dishes.|설거지 제가 할게요.|I'll do the dishes.|Offering to do 설거지 at the in-laws' is a classic good-son-in-law move.
+빨래|laundry|빨래 좀 개 줘.|Fold the laundry for me.|빨래 널어 드릴게요.|I'll hang the laundry for you.|개다 = to fold (clothes).
+세탁기|washing machine|세탁기 돌려 줘.|Run the washing machine.|세탁기가 다 돌았어요.|The washing machine is done.|돌리다 = to run (a machine).
+건조기|dryer|건조기에 넣지 마.|Don't put it in the dryer.|건조기 쓰셔도 돼요.|You can use the dryer.|
+쓰레기|trash|쓰레기 좀 버려 줘.|Take out the trash for me.|쓰레기는 어디에 버려요?|Where do I throw away trash?|
+버리다|to throw away|이거 버려도 돼?|Can I throw this out?|버리기 아까워요.|It's a waste to throw it away.|
+분리수거|recycling (sorting)|분리수거 하는 날이야.|It's recycling day.|분리수거 어떻게 해요?|How do I sort the recycling?|Korea has strict recycling and food-waste rules.
+음식물 쓰레기|food waste|음식물 쓰레기 버리고 올게.|I'll go throw out the food waste.|음식물 쓰레기는 따로 버려요.|Food waste goes out separately.|
+청소기|vacuum cleaner|청소기는 내가 돌릴게.|I'll do the vacuuming.|청소기 어디 있어요?|Where's the vacuum?|
+침대|bed|침대 새로 샀어.|I bought a new bed.|침대가 편해요.|The bed is comfortable.|
+이불|blanket; comforter|추우니까 이불 덮고 자.|It's cold, so sleep under the blanket.|이불 하나 더 드릴까요?|Shall I give you another blanket?|
+베개|pillow|베개가 너무 높아.|The pillow is too high.|베개 하나 더 있어요?|Is there another pillow?|
+소파|sofa|소파에서 잠들었어.|I fell asleep on the sofa.|소파에 앉으세요.|Please sit on the sofa.|
+식탁|dining table|밥 다 됐어, 식탁에 앉자.|Food's ready, let's sit at the table.|식탁에 차려 놨어요.|I've set it on the table.|
+의자|chair|의자 하나 더 가져올게.|I'll bring one more chair.|의자에 앉으세요.|Please have a seat.|
+책상|desk|책상 위에 있어.|It's on the desk.|책상이 깔끔하네요.|Your desk is tidy.|
+옷장|wardrobe, closet|옷장에 걸어 둘게.|I'll hang it in the closet.|옷장에 넣어 둘게요.|I'll put it in the closet.|
+서랍|drawer|두 번째 서랍에 있어.|It's in the second drawer.|서랍 열어 보세요.|Try opening the drawer.|
+선반|shelf|선반 위에 올려 둘게.|I'll put it up on the shelf.|선반이 좀 높아요.|The shelf is a bit high.|
+거울|mirror|거울 봐 봐, 진짜 예쁘다.|Look in the mirror, you look so pretty.|거울이 깨졌어요.|The mirror broke.|
+불|light; fire|불 좀 꺼 줘.|Turn off the light, please.|불 켜 드릴까요?|Shall I turn on the light?|켜다 = turn on, 끄다 = turn off.
+켜다|to turn on|에어컨 켤까?|Shall I turn on the AC?|TV 켜 드릴까요?|Shall I turn on the TV for you?|
+끄다|to turn off|자기 전에 휴대폰 끄자.|Let's turn off our phones before bed.|불 끌게요.|I'll turn off the light.|
+에어컨|air conditioner|에어컨 좀 세게 틀어 줄래?|Could you turn the AC up?|에어컨 너무 세요?|Is the AC too strong?|틀다 = to turn on (AC, music, water).
+난방|heating|추워? 난방 올릴까?|Cold? Should I turn up the heat?|난방 켜 드릴까요?|Shall I turn on the heat?|보일러 is also common for home heating.
+열쇠|key|열쇠 어디 뒀어?|Where did you put the key?|열쇠를 잃어버렸어요.|I lost my key.|
+비밀번호|password; door code|비밀번호 바꿨어.|I changed the code.|와이파이 비밀번호가 뭐예요?|What's the Wi-Fi password?|
+수건|towel|수건 어디 있어?|Where are the towels?|수건 새 거 드릴게요.|I'll give you a fresh towel.|
+휴지|tissue; toilet paper|휴지 좀 줄래?|Could you pass me a tissue?|휴지가 다 떨어졌어요.|We're out of toilet paper.|
+비누|soap|비누로 손 씻었어?|Did you wash your hands with soap?|비누 향이 좋네요.|The soap smells nice.|
+샴푸|shampoo|샴푸 다 썼어.|I used up the shampoo.|샴푸 써도 돼요?|Can I use the shampoo?|
+칫솔|toothbrush|새 칫솔 있어?|Is there a new toothbrush?|칫솔 챙겨 왔어요.|I brought my toothbrush.|
+치약|toothpaste|치약 다 떨어졌네. 내가 사 올게.|We're out of toothpaste. I'll go buy some.|치약 어디 있어요?|Where's the toothpaste?|
+샤워하다|to shower|먼저 샤워할게.|I'll shower first.|먼저 샤워하세요.|Please shower first.|
+목욕하다|to bathe|애기 목욕시켜야 돼.|I need to bathe the baby.|목욕탕 가실래요?|Want to go to the bathhouse?|목욕탕 = public bathhouse.
+화분|potted plant|화분에 물 줘야 돼.|I need to water the plants.|화분이 많이 컸네요.|The plant has grown a lot.|
+고장 나다|to break down|TV가 고장 났어.|The TV broke.|보일러가 고장 났어요.|The boiler broke down.|
+고치다|to fix, repair|내가 고칠 수 있어.|I can fix it.|고쳐 드릴게요.|I'll fix it for you.|
+물건|thing, item|물건이 너무 많아.|There's too much stuff.|물건 좀 옮겨 드릴게요.|I'll move the things for you.|
+상자|box|이 상자 어디에 둘까?|Where should I put this box?|상자 좀 들어 드릴게요.|I'll carry the box for you.|박스 is also common.
+가구|furniture|가구 배치 바꾸자.|Let's rearrange the furniture.|가구가 고급스러워요.|The furniture looks high-end.|
+이웃|neighbor|이웃이 좀 시끄러워.|The neighbors are a bit noisy.|이웃분들이 친절하세요.|The neighbors are kind.|
+층간 소음|noise between floors|윗집 층간 소음 심해.|The upstairs noise is bad.|층간 소음 때문에 힘드시죠?|The upstairs noise must be tough, right?|A very common apartment complaint in Korea.
+월세|monthly rent|월세가 너무 올랐어.|The rent went up a lot.|월세 사세요?|Do you rent monthly?|전세 = lump-sum deposit lease, unique to Korea.
+청소|cleaning|청소 다 했어.|I finished cleaning.|청소가 깨끗하게 됐네요.|It's been cleaned nicely.|
+더럽다|(be) dirty|방이 너무 더러워.|The room is so dirty.|좀 더러워서 죄송해요.|Sorry it's a bit dirty.|
+깨끗하다|(be) clean|집이 깨끗하다.|The house is clean.|정말 깨끗하게 사시네요.|You keep your place really clean.|
+지저분하다|(be) messy|책상이 지저분해.|The desk is messy.|좀 지저분하죠?|It's a bit messy, isn't it?|
+넓다|(be) spacious, wide|거실이 넓다.|The living room is spacious.|집이 정말 넓네요.|Your house is really spacious.|
+좁다|(be) narrow, cramped|방이 좀 좁아.|The room is a bit small.|좁지만 편하게 계세요.|It's small, but make yourself comfortable.|
+편하다|(be) comfortable, convenient|이 의자 편하다.|This chair is comfy.|편하게 계세요.|Make yourself at home.|
+불편하다|(be) uncomfortable, inconvenient|좀 불편해?|Is it uncomfortable?|불편하신 거 있으면 말씀하세요.|Let me know if anything is uncomfortable.|
+리모컨|remote control|리모컨 어디 갔지?|Where'd the remote go?|리모컨 여기 있어요.|Here's the remote.|
+전자레인지|microwave|전자레인지에 1분만 돌리면 돼.|Just microwave it for a minute.|전자레인지 써도 돼요?|Can I use the microwave?|
+밥솥|rice cooker|밥솥에 밥 있어.|There's rice in the rice cooker.|밥솥 취사 눌렀어요.|I pressed "cook" on the rice cooker.|
