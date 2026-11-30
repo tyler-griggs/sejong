@@ -147,6 +147,11 @@ nav button.on{color:var(--red)}
 .lvl{margin-top:22px}.story{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:var(--soft);margin-top:8px}
 .story .t{font-size:20px}.story .d{color:var(--mut);font-size:14px;grid-column:1}.story .ck{grid-row:1/3;grid-column:2;align-self:center;color:var(--ok);font-size:13px;font-weight:600}
 .back{display:inline-flex;align-items:center;padding:0 4px;color:var(--mut);font-size:15px}
+.book{margin-top:14px}
+.book p{margin:0 0 14px;font-size:20px;line-height:1.9;word-break:keep-all}
+.book .nar{text-indent:1em}
+.book .dlg .who{display:block;font:600 13px/1.2 "IBM Plex Sans KR",sans-serif;color:var(--mut);margin-bottom:2px}
+.book .en{font-size:15px;line-height:1.5;color:var(--mut);margin:-8px 0 16px;font-style:italic}
 .sent{padding:12px 0;border-bottom:1px solid var(--line)}
 .sent .line{font-size:21px;line-height:1.85;word-break:keep-all}
 .sent .who{font:600 14px/1 "IBM Plex Sans KR",sans-serif;color:var(--red);margin-right:6px}
@@ -199,7 +204,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Nov 30 · stories + update check';
+const APP_VERSION='Nov 30 · book-style stories';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -301,7 +306,7 @@ function examples(c){return`
 function backHtml(c){return`<div class="word ko">${esc(c.ko)} ${say(c.ko)}</div><p class="gloss">${esc(c.en)}</p>${examples(c)}`}
 
 /* ---------- views ---------- */
-function setTab(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();window.scrollTo(0,0)}
+function setTab(t){if(t==='read')story=null;tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 function render(){({home:renderHome,words:renderWords,read:renderRead,quiz:renderQuiz,settings:renderSettings})[tab]()}
 
@@ -544,14 +549,14 @@ function renderRead(){
   $('#view').innerHTML=html;
   document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{story=b.dataset.s;openEn=new Set();renderRead();window.scrollTo(0,0)});
 }
+function paras(s){const out=[];s.s.forEach((se,si)=>{const L=out[out.length-1];if(!se.sp&&L&&!s.s[L[0]].sp)L.push(si);else out.push([si])});return out}
 function renderStory(){
   const s=STORIES.find(x=>x.id===story),i=STORIES.indexOf(s),nx=STORIES[i+1];
   $('#view').innerHTML=`<button class="back" id="bk">← Stories</button>
    <h1 class="ko" style="margin-top:8px">${esc(s.t)}</h1><p class="sub">${esc(s.te)} · ${esc(LV[s.lv].split(' · ')[0])}</p>
-   <div class="row" style="margin:12px 0 4px;gap:8px"><button class="chip ${showEn?'on':''}" id="en">Show all English</button><button class="chip" id="pl">▶ Listen to it all</button></div>
-   ${s.s.map((se,si)=>`<div class="sent"><div class="line ko">${se.sp?`<span class="who">${esc(se.sp)}</span>`:''}${se.tk.map((t,ti)=>`<button class="tok" data-si="${si}" data-ti="${ti}">${esc(t[0])}</button>`).join(' ')}</div>
-     <div class="tools">${say(se.ko)}<button class="chip" data-tr="${si}">${showEn||openEn.has(si)?'Hide':'Translate'}</button></div>
-     ${showEn||openEn.has(si)?`<p class="en">${esc(se.en)}</p>`:''}</div>`).join('')}
+   <div class="row" style="margin:12px 0 4px;gap:8px"><button class="chip ${showEn?'on':''}" id="en">${showEn?'Hide English':'Translate to English'}</button><button class="chip" id="pl">▶ Listen to it all</button></div>
+   <div class="book">${paras(s).map(g=>{const toks=g.map(si=>s.s[si].tk.map((t,ti)=>`<button class="tok" data-si="${si}" data-ti="${ti}">${esc(t[0])}</button>`).join(' ')).join(' ');const sp=s.s[g[0]].sp;
+     return`<p class="${sp?'dlg':'nar'}">${sp?`<span class="who">${esc(sp)}</span>“${toks}”`:toks}</p>${showEn?`<p class="en">${esc(g.map(si=>s.s[si].en.replace(/^[^:]{1,12}: /,'')).join(' '))}</p>`:''}`}).join('')}</div>
    <div style="display:grid;gap:8px;margin-top:18px">
     <button class="btn ${S.read[s.id]?'ghost':'red'}" id="done">${S.read[s.id]?'Read ✓':'Mark as read'}</button>
     ${nx?`<button class="btn ghost" id="nx">Next: <span class="ko">${esc(nx.t)}</span></button>`:''}
@@ -559,7 +564,6 @@ function renderStory(){
   $('#bk').onclick=()=>{story=null;renderRead();window.scrollTo(0,0)};
   $('#en').onclick=()=>{showEn=!showEn;renderStory()};
   $('#pl').onclick=()=>speak(s.s.map(x=>x.ko).join(' '));
-  document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const k=+b.dataset.tr;if(showEn){showEn=false;s.s.forEach((_,j)=>j!==k&&openEn.add(j));openEn.delete(k)}else openEn.has(k)?openEn.delete(k):openEn.add(k);renderStory()});
   document.querySelectorAll('.tok').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');openWord(s,+b.dataset.si,+b.dataset.ti)});
   $('#done').onclick=()=>{if(!S.read[s.id]){S.read[s.id]=Date.now();markSettings()}renderStory()};
   if($('#nx'))$('#nx').onclick=()=>{story=nx.id;openEn=new Set();renderStory();window.scrollTo(0,0)};
