@@ -174,11 +174,11 @@ body[data-tab=read]{background:var(--lib)}body[data-tab=read] nav{background:var
 .lvl{margin-top:22px}.story{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:var(--soft);margin-top:8px}
 .story .t{font-size:20px}.story .d{color:var(--mut);font-size:14px;grid-column:1}.story .ck{grid-row:1/3;grid-column:2;align-self:center;color:var(--ok);font-size:13px;font-weight:600}
 .back{display:inline-flex;align-items:center;padding:0 4px;color:var(--mut);font-size:15px}
-.book{margin-top:14px}
-.book p{margin:0 0 14px;font-size:20px;line-height:1.9;word-break:keep-all}
-.book .nar{text-indent:1em}
-.book .dlg .who{display:block;font:600 13px/1.2 "IBM Plex Sans KR",sans-serif;color:var(--mut);margin-bottom:2px}
-.book .en{font-size:15px;line-height:1.5;color:var(--mut);margin:-8px 0 16px;font-style:italic}
+.reader{margin-top:14px}
+.reader p{margin:0 0 14px;font-size:20px;line-height:1.9;word-break:keep-all}
+.reader .nar{text-indent:1em}
+.reader .dlg .who{display:block;font:600 13px/1.2 "IBM Plex Sans KR",sans-serif;color:var(--mut);margin-bottom:2px}
+.reader .en{font-size:15px;line-height:1.5;color:var(--mut);margin:-8px 0 16px;font-style:italic}
 .sent{padding:12px 0;border-bottom:1px solid var(--line)}
 .sent .line{font-size:21px;line-height:1.85;word-break:keep-all}
 .sent .who{font:600 14px/1 "IBM Plex Sans KR",sans-serif;color:var(--red);margin-right:6px}
@@ -189,6 +189,11 @@ body[data-tab=read]{background:var(--lib)}body[data-tab=read] nav{background:var
 .sent .en{color:var(--mut);font-size:15px;margin:4px 0 0}
 .wctx{padding:12px 14px;border-radius:14px;background:var(--soft);margin-top:12px;font-size:17px}
 .wctx b{color:var(--red)}
+.qopts{display:grid;gap:8px;margin-top:14px}
+.qopt{text-align:left;padding:12px 14px;border-radius:14px;background:var(--soft);border:2px solid transparent;font-size:17px;line-height:1.4}
+.qopt.ko{font-size:19px}.qopt.right{border-color:var(--ok);background:light-dark(#e6f3ec,#1f3329)}.qopt.wrong{border-color:var(--red);background:light-dark(#fbe9e7,#3a2220)}.qopt:disabled{color:inherit;opacity:1}
+.qbuilt{min-height:56px;padding:12px 14px;border-radius:14px;border:2px dashed var(--line);font-size:20px;margin-top:12px}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qchips .chip{font-size:18px;min-height:44px;padding:4px 14px}.qchips .chip:disabled{opacity:.3}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;display:none;max-width:90vw}
 </style>
 </head>
@@ -231,7 +236,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Nov 30 · library';
+const APP_VERSION='Nov 30 · offline quiz';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -501,16 +506,8 @@ async function sendChat(q){
 let quiz=null;
 function learnedPool(){const out=[];for(const id in S.items){const it=S.items[id];const c=BYID[id];if(!c||!it.r||it.r[6]===undefined)continue;if(it.k)continue;out.push([it.r[0]+(it.r[5]||0)*-3+(hash(id+Date.now())%10),id])}return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 function renderQuiz(){
-  const pool=learnedPool();
-  if(!quiz){
-    const last=S.quiz.slice(-5).reverse();
-    $('#view').innerHTML=`<h1>Quiz</h1><p class="sub">Claude writes everyday sentences that mix words you’ve learned. Answer in your own words; it grades for meaning and the right speech level.</p>
-     <div class="hero"><div class="big"><div><b>${pool.length}</b><span>words you’ve studied</span></div></div>
-     ${pool.length<12?`<p class="small muted">Study at least 12 cards to unlock the quiz (${12-pool.length} to go).</p>`:`<div class="row"><button class="btn red" data-n="5">5 questions</button><button class="btn ghost" data-n="10">10 questions</button></div>`}</div>
-     ${last.length?`<h2>Recent quizzes</h2>${last.map(q=>`<div class="set"><span>${new Date(q.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><b>${q.score} / ${q.max}</b></div>`).join('')}`:''}
-     ${sample?'':'<p class="note">The quiz needs Claude, so it only works in the Claude version of the app.</p>'}`;
-    document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>makeQuiz(+b.dataset.n,pool));return;
-  }
+  if(oq){renderOQ();return}
+  if(!quiz){renderQuizHome();return}
   if(quiz.loading){$('#view').innerHTML=`<h1>Quiz</h1><p class="sub"><span class="spin"></span> ${esc(quiz.loading)}</p>`;return}
   const graded=!!quiz.results;
   $('#view').innerHTML=`<h1>Quiz</h1><p class="sub">${graded?`Score ${quiz.score} / ${quiz.qs.length*2}`:'Type your answers, then check them. You can use the Korean keyboard or dictation.'}</p>
@@ -523,6 +520,107 @@ function renderQuiz(){
   document.querySelectorAll('.q textarea').forEach(t=>t.oninput=()=>{quiz.ans[+t.dataset.i]=t.value});
   if($('#qchk'))$('#qchk').onclick=gradeQuiz;if($('#qx'))$('#qx').onclick=()=>{quiz=null;renderQuiz()};if($('#qnew'))$('#qnew').onclick=()=>{quiz=null;renderQuiz()};
   document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ask,q=quiz.qs[i],r=quiz.results[i];openChat(`${LEARNER}\n\nHe just answered a quiz question.\nQuestion (${q.type}${q.level?', '+q.level:''}): ${q.prompt}\nModel answer: ${q.answer}\nHis answer: ${quiz.ans[i]||'(blank)'}\nCorrection given: ${r.fix}\nExplanation given: ${r.why}`,'quiz question '+(i+1),['Why was mine wrong?','Break down the model answer','Other natural ways to say it'])});
+}
+/* ---------- offline quiz ---------- */
+let oq=null;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const isNoun=c=>c.t==='w'&&!/다$/.test(c.ko)&&c.ko.length>=1&&c.c!=='reading';
+const stripP=s=>s.replace(/[.,!?…~"“”'‘’]/g,'').replace(/\s+/g,' ').trim();
+function distract(c,key,n,filt){
+  const pool=shuf(CARDS.filter(x=>x.id!==c.id&&x[key]&&x[key]!==c[key]&&(!filt||filt(x))));
+  const same=pool.filter(x=>x.c===c.c),rest=pool.filter(x=>x.c!==c.c),out=[],seen=new Set([c[key]]);
+  for(const x of [...same,...rest]){if(out.length>=n)break;if(!seen.has(x[key])){seen.add(x[key]);out.push(x[key])}}return out}
+function mc(opts,ans){const o=shuf([ans,...opts]);return{opts:o,ans:o.indexOf(ans)}}
+const canSpeak=()=>{try{return'speechSynthesis'in window||!!tts}catch(e){return!!tts}};
+function makeQ(type,c){
+  const lvl=Math.random()<.5?'b':'j',sent=c[lvl]||c.b,sen=lvl==='j'?c.je:c.be;
+  switch(type){
+    case'mean':{const m=mc(distract(c,'en',3),c.en);return{type,id:c.id,label:'What does this mean?',ko:c.ko,...m}}
+    case'word':{const m=mc(distract(c,'ko',3,x=>x.t===c.t),c.ko);return{type,id:c.id,label:'Which Korean matches?',en:c.en,...m,koOpts:true}}
+    case'cloze':{const s=[c.b,c.j].find(x=>x&&x.includes(c.ko));if(!s||!isNoun(c))return null;const sEn=s===c.b?c.be:c.je;
+      const m=mc(distract(c,'ko',3,isNoun),c.ko);return{type,id:c.id,label:'Fill in the blank',ko:s.replace(c.ko,'＿＿'),hint:sEn,...m,koOpts:true}}
+    case'level':{if(!c.b||!c.j)return null;const toWife=Math.random()<.5;const ans=toWife?c.b:c.j;const o=shuf([c.b,c.j]);
+      return{type,id:c.id,label:toWife?'Which would you say to your wife?':'Which would you say to your mother-in-law?',en:toWife?c.be:c.je,opts:o,ans:o.indexOf(ans),koOpts:true}}
+    case'order':{const toks=sent.split(' ');if(toks.length<3||toks.length>8)return null;let sc;do{sc=shuf(toks.map((t,i)=>[t,i]))}while(toks.length>1&&sc.every((x,i)=>x[1]===i));
+      return{type,id:c.id,label:'Put the words in order',en:sen,toks,sc,picked:[]}}
+    case'trans':return{type,id:c.id,label:`Say it in Korean (${lvl==='j'?'존댓말':'반말'})`,en:sen,model:sent,self:true};
+    case'listen':{if(!canSpeak())return null;const others=shuf(CARDS.filter(x=>x.id!==c.id&&x.be&&x.c!=='reading')).slice(0,3).map(x=>x.be);const m=mc(others,c.be);return{type,id:c.id,label:'Listen. What was said?',say:c.b,...m}}
+  }}
+function storyQ(){
+  const read=STORIES.filter(s=>S.read[s.id]&&s.s.length>=4);if(!read.length)return null;
+  const s=read[Math.floor(Math.random()*read.length)],se=s.s[Math.floor(Math.random()*s.s.length)];
+  const strip=e=>e.replace(/^[^:]{1,12}: /,'');const others=shuf(s.s.filter(x=>x!==se)).slice(0,3).map(x=>strip(x.en));if(others.length<3)return null;
+  const m=mc(others,strip(se.en));return{type:'story',id:null,label:`From “${s.ser?chTitle(s):s.t}”`,ko:(se.sp?se.sp+': ':'')+se.ko,...m}}
+function buildOQ(n){
+  const pool=learnedPool();const weak=pool.slice(0,Math.max(12,Math.ceil(pool.length*.4))),rest=pool.slice(weak.length);
+  const pickIds=shuf([...shuf(weak).slice(0,Math.ceil(n*.7)),...shuf(rest).slice(0,n)]);
+  const types=['mean','word','cloze','level','order','trans','listen','mean','cloze','order'];
+  const qs=[];let ti=Math.floor(Math.random()*types.length);
+  for(const id of pickIds){if(qs.length>=n)break;const c=BYID[id];if(!c)continue;
+    if(qs.length%5===4){const sq=storyQ();if(sq){qs.push(sq);continue}}
+    for(let k=0;k<types.length;k++){const q=makeQ(types[(ti+k)%types.length],c);if(q){qs.push(q);ti=(ti+k+1)%types.length;break}}}
+  return qs.slice(0,n);
+}
+function startOQ(n){const qs=buildOQ(n);if(!qs.length){toast('Study a few more cards first.');return}oq={qs,i:0,res:[],state:null};renderQuiz();window.scrollTo(0,0)}
+function renderQuizHome(){
+  const pool=learnedPool(),last=S.quiz.slice(-5).reverse(),ok=pool.length>=12;
+  $('#view').innerHTML=`<h1>Quiz</h1><p class="sub">A mix of question types built from the words you’ve studied and the stories you’ve read. Works offline.</p>
+   <div class="hero"><div class="big"><div><b>${pool.length}</b><span>words studied</span></div><div><b>${Object.keys(S.read).length}</b><span>stories read</span></div></div>
+   ${ok?`<div class="row"><button class="btn red" data-oq="10">10 questions</button><button class="btn ghost" data-oq="20">20</button></div>`:`<p class="small muted">Study at least 12 cards to unlock the quiz (${12-pool.length} to go).</p>`}</div>
+   <div class="tile"><b>What’s in it</b><p class="small muted" style="margin:4px 0 0">Meanings both ways · fill in the blank · 반말 or 존댓말? · word order · say it in Korean · listening · lines from stories you’ve read. Words you miss come back tomorrow.</p></div>
+   ${sample&&ok?`<div class="tile"><b>Claude-written quiz</b><p class="small muted" style="margin:4px 0 10px">Claude writes new sentences mixing your words and grades your free answers. Needs a connection.</p><button class="btn ghost" data-n="5">Try 5 questions</button></div>`:''}
+   ${last.length?`<h2>Recent quizzes</h2>${last.map(q=>`<div class="set"><span>${new Date(q.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><b>${q.score} / ${q.max}</b></div>`).join('')}`:''}`;
+  document.querySelectorAll('[data-oq]').forEach(b=>b.onclick=()=>startOQ(+b.dataset.oq));
+  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>makeQuiz(+b.dataset.n,pool));
+}
+function renderOQ(){
+  if(oq.i>=oq.qs.length){renderOQDone();return}
+  const q=oq.qs[oq.i],st=oq.state,pct=100*oq.i/oq.qs.length;
+  let body='';
+  if(q.ko)body+=`<div class="word ko" style="font-size:${q.ko.length>12?'24px':'40px'};margin:10px 0">${esc(q.ko)} ${q.type==='mean'?say(q.ko):''}</div>`;
+  if(q.en)body+=`<p class="gloss" style="font-size:20px;margin:10px 0">${esc(q.en)}</p>`;
+  if(q.hint)body+=`<p class="small muted">${esc(q.hint)}</p>`;
+  if(q.say)body+=`<button class="btn ghost" id="qsay" style="margin:12px 0">▶ Play again</button>`;
+  if(q.opts)body+=`<div class="qopts">${q.opts.map((o,k)=>`<button class="qopt ${q.koOpts?'ko':''} ${st?(k===q.ans?'right':(k===st.pick?'wrong':'')):''}" data-k="${k}" ${st?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
+  if(q.type==='order'){body+=`<div class="qbuilt ko">${q.picked.map(i=>esc(q.sc[i][0])).join(' ')||'<span class="muted small">Tap the words below</span>'}</div>
+    <div class="qchips">${q.sc.map((t,i)=>`<button class="chip ko" data-c="${i}" ${q.picked.includes(i)||st?'disabled':''}>${esc(t[0])}</button>`).join('')}</div>
+    ${!st&&q.picked.length?'<button class="chip" id="qundo" style="margin-top:8px">⌫ Undo</button>':''}
+    ${st&&!st.ok?`<p class="ko" style="font-size:19px;margin-top:10px">${esc(q.toks.join(' '))}</p>`:''}`}
+  if(q.type==='trans'){body+=st?`<div class="note ko" style="font-size:20px">${esc(q.model)} ${say(q.model)}</div>`:`<textarea id="qta" rows="2" lang="ko" placeholder="Type or just say it out loud" style="width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:18px"></textarea>`}
+  let foot='';
+  if(q.type==='trans'&&!st)foot='<button class="btn" id="qshow">Show answer</button>';
+  else if(q.type==='trans'&&st&&st.self==null)foot='<p class="small muted" style="margin:0 0 6px">How did you do?</p><div class="row"><button class="btn ghost" data-self="0" style="color:var(--red)">Missed</button><button class="btn ghost" data-self="1">Close</button><button class="btn" data-self="2">Got it</button></div>';
+  else if(st)foot=`<p style="margin:0 0 8px;font-weight:600;color:${st.ok?'var(--ok)':'var(--red)'}">${st.ok?'정답! Correct':'Not quite'}</p><button class="btn" id="qnext">${oq.i+1<oq.qs.length?'Next':'See results'}</button>`;
+  $('#view').innerHTML=`<div class="row" style="justify-content:space-between"><button class="back" id="qx">✕ End quiz</button><span class="small muted">${oq.i+1} / ${oq.qs.length}</span></div>
+   <div class="prog" style="margin:8px 0 14px"><i style="width:${pct}%"></i></div>
+   <div class="card"><div class="tags"><span>${esc(q.label)}</span></div>${body}</div><div style="margin-top:14px">${foot}</div>`;
+  $('#qx').onclick=()=>{oq=null;renderQuiz()};
+  if($('#qsay'))$('#qsay').onclick=()=>speak(q.say);
+  if(q.say&&!st&&!q.played){q.played=1;setTimeout(()=>speak(q.say),300)}
+  document.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;answerOQ(k===q.ans,{pick:k})});
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{q.picked.push(+b.dataset.c);
+    if(q.picked.length===q.sc.length){const built=q.picked.map(i=>q.sc[i][0]).join(' ');answerOQ(stripP(built)===stripP(q.toks.join(' ')),{})}else renderOQ()});
+  if($('#qundo'))$('#qundo').onclick=()=>{q.picked.pop();renderOQ()};
+  if($('#qshow'))$('#qshow').onclick=()=>{oq.state={self:null};renderOQ()};
+  document.querySelectorAll('[data-self]').forEach(b=>b.onclick=()=>{const v=+b.dataset.self;answerOQ(v===2,{self:v,partial:v===1})});
+  if($('#qnext'))$('#qnext').onclick=()=>{oq.i++;oq.state=null;renderOQ();window.scrollTo(0,0)};
+}
+function answerOQ(ok,extra){const q=oq.qs[oq.i];oq.state={ok,...extra};oq.res[oq.i]={ok,partial:!!extra.partial,id:q.id};
+  if(q.type==='trans'&&extra.self!=null){oq.i++;oq.state=null;renderOQ();window.scrollTo(0,0);return}renderOQ()}
+function renderOQDone(){
+  if(!oq.saved){oq.saved=1;const score=oq.res.reduce((a,r)=>a+(r.ok?1:r.partial?.5:0),0);oq.score=score;
+    S.quiz.push({at:Date.now(),score:Math.round(score*10)/10,max:oq.qs.length});
+    const t=today();oq.missed=[...new Set(oq.res.filter(r=>r&&!r.ok&&r.id).map(r=>r.id))];
+    for(const id of oq.missed){const it=S.items[id];if(it&&it.r&&it.r[2]>t+1){it.r[2]=t+1;markItem(id)}}markSettings()}
+  const m=oq.missed;
+  $('#view').innerHTML=`<h1>Quiz done</h1><div class="hero"><div class="big"><div><b>${oq.score}</b><span>out of ${oq.qs.length}</span></div></div>
+   <p class="small muted" style="margin:0">${oq.score/oq.qs.length>=.8?'잘했어요! Great work.':oq.score/oq.qs.length>=.5?'Nice — keep going.':'Good practice. The missed words will come back soon.'}</p></div>
+   ${m.length?`<h2>Words to review</h2><div class="list">${m.map(id=>{const c=BYID[id];return c?`<button class="item" data-id="${esc(id)}"><span class="k ko">${esc(c.ko)}</span><span class="e">${esc(c.en)}</span></button>`:''}).join('')}</div>
+   <button class="btn red" id="prm" style="margin-top:14px">Practice these today</button><p class="small muted">Otherwise they’ll come back tomorrow.</p>`:''}
+   <div style="display:grid;gap:8px;margin-top:14px"><button class="btn ghost" id="again">Another quiz</button><button class="btn ghost" id="qhome">Done</button></div>`;
+  document.querySelectorAll('.item').forEach(b=>b.onclick=()=>openCard(b.dataset.id));
+  if($('#prm'))$('#prm').onclick=()=>{m.forEach(id=>practiceToday(id));toast(`${m.length} added to today’s practice.`)};
+  $('#again').onclick=()=>startOQ(oq.qs.length);$('#qhome').onclick=()=>{oq=null;renderQuiz()};
 }
 async function askJSON(prompt,tier){
   if(sample.json){try{return await sample.json(prompt,{modelTier:tier})}catch(e){if(e&&(e.code==='rate_limited'||e.code==='not_granted'))throw e}}
@@ -631,7 +729,7 @@ function renderStory(){
   $('#view').innerHTML=`<button class="back" id="bk">${s.ser?'← Contents':'← Library'}</button>
    <h1 class="ko" style="margin-top:8px">${esc(s.t)}</h1><p class="sub">${s.ser?`하늘골 · Part ${s.pt} · `:''}${esc(s.te)} · ${esc(LV[s.lv].split(' · ')[0])}</p>
    <div class="row" style="margin:12px 0 4px;gap:8px"><button class="chip ${showEn?'on':''}" id="en">${showEn?'Hide English':'Translate to English'}</button><button class="chip" id="pl">▶ Listen to it all</button></div>
-   <div class="book">${paras(s).map(g=>{const toks=g.map(si=>s.s[si].tk.map((t,ti)=>t[1]===null?esc(t[0]):`<button class="tok" data-si="${si}" data-ti="${ti}">${esc(t[0])}</button>`).join(' ')).join(' ');const sp=s.s[g[0]].sp;
+   <div class="reader">${paras(s).map(g=>{const toks=g.map(si=>s.s[si].tk.map((t,ti)=>t[1]===null?esc(t[0]):`<button class="tok" data-si="${si}" data-ti="${ti}">${esc(t[0])}</button>`).join(' ')).join(' ');const sp=s.s[g[0]].sp;
      return`<p class="${sp?'dlg':'nar'}">${sp?`<span class="who">${esc(sp)}</span>“${toks}”`:toks}</p>${showEn?`<p class="en">${esc(g.map(si=>s.s[si].en.replace(/^[^:]{1,12}: /,'')).join(' '))}</p>`:''}`}).join('')}</div>
    <div style="display:grid;gap:8px;margin-top:18px">
     <button class="btn ${S.read[s.id]?'ghost':'red'}" id="done">${S.read[s.id]?'Read ✓':'Mark as read'}</button>

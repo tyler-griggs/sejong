@@ -1,5 +1,5 @@
 // 세종 offline cache. Bump VERSION when the app or cards change.
-const VERSION = 'sejong-v9';
+const VERSION = 'sejong-v10';
 const CORE = ['./', 'index.html', 'cards.json', 'stories.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
