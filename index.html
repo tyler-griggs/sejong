@@ -204,7 +204,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Nov 30 · book-style stories';
+const APP_VERSION='Nov 30 · 20 stories';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -579,7 +579,7 @@ function openWord(s,si,ti){
    <div class="pbody">
     <div class="row" style="justify-content:space-between"><div><div class="small muted">Dictionary form</div><div class="ko" style="font-size:24px">${esc(base)}</div></div>${say(key)}</div>
     <p style="font-size:17px;margin:12px 0 0">${esc(g[1])}</p>
-    <div class="wctx ko">${se.sp?`<span class="who" style="color:var(--mut)">${esc(se.sp)}</span> `:''}${ctx}<div class="small muted" style="font-family:'IBM Plex Sans KR',sans-serif;margin-top:4px">${esc(se.en)}</div></div>
+    <div class="wctx ko">${se.sp?`<span class="who" style="color:var(--mut)">${esc(se.sp)}</span> `:''}${ctx}<div class="small muted" style="font-family:'IBM Plex Sans KR',sans-serif;margin-top:4px">${esc(se.en.replace(/^[^:]{1,12}: /,''))}</div></div>
     ${deck}
     <div style="display:grid;gap:8px;margin-top:14px">
      <button class="btn" id="wAsk">Ask Claude about this word</button>
