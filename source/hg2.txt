@@ -1,401 +1,560 @@
-@ hg1-04|2|4장. 날씨 예보관|Ch. 4 — The weather forecaster|Mr. Park explains how the town's sky works.
-> 다음 날 아침 아홉 시에 누가 문을 두드렸어요.|The next morning at nine, someone knocked on the door.
+@ hg1-04|2|4장. 예보관의 수첩|Ch. 4 — The forecaster's notebooks|Mr. Park shows Haneul what he couldn't say on the phone.
+> 다음 날 아침 아홉 시, 박 아저씨가 우비를 입고 찾아왔어요.|At nine the next morning, Mr. Park came by in a raincoat.
 - 아홉|아홉|nine
-- 시에|시|o'clock + 에 (at)
-- 누가|누구|someone, who + 가 → 누가
-- 문을|문|door + 을 (object)
-- 두드렸어요|두드리다|knocked (past)
-> 문 앞에는 우비를 입은 아저씨가 서 있었어요.|A man in a raincoat was standing at the door.
-- 문|문|door
-- 앞에는|앞|front + 에 + 는
+- 시|시|o'clock
+- 박|박|Park
+- 아저씨가|아저씨|mister + 가 (subject)
 - 우비를|우비|raincoat + 를 (object)
-- 입은|입다|wearing (→ 입은 before a noun)
-- 아저씨가|아저씨|man, mister + 가 (subject)
-- 서|서다|stand + -어 있다 ("be standing")
-> 손에는 낡은 수첩과 연필이 있었어요.|In his hands were a worn notebook and a pencil.
+- 입고|입다|wear + -고 ("and, wearing")
+- 찾아왔어요|찾아오다|came to see, visited (past)
+> 손에는 낡은 수첩이 다섯 권이나 있었어요.|He had a whole five worn notebooks in his hands.
 - 손에는|손|hand + 에 + 는
 - 낡은|낡다|old, worn (before a noun)
-- 수첩과|수첩|small notebook + 과 ("and")
-- 연필이|연필|pencil + 이 (subject)
-> 박 아저씨: 하늘아! 정말 왔구나. 잘 왔다, 잘 왔어.|Mr. Park: Haneul! You really came. Good, I'm so glad you came.
-- 왔구나|오다|came + -구나 ("so you…!", realization)
-- 왔다|오다|came (plain form; 잘 왔다 = "glad you came")
-- 왔어|오다|came (casual) — repeated for warmth
-> 하늘: 아저씨! 오랜만이에요. 들어오세요.|Haneul: Uncle! It's been so long. Please come in.
-- 오랜만이에요|오랜만|a long time (since last) + 이에요 — "long time no see"
-- 들어오세요|들어오다|come in (polite request)
-> 박 아저씨는 들어오자마자 할머니에게 인사했어요.|As soon as he came in, Mr. Park greeted Grandma.
-- 들어오자마자|들어오다|come in + -자마자 ("as soon as")
-- 할머니에게|할머니|grandma + 에게 ("to")
-- 인사했어요|인사하다|greeted (past)
+- 수첩이|수첩|notebook + 이 (subject)
+- 권이나|권|counter for books + 이나 ("as many as")
 > 박 아저씨: 형수님, 오늘 마음 날씨는 어떠세요?|Mr. Park: Ma'am, how's your heart weather today?
-- 형수님|형수님|respectful word for an older friend's wife (he was Grandpa's friend)
-- 오늘|오늘|today
+- 형수님|형수님|respectful word for a close friend's wife (he was Grandpa's friend)
 - 마음|마음|heart
 - 날씨는|날씨|weather + 는 — 마음 날씨 = mood, "heart weather"
 - 어떠세요|어떻다|how is it (honorific question)
-> 순자 할머니: 맨날 똑같지, 뭐. 흐리고 비.|Grandma Sunja: Same as always. Cloudy with rain.
+> 순자 할머니: 맨날 똑같지. 흐리고 비.|Grandma Sunja: Same as always. Cloudy with rain.
 - 맨날|맨날|every day, always (casual)
 - 똑같지|똑같다|exactly the same + -지 ("of course")
-- 뭐|뭐|(filler) "you know, what can I say"
 - 흐리고|흐리다|cloudy + -고 ("and")
-- 비|비|rain
-> 박 아저씨는 수첩에 뭔가를 적었어요.|Mr. Park wrote something down in his notebook.
-- 박|박|Park
-- 아저씨는|아저씨|mister + 는 (topic)
-- 수첩에|수첩|notebook + 에 (in)
-- 뭔가를|뭔가|something + 를 (object)
-- 적었어요|적다|wrote down (past)
-> 하늘: 아저씨, 아직도 집집마다 다니면서 물어보세요?|Haneul: Uncle, do you still go from house to house asking?
-- 아직도|아직|still + 도
+> 할머니가 시장에 가신 뒤, 박 아저씨는 식탁 위에 수첩을 펼쳤어요.|After Grandma left for the market, Mr. Park spread the notebooks out on the table.
+- 시장에|시장|market + 에 (to)
+- 가신|가다|went (honorific → 가신, before 뒤)
+- 뒤|뒤|after — -(으)ㄴ 뒤 = "after doing"
+- 식탁|식탁|table
+- 위에|위|top + 에 → "on"
+- 수첩을|수첩|notebook + 을 (object)
+- 펼쳤어요|펼치다|spread out, opened (past)
+> 날씨 예보관은 하늘을 보지 않아요. 사람을 봐요.|A weather forecaster doesn't watch the sky. He watches people.
+- 예보관은|예보관|forecaster + 은 (topic)
+- 하늘을|하늘|sky + 을 (object)
+- 사람을|사람|people + 을 (object)
+- 봐요|보다|watch, look at
+> 매일 집집마다 다니면서 "오늘 기분 어때요?" 하고 물어보고, 그걸 수첩에 적어요.|Every day he goes from house to house asking, "How are you feeling today?" and writes it in his notebook.
+- 매일|매일|every day
 - 집집마다|집집|every house + 마다 → "house to house"
 - 다니면서|다니다|go around + -면서 ("while")
-- 물어보세요|물어보다|ask (honorific question)
-> 박 아저씨: 그럼. 그게 날씨 예보관 일이야.|Mr. Park: Of course. That's a weather forecaster's job.
-- 그럼|그럼|of course
-- 그게|그것|that (그것 + 이 → 그게)
-- 예보관|예보관|forecaster
-- 일이야|일|job + 이야 ("is", casual)
-> 마음별에서는 하늘을 보고 날씨를 알 수 없어요.|On Maeumbyeol, you can't know the weather by looking at the sky.
-- 마음별에서는|마음별|Maeumbyeol ("Heart-star", the planet) + 에서 + 는
-- 하늘을|하늘|sky + 을 (object)
-- 보고|보다|look at + -고 → "by looking"
+- "오늘|오늘|today
+- 기분|기분|mood, feeling
+- 어때요?"|어떻다|how is it (polite question)
+- 하고|하다|say — "…" 하고 = "saying '…' and"
+- 물어보고|물어보다|ask + -고 ("and")
+- 그걸|그것|that + 을 → 그걸
+- 수첩에|수첩|notebook + 에 (in)
+- 적어요|적다|write down
+> 사람들의 마음을 알면 다음 주 날씨를 알 수 있어요.|If you know people's feelings, you can know next week's weather.
+- 알면|알다|know + -면 ("if")
+- 주|주|week
 - 날씨를|날씨|weather + 를 (object)
 - 알|알다|know (→ 알, before 수)
 - 수|수|ability — -(으)ㄹ 수 있다/없다 = "can / can't"
-- 없어요|없다|there isn't → can't
-> 사람들의 마음을 알아야 날씨를 알 수 있어요.|You have to know people's feelings to know the weather.
-- 알아야|알다|know + -아야 ("only if, must")
 - 있어요|있다|-(으)ㄹ 수 있어요 = "can"
-> 그래서 예보관은 매일 사람들을 만나서 이야기를 들어요.|So the forecaster meets people every day and listens to them.
-- 예보관은|예보관|forecaster + 은 (topic)
-- 매일|매일|every day
-- 사람들을|사람|people + 들 + 을 (object)
-- 만나서|만나다|meet + -아서 ("and then")
-- 이야기를|이야기|talk, story + 를 (object)
-- 들어요|듣다|listens (ㄷ-irregular)
-> 박 아저씨: 한 사람의 마음은 하늘을 바꿀 수 없어.|Mr. Park: One person's feelings can't change the sky.
-- 한|하나|one
-- 사람의|사람|person + 의 ("'s")
-- 마음은|마음|heart, feelings + 은 (topic)
-- 바꿀|바꾸다|change (→ 바꿀, before 수)
-> 박 아저씨: 하지만 마을 사람들의 마음이 모이면, 그게 우리 하늘이 되는 거야.|Mr. Park: But when the townspeople's feelings come together, that becomes our sky.
-- 마을|마을|town
-- 모이면|모이다|gather + -면 ("when")
-- 하늘이|하늘|sky + 이 — N이 되다 = become N
-- 되는|되다|become (→ 되는 before 거)
-- 거야|거|thing + 야 — -는 거야 = "that's how it is"
-> 하늘: 그런데 손님도 날씨를 바꿔요?|Haneul: But do visitors change the weather too?
-- 손님도|손님|guest, visitor + 도 ("also")
-- 바꿔요|바꾸다|change (polite question)
-> 박 아저씨: 조금은. 하지만 1년은 살아야 진짜 하늘골 사람이 되지.|Mr. Park: A little. But you have to live here a year to really become a Haneulgol person.
-- 조금은|조금|a little + 은 (contrast)
-- 1년은|년|year (일 년) + 은 ("at least")
-- 살아야|살다|live + -아야 ("must, only if")
-- 진짜|진짜|real, really
-- 하늘골|하늘골|Haneulgol
-- 되지|되다|become + -지 ("you know")
-> 박 아저씨는 창밖을 보면서 조용히 말했어요.|Looking out the window, Mr. Park spoke quietly.
-- 보면서|보다|look at + -면서 ("while")
-- 말했어요|말하다|said (past)
-> 박 아저씨: 이 비는 슬픔만이 아니야.|Mr. Park: This rain isn't just sadness.
-- 비는|비|rain + 는 (topic)
-- 슬픔만이|슬픔|sadness + 만 ("only") + 이
-- 아니야|아니다|is not (casual)
-> 박 아저씨: 미안한 마음도 있고, 화난 마음도 있어. 다 섞여 있어.|Mr. Park: There's guilt in it, and anger too. It's all mixed together.
-- 미안한|미안하다|sorry, guilty (before a noun)
-- 있어|있다|there is (casual)
-- 마음도|마음|feeling + 도 ("also")
-- 있고|있다|there is + -고 ("and")
-- 섞여|섞이다|be mixed + -어 있다 ("be in a mixed state")
-> 하늘은 3년 전 그 봄을 생각했어요.|Haneul thought about that spring three years ago.
+> 박 아저씨: 하늘아, 이상한 게 있어. 이걸 봐.|Mr. Park: Haneul, something's strange. Look at this.
+- 이상한|이상하다|strange (before a noun)
+- 이걸|이것|this + 을 → 이걸
+> 아저씨는 연필로 그린 그래프를 가리켰어요.|He pointed to a graph drawn in pencil.
+- 아저씨는|아저씨|mister + 는 (topic)
+- 연필로|연필|pencil + 로 ("with")
+- 그린|그리다|drew (→ 그린 before a noun)
+- 그래프를|그래프|graph + 를 (object)
+- 가리켰어요|가리키다|pointed at (past)
+> 박 아저씨: 사람이 슬프면 비가 와. 그런데 슬픔은 시간이 지나면 조금씩 작아져.|Mr. Park: When people are sad, it rains. But sadness gets smaller little by little as time passes.
+- 슬프면|슬프다|sad + -면 ("if, when")
+- 와|오다|comes (casual) — 비가 와 = it rains
+- 슬픔은|슬픔|sadness + 은 (topic)
+- 시간이|시간|time + 이 (subject)
+- 지나면|지나다|pass + -면 ("when")
+- 조금씩|조금|a little + 씩 → "little by little"
+- 작아져|작아지다|become small (casual)
+> 박 아저씨: 다른 마을은 보통 1년이면 비가 그쳐. 그런데 우리는 2년째부터 비가 더 세졌어.|Mr. Park: In other towns, the rain usually stops within a year. But here it got heavier from the second year on.
+- 다른|다른|other
+- 마을은|마을|town + 은 (topic)
+- 보통|보통|usually
+- 1년이면|년|year (일 년) + 이면 ("if it's, within")
+- 그쳐|그치다|stop (rain) (casual)
+- 우리는|우리|we + 는 (topic)
+- 2년째부터|년째|-th year (이 년째) + 부터 ("from")
+- 더|더|more
+- 세졌어|세지다|became strong (casual past)
+> 하늘: 왜요?|Haneul: Why?
+- 왜요|왜|why + 요 (polite)
+> 박 아저씨: 모르겠어. 사람들한테 물어보면 다들 "괜찮아요"라고 해. 그런데 하늘은 괜찮지 않아.|Mr. Park: I don't know. When I ask people, everyone says "I'm fine." But the sky isn't fine.
+- 모르겠어|모르다|I don't know (-겠- softens it)
+- 사람들한테|사람|people + 들 + 한테 ("to")
+- 물어보면|물어보다|ask + -면 ("when")
+- 다들|다들|everyone
+- "괜찮아요"라고|괜찮다|"I'm fine" + 라고 (quotation)
+- 해|하다|say (casual)
+- 하늘은|하늘|sky + 은 (contrast)
+- 괜찮지|괜찮다|be fine + -지 않다 ("not")
+- 않아|않다|is not (casual)
+> 아저씨는 마지막 수첩을 열었어요. 3년 전 그날 밤의 기록이었어요.|He opened the last notebook. It was the record from that night three years ago.
+- 마지막|마지막|last
+- 열었어요|열다|opened (past)
 - 전|전|before, ago
-- 그|그|that
-- 봄을|봄|spring + 을 (object)
-- 생각했어요|생각하다|thought (past)
-> 마을 회의에서 사람들이 크게 싸웠던 밤, 바다에 갑자기 폭풍이 왔어요.|On the night people had a big fight at the town meeting, a storm suddenly hit the sea.
-- 회의에서|회의|meeting + 에서 (at)
-- 싸웠던|싸우다|fought (→ 싸웠던, recalled past, before a noun)
-- 바다에|바다|sea + 에 (at, on)
-- 폭풍이|폭풍|storm + 이 (subject)
-> 그리고 할아버지의 배는 돌아오지 않았어요.|And Grandpa's boat didn't come back.
-- 할아버지의|할아버지|grandpa + 의 ("'s")
-- 배는|배|boat + 는 (topic)
+- 그날|그날|that day
+- 밤의|밤|night + 의 ("of")
+- 기록이었어요|기록|record + 이었어요 ("was")
+> 리조트 문제로 마을 회의가 있었던 밤. 사람들이 크게 싸운 밤. 할아버지 배가 돌아오지 않은 밤.|The night of the town meeting about the resort. The night people had a huge fight. The night Grandpa's boat didn't come back.
+- 리조트|리조트|resort
+- 문제로|문제|problem, issue + 로 ("about, because of")
+- 회의가|회의|meeting + 가 (subject)
+- 있었던|있다|was, happened (→ 있었던, recalled past)
+- 밤|밤|night
+- 사람들이|사람|people + 들 + 이 (subject)
+- 크게|크다|big → "badly, hugely"
+- 싸운|싸우다|fought (→ 싸운 before a noun)
+- 할아버지|할아버지|grandpa('s)
+- 배가|배|boat + 가 (subject)
 - 돌아오지|돌아오다|come back + -지 않다 ("not")
-> 박 아저씨는 수첩을 덮고 일어났어요.|Mr. Park closed his notebook and stood up.
-- 수첩을|수첩|notebook + 을 (object)
-- 덮고|덮다|close (a book), cover + -고 ("and")
-- 일어났어요|일어나다|stood up, got up (past)
-> 박 아저씨: 이번 주 예보는 '흐리고 비, 가끔 안개'야.|Mr. Park: This week's forecast is "cloudy with rain, occasional fog."
+- 않은|않다|did not (→ 않은 before a noun)
+> 사람들은 모두 그 폭풍이 회의 때문에 왔다고 생각해요. 화난 사람들의 바람이었다고.|Everyone believes the storm came because of the meeting. That it was the wind of angry people.
+- 사람들은|사람|people + 들 + 은 (topic)
+- 그|그|that
+- 폭풍이|폭풍|storm + 이 (subject)
+- 회의|회의|meeting
+- 때문에|때문|because of + 에
+- 왔다고|오다|came + -다고 (quoting: "that it came")
+- 생각해요|생각하다|think
+- 화난|화나다|angry (before a noun)
+- 바람이었다고|바람|wind + 이었다고 (quoting: "that it was")
+> 박 아저씨: 그런데 봐. 회의는 아홉 시 반에 끝났어.|Mr. Park: But look. The meeting ended at 9:30.
+- 회의는|회의|meeting + 는 (topic)
+- 반에|반|half + 에 (at) — 아홉 시 반 = 9:30
+- 끝났어|끝나다|ended (casual past)
+> 박 아저씨: 그런데 바다에 폭풍이 시작된 건 여덟 시 사십 분이야. 회의가 아직 한창일 때.|Mr. Park: But the storm at sea started at 8:40. While the meeting was still in full swing.
+- 바다에|바다|sea + 에 (at)
+- 시작된|시작되다|started (→ 시작된 before 건)
+- 건|것|thing + 은 → 건 — "the time that (it started)"
+- 여덟|여덟|eight
+- 사십|사십|forty
+- 분이야|분|minutes + 이야 ("is")
+- 아직|아직|still
+- 한창일|한창|in full swing + 이다 (→ 일, before 때)
+- 때|때|when
+> 하늘은 숫자를 다시 봤어요. 50분의 차이였어요.|Haneul looked at the numbers again. There was a fifty-minute gap.
+- 숫자를|숫자|number + 를 (object)
+- 다시|다시|again
+- 봤어요|보다|looked (past)
+- 50분의|분|minutes (오십 분) + 의 ("of")
+- 차이였어요|차이|difference, gap + 였어요 ("was")
+> 하늘: 그럼… 폭풍은 회의 때문이 아니었어요?|Haneul: Then… the storm wasn't because of the meeting?
+- 그럼|그럼|then
+- 폭풍은|폭풍|storm + 은 (topic)
+- 때문이|때문|because + 이 — N이 아니다 = is not N
+- 아니었어요|아니다|was not (past)
+> 박 아저씨: 적어도 회의만 때문은 아니야. 그날 밤 바다에서 누군가 아주 큰 마음을 느꼈어.|Mr. Park: At least, it wasn't only because of the meeting. That night, out at sea, someone felt something enormous.
+- 적어도|적어도|at least
+- 회의만|회의|meeting + 만 ("only")
+- 때문은|때문|because + 은 (contrast)
+- 아니야|아니다|is not (casual)
+- 바다에서|바다|sea + 에서 ("at, out on")
+- 누군가|누군가|someone
+- 아주|아주|very
+- 큰|크다|big (before a noun)
+- 마음을|마음|feeling + 을 (object)
+- 느꼈어|느끼다|felt (casual past)
+> 하늘: 한 사람이 폭풍을 만들 수는 없잖아요.|Haneul: One person can't make a storm, though.
+- 한|하나|one
+- 사람이|사람|person + 이 (subject)
+- 폭풍을|폭풍|storm + 을 (object)
+- 만들|만들다|make (→ 만들, before 수)
+- 수는|수|ability + 는 — -(으)ㄹ 수는 없다 = "can't (though)"
+- 없잖아요|없다|can't + -잖아요 ("you know, right?")
+> 박 아저씨: 맞아. 한 사람은 안 돼. 그래서 이상한 거야.|Mr. Park: Right. One person can't. That's why it's strange.
+- 맞아|맞다|right (casual)
+- 안|안|not
+- 돼|되다|work, be possible — 안 돼 = "can't, won't work"
+- 그래서|그래서|so, that's why
+- 이상한|이상하다|strange (before 거)
+- 거야|거|thing + 야 — -ㄴ 거야 = "that's (why) …"
+> 그때 현관문이 열렸어요. 할머니가 일찍 돌아오신 거였어요.|Just then the front door opened. Grandma had come back early.
+- 그때|그때|just then
+- 현관문이|현관문|front door + 이 (subject)
+- 열렸어요|열리다|opened (past)
+- 할머니가|할머니|grandma + 가 (subject)
+- 일찍|일찍|early
+- 돌아오신|돌아오다|came back (honorific → 돌아오신, before 거)
+- 거였어요|거|thing + 였어요 — "it was that…"
+> 박 아저씨는 아주 빨리 수첩을 가방에 넣었어요.|Mr. Park very quickly put the notebooks into his bag.
+- 빨리|빨리|quickly
+- 가방에|가방|bag + 에 (into)
+- 넣었어요|넣다|put in (past)
+> 박 아저씨: 이번 주 예보는 '흐리고 비, 가끔 안개'입니다, 형수님.|Mr. Park: This week's forecast is "cloudy with rain, occasional fog," ma'am.
 - 이번|이번|this (time)
-- 주|주|week
 - 예보는|예보|forecast + 는 (topic)
-- '흐리고|흐리다|cloudy + -고 ("and")
+- 흐리고|흐리다|cloudy + -고 ("and")
+- 비|비|rain
 - 가끔|가끔|sometimes, occasionally
-- 안개'야|안개|fog + 야 ("is", casual)
-> 박 아저씨: 그래도 오늘은 네 덕분에 조금 덜 흐릴 것 같다.|Mr. Park: Still, thanks to you, I think it'll be a little less cloudy today.
-- 그래도|그래도|still, even so
-- 오늘은|오늘|today + 은
-- 네|너|your (너 + 의 → 네)
-- 덕분에|덕분|thanks to + 에
-- 덜|덜|less
-- 흐릴|흐리다|be cloudy (future/guess form)
-- 것|것|thing — part of -(으)ㄹ 것 같다
-- 같다|같다|-(으)ㄹ 것 같다 = "I think it'll…" (plain form)
+- 안개입니다|안개|fog + 입니다 (formal "is")
+> 할머니는 아저씨를 한 번 보고, 하늘을 한 번 보셨어요. 그리고 아무것도 묻지 않으셨어요.|Grandma looked once at him, and once at Haneul. And she didn't ask anything.
+- 아저씨를|아저씨|mister + 를 (object)
+- 번|번|time — 한 번 = once
+- 보고|보다|look + -고 ("and")
+- 하늘을|하늘|Haneul + 을 (object)
+- 보셨어요|보다|looked (honorific past)
+- 아무것도|아무것|anything + 도 → "nothing" (with a negative)
+- 묻지|묻다|ask + -지 않다 ("not")
+- 않으셨어요|않다|did not (honorific past)
 
-@ hg1-05|2|5장. 우산 가게|Ch. 5 — The umbrella shop|Haneul runs into her old friend Minjun.
-> 점심이 지나고 하늘은 장을 보러 시장길에 나갔어요.|After lunch, Haneul went out to Market Street to do some grocery shopping.
-- 점심이|점심|lunch + 이 (subject)
-- 지나고|지나다|pass + -고 ("and then") → "after lunch"
-- 장을|장|market, groceries + 을 — 장을 보다 = to grocery shop
+@ hg1-05|2|5장. 우산 가게|Ch. 5 — The umbrella shop|An old friend who's doing a little too well.
+> 오후에 하늘은 장을 보러 시장길에 나갔어요.|In the afternoon, Haneul went out to Market Street to do the shopping.
+- 오후에|오후|afternoon + 에 (in)
+- 장을|장|groceries + 을 — 장을 보다 = to grocery shop
 - 보러|보다|-(으)러 ("in order to") — 장을 보러 = to do the shopping
 - 시장길에|시장길|Market Street + 에 (to)
 - 나갔어요|나가다|went out (past)
-> 대부분의 가게는 문을 닫았지만, 한 가게만 불이 환하게 켜져 있었어요.|Most shops were closed, but one shop had its lights on brightly.
-- 대부분의|대부분|most + 의 → "most of the"
-- 가게는|가게|shop + 는 (topic)
-- 닫았지만|닫다|closed + -지만 ("but")
-- 가게만|가게|shop + 만 ("only")
+> 길에서 불이 켜져 있는 가게는 하나뿐이었어요.|There was only one shop on the street with its lights on.
+- 길에서|길|street + 에서 (on)
 - 불이|불|light + 이 (subject)
-- 환하게|환하다|bright → 환하게 "brightly"
 - 켜져|켜지다|be turned on + -어 있다 ("be (on)")
-> 간판에는 '민준우산'이라고 쓰여 있었어요.|The sign read "Minjun Umbrellas."
-- '민준우산'이라고|민준우산|"Minjun Umbrellas" + 이라고 (quotation)
-> 가게 안에는 우산이 아주 많았어요.|There were a ton of umbrellas inside the shop.
-- 안에는|안|inside + 에 + 는
+- 있는|있다|be (→ 있는 before a noun)
+- 가게는|가게|shop + 는 (topic)
+- 하나뿐이었어요|하나|one + 뿐 ("only") + 이었어요
+> '민준우산 — 하늘골에서 제일 마른 곳'.|"Minjun Umbrellas — The Driest Place in Haneulgol."
+- 민준우산|민준우산|"Minjun Umbrellas" (shop name)
+- 하늘골에서|하늘골|Haneulgol + 에서 (in)
+- 마른|마르다|dry (→ 마른 before a noun)
+- 곳|곳|place
+> 가게 안은 새 우산 냄새가 났어요. 수백 개의 우산이 천장에 꽃처럼 거꾸로 피어 있었어요.|The shop smelled of new umbrellas. Hundreds of umbrellas hung from the ceiling upside down, blooming like flowers.
+- 가게|가게|shop
+- 안은|안|inside + 은 (topic)
+- 새|새|new
+- 우산|우산|umbrella
+- 냄새가|냄새|smell + 가 (subject)
+- 났어요|나다|came out — 냄새가 나다 = to smell (of)
+- 수백|수백|hundreds
+- 개의|개|counter for things + 의 → "of (hundreds)"
 - 우산이|우산|umbrella + 이 (subject)
-- 아주|아주|very
-> 빨간 우산, 노란 우산, 투명한 우산, 강아지 모양 우산도 있었어요.|There were red umbrellas, yellow umbrellas, clear umbrellas, even umbrellas shaped like puppies.
-- 빨간|빨갛다|red (before a noun)
-- 노란|노랗다|yellow (before a noun)
-- 투명한|투명하다|transparent, clear (before a noun)
-- 강아지|강아지|puppy
-- 모양|모양|shape
-- 우산도|우산|umbrella + 도 ("even")
-> 계산대 뒤에서 키 큰 남자가 고개를 들었어요.|Behind the counter, a tall man looked up.
+- 천장에|천장|ceiling + 에 (on)
+- 꽃처럼|꽃|flower + 처럼 ("like")
+- 거꾸로|거꾸로|upside down
+- 피어|피다|bloom + -어 있다 ("be (in bloom)")
+> 계산대 뒤에서 남자가 고개도 안 들고 말했어요.|Behind the counter, a man spoke without even looking up.
 - 계산대|계산대|checkout counter
 - 뒤에서|뒤|behind + 에서 (at)
-- 키|키|height
 - 남자가|남자|man + 가 (subject)
-- 들었어요|들다|lifted, raised — 고개를 들다 = look up
-> 민준: 어? 윤하늘? 진짜 너야?|Minjun: Huh? Yoon Haneul? Is it really you?
-- 어|어|huh?
-- 윤하늘|윤하늘|Yoon Haneul
-- 너야|너|you + 야 ("is it", casual)
-> 하늘: 최민준! 너 아직 여기 있었어?|Haneul: Choi Minjun! You're still here?
+- 고개도|고개|head + 도 ("even") — 고개를 들다 = look up
+- 들고|들다|lift + -고
+- 말했어요|말하다|said
+> 민준: 어서 오세요. 오늘의 추천은 '이별 우산'입니다. 아주 크고, 아주 검은색이에요.|Minjun: Welcome. Today's recommendation is the "Breakup Umbrella." Very big, and very black.
+- 어서|어서|(welcome) — 어서 오세요 = welcome
+- 오세요|오다|come (honorific)
+- 오늘의|오늘|today + 의 ("'s")
+- 추천은|추천|recommendation + 은 (topic)
+- '이별|이별|breakup, parting
+- 우산'입니다|우산|umbrella + 입니다 (formal "is")
+- 크고|크다|big + -고 ("and")
+- 검은색이에요|검은색|black + 이에요
+> 하늘: 최민준. 너 장사하는 말투가 왜 그래?|Haneul: Choi Minjun. Why do you talk like a salesman?
 - 최민준|최민준|Choi Minjun (name)
 - 너|너|you (casual)
-- 여기|여기|here
-- 있었어|있다|were (casual question)
-> 민준은 하늘의 초등학교 친구예요.|Minjun is Haneul's friend from elementary school.
+- 장사하는|장사하다|do business, sell (before a noun)
+- 말투가|말투|way of talking + 가 (subject)
+- 왜|왜|why
+- 그래|그렇다|be like that (casual) — 왜 그래? = "what's with that?"
+> 민준이 고개를 들었어요. 그리고 한참 하늘을 봤어요.|Minjun looked up. And he stared at Haneul for a long moment.
+- 민준이|민준|Minjun + 이 (subject)
+- 고개를|고개|head + 를 (object)
+- 들었어요|들다|lifted — 고개를 들다 = look up
+- 한참|한참|a long while
+- 봤어요|보다|looked (past)
+> 민준: … 윤하늘? 서울 가서 연락 한 번 안 한 윤하늘?|Minjun: … Yoon Haneul? The Yoon Haneul who went to Seoul and never called once?
+- 윤하늘|윤하늘|Yoon Haneul
+- 서울|서울|Seoul
+- 가서|가다|go + -아서 ("and then")
+- 연락|연락|contact
+- 한|하나|one
+- 번|번|time
+- 안|안|not
+- 한|하다|did (→ 한 before a noun)
+> 하늘: 미안해.|Haneul: Sorry.
+- 미안해|미안하다|I'm sorry (casual)
+> 민준: 괜찮아. 우리 동네에서는 다 그래. 다들 떠나고, 아무도 연락 안 해.|Minjun: It's fine. Everyone does that in our town. Everyone leaves, and nobody calls.
+- 괜찮아|괜찮다|it's okay (casual)
+- 우리|우리|our
+- 동네에서는|동네|neighborhood, town + 에서 + 는
+- 다|다|all, everyone
+- 그래|그렇다|be like that (casual)
+- 다들|다들|everyone
+- 떠나고|떠나다|leave + -고 ("and")
+- 아무도|아무|anyone + 도 → "nobody"
+- 해|하다|do (casual)
+> 민준은 하늘의 초등학교 친구예요. 어릴 때 둘은 같이 방파제에서 게를 잡았어요.|Minjun is Haneul's friend from elementary school. As kids, the two of them caught crabs together on the breakwater.
 - 민준은|민준|Minjun + 은 (topic)
+- 하늘의|하늘|Haneul + 의 ("'s")
 - 초등학교|초등학교|elementary school
 - 친구예요|친구|friend + 예요 ("is")
-> 두 사람은 어릴 때 같이 바다에서 수영하고 조개를 잡았어요.|When they were kids, the two of them swam in the sea and caught clams together.
-- 두|둘|two
-- 사람은|사람|people + 은 (topic)
-- 바다에서|바다|sea + 에서 (in)
-- 수영하고|수영하다|swim + -고 ("and")
-- 조개를|조개|clam + 를 (object)
+- 둘은|둘|the two + 은 (topic)
+- 같이|같이|together
+- 방파제에서|방파제|breakwater + 에서 (on)
+- 게를|게|crab + 를 (object)
 - 잡았어요|잡다|caught (past)
-> 민준: 아빠 가게를 내가 물려받았어. 요즘 장사 진짜 잘돼.|Minjun: I took over my dad's shop. Business is really good these days.
-- 아빠|아빠|dad
-- 가게를|가게|shop + 를 (object)
-- 내가|나|I + 가 → 내가
-- 물려받았어|물려받다|inherited, took over (casual past)
-- 장사|장사|business, trade
-- 잘돼|잘되다|go well (casual) — 장사(가) 잘되다 = business is good
-> 하늘: 하긴, 3년 동안 비가 왔으니까.|Haneul: Well, I guess so, since it's rained for three years.
-- 하긴|하긴|well, I suppose (agreeing reluctantly)
-- 3년|년|three years
-- 왔으니까|오다|came + -았으니까 ("since")
-> 민준은 웃었지만, 눈은 조금 슬퍼 보였어요.|Minjun smiled, but his eyes looked a little sad.
-- 웃었지만|웃다|smiled + -었지만 ("but")
-- 눈은|눈|eyes + 은 (contrast)
-- 슬퍼|슬프다|sad + -어 보이다 ("look")
-> 민준: 우산이 많이 팔리면 좋아야 하는데… 가끔은 기분이 이상해.|Minjun: I should be happy when lots of umbrellas sell… but sometimes it feels weird.
-- 팔리면|팔리다|be sold + -면 ("when")
-- 좋아야|좋다|good + -아야 하다 ("should be")
-- 하는데|하다|-아야 하는데 = "should…, but"
-- 가끔은|가끔|sometimes + 은
-- 기분이|기분|feeling, mood + 이 (subject)
-- 이상해|이상하다|feel strange (casual)
-> 민준: 마을이 슬퍼야 내가 돈을 버는 거잖아.|Minjun: I only make money because the town is sad, you know?
+> 하늘: 장사는 잘돼?|Haneul: Is business good?
+- 장사는|장사|business + 는 (topic)
+- 잘돼|잘되다|go well (casual question)
+> 민준: 너무 잘돼. 그게 문제야.|Minjun: Too good. That's the problem.
+- 너무|너무|too
+- 그게|그것|that (그것 + 이 → 그게)
+- 문제야|문제|problem + 야 ("is")
+> 민준은 계산대 위의 장부를 덮었어요.|Minjun closed the ledger on the counter.
+- 계산대|계산대|counter
+- 위의|위|top + 의 → "on (the counter)"
+- 장부를|장부|account book, ledger + 를 (object)
+- 덮었어요|덮다|closed, covered (past)
+> 민준: 마을이 슬플수록 나는 돈을 벌어. 가끔은 내가 비를 파는 사람 같아.|Minjun: The sadder the town gets, the more money I make. Sometimes I feel like someone who sells rain.
 - 마을이|마을|town + 이 (subject)
-- 슬퍼야|슬프다|sad + -어야 ("only if")
+- 슬플수록|슬프다|sad + -(으)ㄹ수록 ("the more …")
+- 나는|나|I + 는 (topic)
 - 돈을|돈|money + 을 (object)
-- 버는|벌다|earn (→ 버는 before 거; ㄹ drops)
-- 거잖아|거|thing + 잖아 ("you know, right?")
-> 하늘은 무슨 말을 해야 할지 몰랐어요.|Haneul didn't know what to say.
-- 말을|말|words + 을 (object)
-- 해야|하다|say + -아야 하다 ("should")
-- 할지|하다|-(으)ㄹ지 = "whether / what (to)"
-- 몰랐어요|모르다|didn't know (르-irregular)
-> 그래서 그냥 우산을 하나 골랐어요.|So she just picked out an umbrella.
-- 그냥|그냥|just
-- 우산을|우산|umbrella + 을 (object)
-- 하나|하나|one
-- 골랐어요|고르다|picked (르-irregular)
-> 하늘색 우산이었어요.|It was a sky-blue umbrella.
-- 하늘색|하늘색|sky blue
-- 우산이었어요|우산|umbrella + 이었어요 ("was")
-> 하늘: 이거 얼마야?|Haneul: How much is this?
-- 이거|이거|this
-- 얼마야|얼마|how much + 야 (casual)
-> 민준: 너한테는 공짜. 대신 할머니 국수 다시 먹게 해 줘.|Minjun: For you, it's free. In exchange, let me eat Grandma's noodles again.
-- 너한테는|너|you + 한테 ("for, to") + 는
-- 그럼|그럼|then, in that case
-- 공짜|공짜|free (of charge)
-- 대신|대신|instead, in exchange
-- 국수|국수|noodles
-- 다시|다시|again
-- 먹게|먹다|eat + -게 하다 ("let/make (someone) do")
-- 해|하다|-게 해 주다 = "let (me) do"
-- 줘|주다|give (casual) → 먹게 해 줘 = "let me eat"
-> 하늘: 할머니가 가게 문을 다시 열지 모르겠어.|Haneul: I don't know if Grandma will open the shop again.
-- 가게|가게|shop
-- 문을|문|door + 을 — 문을 열다 = open (for business)
-- 열지|열다|open + -(으)ㄹ지 ("whether")
-- 모르겠어|모르다|don't know (-겠- softens it)
-> 민준: 네가 왔잖아. 그럼 뭔가 바뀔 거야.|Minjun: You came, didn't you? Then something will change.
-- 네가|너|you + 가 → 네가
-- 왔잖아|오다|came + -잖아 ("you know, right?")
-- 뭔가|뭔가|something
-- 바뀔|바뀌다|be changed (future form)
-- 거야|-(으)ㄹ 거야|"will" (casual)
-> 가게를 나오면서 하늘은 하늘색 우산을 펼쳤어요.|Leaving the shop, Haneul opened the sky-blue umbrella.
-- 가게를|가게|shop + 를 (object)
-- 나오면서|나오다|come out + -면서 ("while")
-- 펼쳤어요|펼치다|opened, spread out (past)
-> 회색 하늘 아래에서 그 우산만 밝게 보였어요.|Under the gray sky, only that umbrella looked bright.
-- 회색|회색|gray
-- 하늘|하늘|sky
-- 아래에서|아래|below + 에서 → "under"
-- 우산만|우산|umbrella + 만 ("only")
-- 밝게|밝다|bright → 밝게 "brightly"
-- 보였어요|보이다|looked (past)
-
-@ hg1-06|2|6장. 비를 찍는 사람|Ch. 6 — The man who photographs rain|Haneul meets Daniel.
-> 시장에서 돌아오는 길에 하늘은 이상한 사람을 봤어요.|On the way back from the market, Haneul saw a strange person.
-- 시장에서|시장|market + 에서 ("from")
-- 돌아오는|돌아오다|come back (before a noun)
-- 길에|길|way + 에 → "on the way"
-- 이상한|이상하다|strange (before a noun)
-- 사람을|사람|person + 을 (object)
-- 봤어요|보다|saw (past)
-> 한 외국인 남자가 버스 정류장 앞에서 비를 맞으면서 사진을 찍고 있었어요.|A foreign man was taking photos in front of the bus stop, getting rained on.
-- 외국인|외국인|foreigner
-- 남자가|남자|man + 가 (subject)
-- 버스|버스|bus
-- 정류장|정류장|stop, station
-- 앞에서|앞|front + 에서 (at)
+- 벌어|벌다|earn (casual)
+- 가끔은|가끔|sometimes + 은
+- 내가|나|I + 가 → 내가
 - 비를|비|rain + 를 (object)
-- 맞으면서|맞다|be hit by + -(으)면서 ("while") — 비를 맞다 = get rained on
+- 파는|팔다|sell (→ 파는 before a noun; ㄹ drops)
+- 사람|사람|person
+- 같아|같다|be like (casual)
+> 하늘: 아저씨는? 너희 아빠는 요즘 배 안 타셔?|Haneul: What about your dad? Doesn't he go out on his boat these days?
+- 아저씨는|아저씨|mister (here: Minjun's dad) + 는 (topic)
+- 너희|너희|your (family's)
+- 아빠는|아빠|dad + 는 (topic)
+- 요즘|요즘|these days
+- 배|배|boat
+- 타셔|타다|ride (honorific, casual ending) — 배를 타다 = go out on a boat
+> 민준의 손이 잠깐 멈췄어요.|Minjun's hand stopped for a moment.
+- 민준의|민준|Minjun + 의 ("'s")
+- 손이|손|hand + 이 (subject)
+- 잠깐|잠깐|for a moment
+- 멈췄어요|멈추다|stopped (past)
+> 민준: 아빠는… 3년 동안 집 밖에 안 나오셨어.|Minjun: My dad… hasn't left the house in three years.
+- 아빠는|아빠|dad + 는 (topic)
+- 3년|년|three years
+- 동안|동안|for
+- 집|집|house
+- 밖에|밖|outside + 에
+- 나오셨어|나오다|came out (honorific casual past)
+> 하늘: 3년? 왜?|Haneul: Three years? Why?
+> 민준: 그날 밤에 아빠 배도 바다에 있었거든.|Minjun: Because that night, Dad's boat was out at sea too.
+- 그날|그날|that day
+- 밤에|밤|night + 에 (at)
+- 배도|배|boat + 도 ("also")
+- 바다에|바다|sea + 에 (at)
+- 있었거든|있다|was + -었거든 ("you see, because")
+> 가게 안이 너무 조용해졌어요. 천장의 우산들만 조금씩 흔들렸어요.|The shop went very quiet. Only the umbrellas on the ceiling swayed a little.
+- 안이|안|inside + 이 (subject)
+- 조용해졌어요|조용하다|quiet + -해지다 ("become") → "became quiet"
+- 천장의|천장|ceiling + 의 ("of, on")
+- 우산들만|우산|umbrella + 들 + 만 ("only")
+- 조금씩|조금|a little + 씩
+- 흔들렸어요|흔들리다|swayed, shook (past)
+> 민준: 아, 그리고 너희 할머니 집 전기요금 말이야. 신경 쓰지 마.|Minjun: Oh, and about your grandma's electricity bill. Don't worry about it.
+- 아|아|oh
+- 할머니|할머니|grandma('s)
+- 전기요금|전기요금|electricity bill
+- 말이야|말|"about…, I mean" (N 말이야 introduces a topic)
+- 신경|신경|attention — 신경 쓰다 = worry about
+- 쓰지|쓰다|use + -지 마 ("don't")
+- 마|말다|-지 마 = "don't" (casual)
+> 하늘: 그게 무슨 말이야?|Haneul: What do you mean?
+- 그게|그것|that + 이 → 그게
+- 무슨|무슨|what (kind of)
+- 말이야|말|words + 이야 — 무슨 말이야? = "what do you mean?"
+> 하지만 민준은 벌써 하늘의 손에 하늘색 우산을 쥐여 주고 있었어요.|But Minjun was already pressing a sky-blue umbrella into Haneul's hand.
+- 하지만|하지만|but
+- 벌써|벌써|already
+- 손에|손|hand + 에 (into)
+- 하늘색|하늘색|sky blue
+- 우산을|우산|umbrella + 을 (object)
+- 쥐여|쥐이다|make (someone) hold + -어 주다 → "put it in (her) hand"
+- 주고|주다|give + -고 있다 ("be -ing")
+> 민준: 공짜. 네 이름이랑 같은 색이라서.|Minjun: Free. Because it's the same color as your name.
+- 공짜|공짜|free (of charge)
+- 네|너|your (너 + 의 → 네)
+- 이름이랑|이름|name + 이랑 ("with")
+- 같은|같다|same (before a noun)
+- 색이라서|색|color + 이라서 ("because it is")
+
+@ hg1-06|2|6장. 비를 찍는 사람|Ch. 6 — The man who photographs rain|Haneul meets the man from the boundary stones.
+> 가게를 나오는데 정류장 앞에서 누가 비를 맞으며 사진을 찍고 있었어요.|As she came out of the shop, someone was taking photos in front of the bus stop, getting rained on.
+- 가게를|가게|shop + 를 (object)
+- 나오는데|나오다|come out + -는데 ("as, when", background)
+- 정류장|정류장|bus stop
+- 앞에서|앞|front + 에서 (at)
+- 누가|누구|someone + 가 → 누가
+- 비를|비|rain + 를 (object)
+- 맞으며|맞다|be hit by + -(으)며 ("while") — 비를 맞다 = get rained on
 - 사진을|사진|photo + 을 (object)
 - 찍고|찍다|take (a photo) + -고 있다 ("be -ing")
-> 그 남자는 우산도 없었어요.|The man didn't even have an umbrella.
-- 남자는|남자|man + 는 (topic)
-- 우산도|우산|umbrella + 도 ("even")
-> 하늘: 저기요, 괜찮으세요? 감기 걸려요.|Haneul: Excuse me, are you okay? You'll catch a cold.
+> 어제 경계석 옆에 있던 그 외국인이었어요.|It was the foreigner from beside the boundary stones yesterday.
+- 어제|어제|yesterday
+- 경계석|경계석|boundary stone
+- 옆에|옆|side + 에
+- 있던|있다|was (→ 있던, recalled past, before a noun)
+- 외국인이었어요|외국인|foreigner + 이었어요 ("was")
+> 하늘: 저기요, 우산 안 쓰세요? 감기 걸려요.|Haneul: Excuse me, aren't you going to use an umbrella? You'll catch a cold.
 - 저기요|저기요|excuse me (to get someone's attention)
-- 괜찮으세요|괜찮다|be okay (honorific question)
+- 우산|우산|umbrella
+- 쓰세요|쓰다|use (honorific question) — 우산(을) 쓰다 = use an umbrella
 - 감기|감기|cold (illness)
 - 걸려요|걸리다|catch (an illness)
-> 남자는 카메라를 내리고 활짝 웃었어요.|The man lowered his camera and broke into a wide smile.
+> 남자는 카메라를 내리고 환하게 웃었어요.|The man lowered his camera and smiled brightly.
 - 카메라를|카메라|camera + 를 (object)
-- 내리고|내리다|lower, put down + -고 ("and")
-- 활짝|활짝|widely (smile, bloom)
+- 내리고|내리다|lower + -고 ("and")
+- 환하게|환하다|bright → 환하게 "brightly"
 - 웃었어요|웃다|smiled (past)
-> 다니엘: 안녕하세요! 저는 괜찮아요. 저는 비를 좋아해요!|Daniel: Hello! I'm fine. I like rain!
+> 다니엘: 안녕하세요! 저는 다니엘이에요. 미국 사람이에요. 비를 좋아해요!|Daniel: Hello! I'm Daniel. I'm American. I like rain!
+- 안녕하세요|안녕하다|hello
 - 저는|저|I (humble) + 는 (topic)
-- 괜찮아요|괜찮다|am fine
-- 좋아해요|좋아하다|like
-> 한국어 발음이 조금 서툴렀지만, 아주 열심히 말했어요.|His Korean pronunciation was a little clumsy, but he spoke very earnestly.
-- 한국어|한국어|Korean
-- 발음이|발음|pronunciation + 이 (subject)
-- 서툴렀지만|서투르다|was clumsy, unskilled (르-irregular) + -지만 ("but")
-- 열심히|열심히|hard, earnestly
-- 말했어요|말하다|spoke, said (past)
-> 다니엘: 제 이름은 다니엘이에요. 미국에서 왔어요. 사진작가예요.|Daniel: My name is Daniel. I'm from the US. I'm a photographer.
-- 제|저|my (저 + 의 → 제)
-- 이름은|이름|name + 은 (topic)
 - 다니엘이에요|다니엘|Daniel + 이에요 ("is")
-- 미국에서|미국|the US + 에서 ("from")
-- 왔어요|오다|came (past)
-- 사진작가예요|사진작가|photographer + 예요 ("is")
-> 다니엘: 인터넷에서 '비가 안 그치는 마을' 이야기를 읽었어요. 그래서 왔어요.|Daniel: I read about "the town where the rain never stops" online. So I came.
+- 미국|미국|America, the US
+- 사람이에요|사람|person + 이에요
+- 좋아해요|좋아하다|like
+> 다니엘의 한국어는 조금 이상했어요. 하지만 이상하게 귀여웠어요.|Daniel's Korean was a little odd. But oddly cute.
+- 다니엘의|다니엘|Daniel + 의 ("'s")
+- 한국어는|한국어|Korean + 는 (topic)
+- 이상했어요|이상하다|was strange (past)
+- 이상하게|이상하다|strange → 이상하게 "strangely, oddly"
+- 귀여웠어요|귀엽다|was cute (ㅂ-irregular)
+> 다니엘: 저는 사진작가예요. 인터넷에서 "비가 안 그치는 마을"을 읽었어요. 그래서 왔어요.|Daniel: I'm a photographer. I read about "the town where the rain never stops" online. So I came.
+- 사진작가예요|사진작가|photographer + 예요
 - 인터넷에서|인터넷|internet + 에서 ("on")
-- '비가|비|rain + 가 (subject)
-- 안|안|not
+- "비가|비|rain + 가 (subject)
 - 그치는|그치다|stop (→ 그치는 before a noun)
-- 마을'|마을|town
-- 이야기를|이야기|story + 를 (object)
+- 마을"을|마을|town + 을 (object)
 - 읽었어요|읽다|read (past)
-> 하늘은 조금 웃음이 났어요.|Haneul couldn't help laughing a little.
-- 웃음이|웃음|laugh + 이 (subject)
-- 났어요|나다|came out — 웃음이 나다 = (a laugh) comes out
-> 사람들은 하늘골을 떠나는데, 이 사람은 하늘골에 일부러 왔어요.|People are leaving Haneulgol, but this man came to Haneulgol on purpose.
-- 사람들은|사람|people + 들 + 은 (topic)
-- 하늘골을|하늘골|Haneulgol + 을 (object)
-- 떠나는데|떠나다|leave + -는데 ("but", contrast)
-- 사람은|사람|person + 은 (topic)
-- 하늘골에|하늘골|Haneulgol + 에 (to)
-- 일부러|일부러|on purpose
-> 하늘: 어디에서 지내세요?|Haneul: Where are you staying?
-- 어디에서|어디|where + 에서 (at)
-- 지내세요|지내다|stay, live (honorific question)
-> 다니엘: 바다 옆 모텔에 있었는데… 어제 문을 닫았어요. 사장님이 서울로 이사했어요.|Daniel: I was at the motel by the sea… but it closed yesterday. The owner moved to Seoul.
-- 바다|바다|sea
-- 옆|옆|beside
-- 모텔에|모텔|motel + 에 (at)
-- 있었는데|있다|was + -었는데 ("but")
-- 어제|어제|yesterday
+- 그래서|그래서|so
+- 왔어요|오다|came
+> 하늘: 어제 경계석에서 뭘 재셨어요?|Haneul: What were you measuring at the boundary stones yesterday?
+- 경계석에서|경계석|boundary stone + 에서 (at)
+- 뭘|무엇|what (뭐 + 를 → 뭘)
+- 재셨어요|재다|measured (honorific past question)
+> 다니엘의 웃음이 0.5초쯤 멈췄어요. 아주 짧게.|Daniel's smile stopped for about half a second. Very briefly.
+- 웃음이|웃음|smile, laugh + 이 (subject)
+- 0.5초쯤|초|seconds (영 점 오 초) + 쯤 ("about")
+- 멈췄어요|멈추다|stopped (past)
+- 짧게|짧다|short → "briefly"
+> 다니엘: 아, 그거요! 사진을 위해서요. 돌이 진짜 멋있었어요!|Daniel: Oh, that! It was for the photos. The stones were really cool!
+- 아|아|oh
+- 그거요|그거|that + 요 (polite)
+- 위해서요|위하다|for (the sake of) + -해서요 — N을 위해서 = "for N"
+- 돌이|돌|stone + 이 (subject)
+- 진짜|진짜|really
+- 멋있었어요|멋있다|was cool (past)
+> 다니엘: 그런데 큰 문제가 있어요. 제 모텔이 어제 문을 닫았어요. 사장님이 서울로 이사했어요.|Daniel: But I have a big problem. My motel closed yesterday. The owner moved to Seoul.
+- 그런데|그런데|but
+- 큰|크다|big (before a noun)
+- 문제가|문제|problem + 가 (subject)
+- 있어요|있다|there is
+- 제|저|my (저 + 의 → 제)
+- 모텔이|모텔|motel + 이 (subject)
+- 문을|문|door + 을 — 문을 닫다 = close (for business)
 - 닫았어요|닫다|closed (past)
-- 사장님이|사장님|owner, boss (polite) + 이 (subject)
+- 사장님이|사장님|owner (polite) + 이 (subject)
 - 서울로|서울|Seoul + 로 ("to")
 - 이사했어요|이사하다|moved (house) (past)
-> 다니엘: 그래서 지금 잘 곳이 없어요. 하하.|Daniel: So right now I have nowhere to sleep. Haha.
-- 그래서|그래서|so
-- 지금|지금|now
+> 다니엘: 그래서 오늘 밤에 잘 곳이 없어요. 하하.|Daniel: So I have nowhere to sleep tonight. Haha.
+- 밤에|밤|night + 에
 - 잘|자다|sleep (→ 잘 before a noun, future)
 - 곳이|곳|place + 이 (subject)
 - 없어요|없다|there isn't
 - 하하|하하|haha
-> 다니엘은 웃었지만, 큰 가방 두 개가 비에 젖고 있었어요.|Daniel laughed, but his two big bags were getting soaked in the rain.
+> 다니엘은 웃었지만, 발밑의 가방 두 개는 이미 비에 다 젖어 있었어요.|Daniel laughed, but the two bags at his feet were already soaked through.
 - 다니엘은|다니엘|Daniel + 은 (topic)
+- 웃었지만|웃다|laughed + -었지만 ("but")
+- 발밑의|발밑|beneath one's feet + 의 → "at (his) feet"
 - 가방|가방|bag
-- 개가|개|counter + 가 (subject)
-- 비에|비|rain + 에 ("in")
-- 젖고|젖다|get wet + -고 있다 ("be -ing")
-> 하늘은 잠깐 생각했어요.|Haneul thought for a moment.
-- 잠깐|잠깐|a moment
-- 생각했어요|생각하다|thought (past)
-> 할머니 집에는 할아버지가 쓰시던 작은 방이 하나 있어요.|At Grandma's house, there's a small room that Grandpa used to use.
-- 집에는|집|house + 에 + 는
+- 두|둘|two
+- 개는|개|counter + 는 (topic)
+- 이미|이미|already
+- 비에|비|rain + 에 ("by, in")
+- 다|다|completely
+- 젖어|젖다|get wet + -어 있다 ("be (wet)")
+> 하늘은 할아버지가 쓰시던 빈방을 생각했어요. 그리고 할머니 얼굴도 생각했어요.|Haneul thought about the empty room Grandpa used to use. And she thought about Grandma's face too.
+- 할아버지가|할아버지|grandpa + 가 (subject)
 - 쓰시던|쓰다|use (honorific + -던: "used to")
-- 방이|방|room + 이 (subject)
-- 있어요|있다|there is
-> 하늘: 우리 할머니 집에 빈방이 하나 있어요. 그런데 할머니가 조금 무서우세요.|Haneul: My grandma's house has an empty room. But my grandma is a little scary.
-- 우리|우리|my (lit. "our")
+- 빈방을|빈방|empty room + 을 (object)
+- 생각했어요|생각하다|thought (past)
+- 할머니|할머니|grandma('s)
+- 얼굴도|얼굴|face + 도 ("also")
+> 하늘: 빈방이 하나 있긴 한데요. 주인이 좀… 무서워요.|Haneul: There is an empty room, but… the owner is a bit scary.
 - 빈방이|빈방|empty room + 이 (subject)
-- 무서우세요|무섭다|be scary (ㅂ-irregular + honorific)
-> 다니엘: 괜찮아요! 저는 무서운 할머니를 좋아해요!|Daniel: That's okay! I like scary grandmas!
+- 하나|하나|one
+- 있긴|있다|there is + -긴 하다 ("there is, but…")
+- 한데요|하다|-긴 한데요 = "it's true that…, but"
+- 주인이|주인|owner + 이 (subject)
+- 좀|좀|a bit
+- 무서워요|무섭다|is scary (ㅂ-irregular)
+> 다니엘: 괜찮아요! 저는 무서운 할머니들이 좋아요. 우리 할머니도 아주 무서웠어요!|Daniel: That's okay! I like scary grandmas. My grandma was very scary too!
+- 괜찮아요|괜찮다|it's okay
 - 무서운|무섭다|scary (before a noun)
-- 할머니를|할머니|grandma + 를 (object)
-> 하늘은 소리 내서 웃었어요. 3년 만에 하늘골에서 처음 크게 웃었어요.|Haneul laughed out loud. It was the first time in three years she'd laughed so hard in Haneulgol.
+- 할머니들이|할머니|grandma + 들 + 이 (subject)
+- 좋아요|좋다|is liked, good — N이 좋다 = like N
+- 우리|우리|my (lit. "our")
+- 할머니도|할머니|grandma + 도 ("also")
+- 무서웠어요|무섭다|was scary
+> 하늘은 소리 내서 웃었어요. 하늘골에 와서 처음 웃었어요.|Haneul laughed out loud. It was the first time she'd laughed since coming to Haneulgol.
+- 하늘은|하늘|Haneul + 은 (topic)
 - 소리|소리|sound
-- 내서|내다|make, let out + -어서 → 소리 내서 = out loud
-- 만에|만|after (a period) + 에 — 3년 만에 = "for the first time in three years"
-- 하늘골에서|하늘골|Haneulgol + 에서 (in)
+- 내서|내다|let out + -어서 → 소리 내서 = out loud
+- 하늘골에|하늘골|Haneulgol + 에 (to)
+- 와서|오다|come + -아서 ("after coming")
 - 처음|처음|for the first time
-> 그 순간, 아주 작은 바람이 따뜻하게 불었어요.|At that moment, a very small breeze blew warmly.
+> 같이 걸어가면서 다니엘은 바다 쪽을 가리켰어요.|As they walked together, Daniel pointed toward the sea.
+- 같이|같이|together
+- 걸어가면서|걸어가다|walk (along) + -면서 ("while")
+- 바다|바다|sea
+- 쪽을|쪽|side, direction + 을 (object)
+- 가리켰어요|가리키다|pointed (past)
+> 다니엘: 저기가 구선창이에요? 오래된 나무 선창. 사진 찍고 싶어요.|Daniel: Is that the Gu-seonchang over there? The old wooden pier. I want to photograph it.
+- 저기가|저기|over there + 가 (subject)
+- 구선창이에요|구선창|"Old Pier" (local name) + 이에요 ("is it?")
+- 오래된|오래되다|old (before a noun)
+- 나무|나무|wood, tree
+- 선창|선창|pier, wharf
+- 사진|사진|photo
+- 찍고|찍다|take + -고 싶다 ("want to")
+- 싶어요|싶다|want
+> 하늘은 걸음을 멈췄어요.|Haneul stopped walking.
+- 걸음을|걸음|step(s) + 을 (object)
+- 멈췄어요|멈추다|stopped — 걸음을 멈추다 = stop walking
+> '구선창'은 지도에 없는 이름이에요. 마을 노인들만 그렇게 불러요.|"Gu-seonchang" is a name that isn't on any map. Only the town's old folks call it that.
+- '구선창'은|구선창|"Old Pier" + 은 (topic)
+- 지도에|지도|map + 에 (on)
+- 없는|없다|not exist (→ 없는 before a noun)
+- 이름이에요|이름|name + 이에요
+- 마을|마을|town
+- 노인들만|노인|elderly person + 들 + 만 ("only")
+- 그렇게|그렇게|like that, that way
+- 불러요|부르다|call (르-irregular)
+> 하늘: 그 이름은 어떻게 알아요?|Haneul: How do you know that name?
 - 그|그|that
-- 순간|순간|moment
-- 작은|작다|small (before a noun)
-- 바람이|바람|wind, breeze + 이 (subject)
-- 따뜻하게|따뜻하다|warm → 따뜻하게 "warmly"
-- 불었어요|불다|blew (past)
-> 하지만 두 사람은 아직 그걸 몰랐어요.|But the two of them didn't notice it yet.
-- 아직|아직|yet
-- 그걸|그것|that + 을 → 그걸
-- 몰랐어요|모르다|didn't know (르-irregular)
+- 이름은|이름|name + 은 (topic)
+- 어떻게|어떻게|how
+- 알아요|알다|know (polite question)
+> 다니엘: 인터넷에서요! 인터넷에는 다 있어요.|Daniel: From the internet! Everything's on the internet.
+- 인터넷에서요|인터넷|internet + 에서 + 요
+- 인터넷에는|인터넷|internet + 에 + 는
+> 다니엘은 웃으면서 카메라 화면을 넘겼어요. 하늘은 한 사진을 잠깐 봤어요.|Daniel smiled and flipped through his camera screen. Haneul caught a glimpse of one photo.
+- 웃으면서|웃다|smile + -(으)면서 ("while")
+- 카메라|카메라|camera
+- 화면을|화면|screen + 을 (object)
+- 넘겼어요|넘기다|flipped, turned over (past)
+- 사진을|사진|photo + 을 (object)
+- 잠깐|잠깐|briefly
+> 항구 사진이었어요. 그리고 사진 구석에 영어로 작게 쓰여 있었어요. 'SITE B'.|It was a photo of the harbor. And in the corner, small English letters were written: "SITE B."
+- 항구|항구|harbor
+- 사진이었어요|사진|photo + 이었어요 ("was")
+- 구석에|구석|corner + 에 (in)
+- 영어로|영어|English + 로 ("in")
+- 작게|작다|small → "small(ly)"
+- 쓰여|쓰이다|be written + -어 있다
+> 다니엘은 바로 다음 사진으로 넘겼어요. 바다 위의 갈매기 사진이었어요.|Daniel immediately flipped to the next photo. It was a picture of seagulls over the sea.
+- 바로|바로|right away
+- 다음|다음|next
+- 사진으로|사진|photo + 으로 ("to")
+- 위의|위|above + 의 → "over (the sea)"
+- 갈매기|갈매기|seagull

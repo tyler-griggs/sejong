@@ -27,7 +27,7 @@ for s in stories:
         toks=[]
         for w in se['ko'].split(' '):
             k=re.sub('["“”\'‘’]','',w.strip(P))
-            if not k: toks.append([w,None]); continue
+            if not k or not re.search('[가-힣]',k): toks.append([w,None]); continue
             toks.append([w,k])
             used.add(k)
             if k not in s['g']:
