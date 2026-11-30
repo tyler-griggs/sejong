@@ -21,7 +21,7 @@
    PICTURE: the card itself, large, with the word set in brush-like Batang type.
    COLOUR and TYPE: white paper, ink, 단청 red accent, deep blue for 존댓말; Gowun Batang + IBM Plex Sans KR.
    LAYOUT: one column, max 560px, bottom tabs; study mode is full-screen with grade buttons pinned low. */
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--lib:light-dark(#f3e9da,#1d1712);--plaq:light-dark(#fffaf2,#29211a);--plaqb:light-dark(rgba(139,94,60,.22),rgba(220,180,140,.16));--wood:light-dark(#8b5e3c,#7a5235);--woodd:light-dark(#5f3c22,#4a301c);
 --bg:light-dark(#ffffff,#121417);--paper:light-dark(#ffffff,#1a1d22);--ink:light-dark(#17191e,#eceae6);--mut:light-dark(#6b6f78,#9aa0aa);
 --line:light-dark(#e6e3df,#2c3038);--soft:light-dark(#f5f3f0,#20242a);--red:light-dark(#c8372d,#ef6a5f);--blue:light-dark(#23407a,#8fb0ec);
 --grid:light-dark(rgba(200,55,45,.10),rgba(239,106,95,.10));--ok:light-dark(#2f6b4f,#7cc7a2)}
@@ -144,6 +144,33 @@ nav button.on{color:var(--red)}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.prog i,.switch::after{transition:none}}
+body[data-tab=read]{background:var(--lib)}body[data-tab=read] nav{background:var(--lib)}
+.libhead h1{font-size:44px;margin-top:10px}
+.shelf{margin-top:26px}
+.plaque{display:flex;flex-direction:column;gap:2px;padding:10px 14px;background:var(--plaq);border:1px solid var(--plaqb);border-radius:10px;margin-bottom:14px}
+.plaque b{font-size:18px;font-weight:600}.plaque b .ko{font-weight:700}.plaque>span{font-size:13px;color:var(--mut)}
+.books{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 0;margin:0 -18px;align-items:flex-end;scrollbar-width:none;scroll-padding-left:18px}
+.books::-webkit-scrollbar{display:none}
+.book{flex:none;scroll-snap-align:start;width:118px;height:170px;min-height:0;border-radius:3px 9px 9px 3px;position:relative;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:16px 12px 12px 18px;color:#fbf3e4;box-shadow:inset 7px 0 0 rgba(0,0,0,.2),inset 8px 0 0 rgba(255,255,255,.08),0 6px 10px rgba(60,35,15,.28)}
+.book::after{content:"";position:absolute;inset:8px 8px 8px 15px;border:1px solid rgba(255,236,200,.35);border-radius:2px;pointer-events:none}
+.book .bt{font:700 19px/1.25 "Gowun Batang",serif;word-break:keep-all;position:relative}
+.book .bt,.book .bs,.book .bl{color:#fbf3e4}.book .bs,.book .bl{display:block;position:relative}.book .bs{font-size:12px;opacity:.9;line-height:1.3}.book .bl{font-size:11px;opacity:.75;margin-top:3px}
+.book .rib{position:absolute;top:-3px;right:12px;background:#e0ad45;color:#3b2410;font-style:normal;font-size:10px;font-weight:700;padding:7px 4px 11px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);z-index:1}
+.book.locked{opacity:.42;filter:saturate(.4)}
+.book.big{width:132px;height:190px;cursor:default}
+.ledge{height:14px;margin:0 -18px;background:linear-gradient(var(--wood),var(--woodd));box-shadow:0 9px 12px -7px rgba(60,35,15,.5)}
+.c0{background:#7a2e2a}.c1{background:#2f4a3a}.c2{background:#263a5c}.c3{background:#86601f}.c4{background:#5b3553}.c5{background:#40525f}
+.cv-rain{background:#2b3d52 repeating-linear-gradient(104deg,transparent 0 10px,rgba(255,255,255,.13) 10px 11px)}
+.cv-fog{background:linear-gradient(#8e9aa0,#5f6b71)}.cv-wind{background:#3d5f52 repeating-radial-gradient(circle at 120% 40%,transparent 0 14px,rgba(255,255,255,.1) 14px 15px)}
+.cv-snow{background:#33456b radial-gradient(rgba(255,255,255,.35) 1.2px,transparent 1.6px) 0 0/14px 14px}.cv-sun{background:radial-gradient(circle at 70% 25%,#f6d27a 0 18%,transparent 19%),#b5702a}
+.bookhero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-top:14px}
+@media(max-width:380px){.bookhero{grid-template-columns:minmax(0,1fr)}}
+.toc{list-style:none;margin:6px 0 0;padding:0;background:var(--plaq);border:1px solid var(--plaqb);border-radius:14px;overflow:hidden}
+.toc li+li{border-top:1px solid var(--plaqb)}
+.toc button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;padding:12px 14px;border-radius:0}
+.toc .n{font:700 20px "Gowun Batang",serif;color:var(--wood)}
+.toc .tt{display:flex;flex-direction:column}.toc .tt .ko{font-size:18px}.toc small{color:var(--mut);font-size:13px}
+.toc .ok{color:var(--ok);font-weight:700}
 .lvl{margin-top:22px}.story{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:var(--soft);margin-top:8px}
 .story .t{font-size:20px}.story .d{color:var(--mut);font-size:14px;grid-column:1}.story .ck{grid-row:1/3;grid-column:2;align-self:center;color:var(--ok);font-size:13px;font-weight:600}
 .back{display:inline-flex;align-items:center;padding:0 4px;color:var(--mut);font-size:15px}
@@ -204,7 +231,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Nov 30 · 하늘골 Part 1 (rewritten)';
+const APP_VERSION='Nov 30 · library';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -313,9 +340,9 @@ function examples(c){return`
 function backHtml(c){return`<div class="word ko">${esc(c.ko)} ${say(c.ko)}</div><p class="gloss">${esc(c.en)}</p>${examples(c)}`}
 
 /* ---------- views ---------- */
-function setTab(t){if(t==='read')story=null;tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();window.scrollTo(0,0)}
+function setTab(t){if(t==='read'){story=null;book=null}document.body.dataset.tab=t;tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
-function render(){({home:renderHome,words:renderWords,read:renderRead,quiz:renderQuiz,settings:renderSettings})[tab]()}
+function render(){document.body.dataset.tab=tab;({home:renderHome,words:renderWords,read:renderRead,quiz:renderQuiz,settings:renderSettings})[tab]()}
 
 function renderHome(){
   const c=counts();const tot=CARDS.length;let k=0,m=0,l=0;
@@ -558,24 +585,50 @@ function renderSettings(){
 let STORIES=[],story=null,showEn=false,openEn=new Set();
 const PARTS={1:'비 (Rain)',2:'안개 (Fog)',3:'바람 (Wind)',4:'눈 (Snow)',5:'해 (Sun)'};
 const LV=['','Level 1 · Simple sentences','Level 2 · Linking ideas','Level 3 · Real conversation','Level 4 · Longer stories'];
+const PART_D={1:'Haneul comes home to a town where it has rained for three years — and slowly realizes that everyone there is hiding something.'};
+const PART_C={1:'cv-rain',2:'cv-fog',3:'cv-wind',4:'cv-snow',5:'cv-sun'};
+let book=null;
+const chTitle=s=>s.t.replace(/^\d+장\.\s*/,''),chEn=s=>s.te.replace(/^Ch\.\s*\d+\s*—\s*/,'');
+function shelf(title,sub,books){return`<section class="shelf"><div class="plaque"><b>${title}</b><span>${sub}</span></div><div class="books">${books}</div><div class="ledge"></div></section>`}
 function renderRead(){
+  document.body.dataset.tab='read';
   if(story){renderStory();return}
-  if(!STORIES.length){$('#view').innerHTML='<h1>Read</h1><p class="sub">Loading stories…</p>';return}
-  let html='<h1>Read</h1><p class="sub">Tap any word to see what it means in that sentence, or add it to today’s practice.</p>';
+  if(book){renderBook();return}
+  if(!STORIES.length){$('#view').innerHTML='<h1 class="ko">서재</h1><p class="sub">Loading the library…</p>';return}
   const ser=STORIES.filter(s=>s.ser==='hg');
-  if(ser.length){const parts=[...new Set(ser.map(s=>s.pt))];
-    html+=`<div class="lvl"><h2 style="margin:0 0 2px" class="ko">하늘골 · 마음 날씨</h2><p class="small muted" style="margin:0 0 4px">A series on 마음별, a world where the sky follows people’s feelings.</p>`+
-    parts.map(pt=>`<p class="small" style="margin:12px 0 0;font-weight:600">Part ${pt} · ${esc(PARTS[pt]||'')} · Level ${ser.find(s=>s.pt===pt).lv}</p>`+ser.filter(s=>s.pt===pt).map(s=>`<button class="story" data-s="${esc(s.id)}"><span class="t ko">${esc(s.t)}</span><span class="d">${esc(s.d)}</span>${S.read[s.id]?'<span class="ck">Read ✓</span>':''}</button>`).join('')).join('')+'</div>'}
-  html+='<h2 style="margin:28px 0 0">Short stories</h2>';
+  let html=`<header class="libhead"><h1 class="ko">서재</h1><p class="sub">Your library. Pick a book, then tap any word inside to see what it means — or add it to today’s practice.</p></header>`;
+  if(ser.length){
+    const covers=[1,2,3,4,5].map(pt=>{const ch=ser.filter(s=>s.pt===pt);
+      if(!ch.length)return`<div class="book ${PART_C[pt]} locked" aria-label="Part ${pt}, coming soon"><span class="bt">하늘골</span><span><span class="bs">${pt}부 · ${esc(PARTS[pt].split(' ')[0])}</span><span class="bl">Coming soon</span></span></div>`;
+      const done=ch.filter(s=>S.read[s.id]).length;
+      return`<button class="book ${PART_C[pt]}" data-book="${pt}"><span class="bt">하늘골</span><span><span class="bs">${pt}부 · ${esc(PARTS[pt].split(' ')[0])}</span><span class="bl">Level ${ch[0].lv} · ${ch.length} chapters</span></span>${done?`<i class="rib">${done===ch.length?'다 읽음':'읽는 중'}</i>`:''}</button>`}).join('');
+    html+=shelf('<span class="ko">하늘골 · 마음 날씨</span>','A novella series in five parts · on 마음별, the sky follows people’s feelings',covers)}
+  const LVN=['','쉬운 이야기','이어지는 이야기','대화가 많은 이야기','긴 이야기'];
   for(let lv=1;lv<LV.length;lv++){const L=STORIES.filter(s=>s.lv===lv&&!s.ser);if(!L.length)continue;
-    html+=`<div class="lvl"><h2 style="margin:0 0 2px">${esc(LV[lv])}</h2>`+L.map(s=>`<button class="story" data-s="${esc(s.id)}"><span class="t ko">${esc(s.t)}</span><span class="d">${esc(s.te)} · ${esc(s.d)}</span>${S.read[s.id]?'<span class="ck">Read ✓</span>':''}</button>`).join('')+'</div>'}
+    html+=shelf(`<span class="ko">${LVN[lv]}</span> · Level ${lv}`,`Short stories · ${esc(LV[lv].split(' · ')[1])}`,
+      L.map(s=>`<button class="book c${hash(s.id)%6}" data-s="${esc(s.id)}"><span class="bt">${esc(s.t)}</span><span><span class="bs">${esc(s.te)}</span><span class="bl">${s.s.length} sentences</span></span>${S.read[s.id]?'<i class="rib">읽음</i>':''}</button>`).join(''))}
   $('#view').innerHTML=html;
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{story=b.dataset.s;openEn=new Set();renderRead();window.scrollTo(0,0)});
+  document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{book=+b.dataset.book;renderRead();window.scrollTo(0,0)});
+}
+function renderBook(){
+  const ch=STORIES.filter(s=>s.ser==='hg'&&s.pt===book);const next=ch.find(s=>!S.read[s.id])||ch[0];const started=ch.some(s=>S.read[s.id]);
+  $('#view').innerHTML=`<button class="back" id="bk">← Library</button>
+   <div class="bookhero"><div class="book big ${PART_C[book]}"><span class="bt">하늘골</span><span><span class="bs">${book}부 · ${esc(PARTS[book].split(' ')[0])}</span><span class="bl">마음 날씨</span></span></div>
+   <div><h1 class="ko" style="margin:0">하늘골 ${book}부</h1><p class="sub">${esc(PARTS[book])} · Level ${ch[0].lv} · ${ch.length} chapters · ${ch.reduce((a,s)=>a+s.s.length,0)} sentences</p>
+   <p style="margin:10px 0 0">${esc(PART_D[book]||'')}</p></div></div>
+   <button class="btn red" id="cont" style="margin-top:16px">${started?'Continue':'Start reading'} · <span class="ko">${esc(chTitle(next))}</span></button>
+   <h2 class="ko" style="margin-top:26px">차례 <span class="muted" style="font:400 14px 'IBM Plex Sans KR',sans-serif">Contents</span></h2>
+   <ol class="toc">${ch.map(s=>`<li><button data-s="${esc(s.id)}"><span class="n">${s.ch}</span><span class="tt"><span class="ko">${esc(chTitle(s))}</span><small>${esc(chEn(s))}</small></span>${S.read[s.id]?'<span class="ok">✓</span>':''}</button></li>`).join('')}</ol>`;
+  $('#bk').onclick=()=>{book=null;renderRead();window.scrollTo(0,0)};
+  $('#cont').onclick=()=>{story=next.id;openEn=new Set();renderRead();window.scrollTo(0,0)};
   document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{story=b.dataset.s;openEn=new Set();renderRead();window.scrollTo(0,0)});
 }
 function paras(s){const out=[];s.s.forEach((se,si)=>{const L=out[out.length-1];if(!se.sp&&L&&!s.s[L[0]].sp)L.push(si);else out.push([si])});return out}
 function renderStory(){
   const s=STORIES.find(x=>x.id===story),grp=STORIES.filter(x=>(x.ser||'')===(s.ser||'')),nx=grp[grp.indexOf(s)+1];
-  $('#view').innerHTML=`<button class="back" id="bk">← Stories</button>
+  if(s.ser)book=s.pt;
+  $('#view').innerHTML=`<button class="back" id="bk">${s.ser?'← Contents':'← Library'}</button>
    <h1 class="ko" style="margin-top:8px">${esc(s.t)}</h1><p class="sub">${s.ser?`하늘골 · Part ${s.pt} · `:''}${esc(s.te)} · ${esc(LV[s.lv].split(' · ')[0])}</p>
    <div class="row" style="margin:12px 0 4px;gap:8px"><button class="chip ${showEn?'on':''}" id="en">${showEn?'Hide English':'Translate to English'}</button><button class="chip" id="pl">▶ Listen to it all</button></div>
    <div class="book">${paras(s).map(g=>{const toks=g.map(si=>s.s[si].tk.map((t,ti)=>t[1]===null?esc(t[0]):`<button class="tok" data-si="${si}" data-ti="${ti}">${esc(t[0])}</button>`).join(' ')).join(' ');const sp=s.s[g[0]].sp;
