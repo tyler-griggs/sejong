@@ -204,7 +204,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Nov 30 · 20 stories';
+const APP_VERSION='Nov 30 · Ask Claude opens Claude, swipe back';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -431,21 +431,30 @@ const LEARNER='You are a warm, concise Korean tutor inside a phone flashcard app
 function cardContext(c,dir){return`${LEARNER}\n\nHe is looking at this ${TYPE[c.t].toLowerCase()} card${dir?` (${dir==='r'?'Korean → English':'English → Korean'})`:''}:\nKorean: ${c.ko}\nMeaning: ${c.en}\n반말 example: ${c.b} (${c.be})\n존댓말 example: ${c.j} (${c.je})${c.n?`\nNote: ${c.n}`:''}`}
 function starters(c){return c.t==='g'?['Explain how to attach this','Give me 3 more examples','When would I NOT use this?']:c.t==='p'?['When exactly do people say this?','How should I reply?','Are there other ways to say it?']:['What nuance do these sentences carry?','Give me 3 more everyday examples','Similar words and how they differ']}
 const chat={ctx:'',msgs:[],ctl:null};
+const claudeURL=q=>'https://claude.ai/new?q='+encodeURIComponent((chat.ctx+'\n\nHis question: '+q).slice(0,6000));
+function openInClaude(q){window.open(claudeURL(q),'_blank','noopener');closeSheet()}
 function openChat(ctx,title,st){
   chat.ctx=ctx;chat.msgs=[];
+  if(!sample){
+    // Offline app: no chat here. Each question goes straight to Claude with the card attached.
+    sheet(`<div class="phead"><b>Ask Claude · <span class="ko">${esc(title)}</span></b><button class="x" data-close aria-label="Close">×</button></div>
+     <div class="pbody"><p class="small muted">Opens Claude with all this context included. Ask in English or Korean.</p><div class="chips" id="cst">${st.map(s=>`<button class="chip">${esc(s)} ↗</button>`).join('')}</div>${navigator.onLine?'':'<p class="note">You’re offline right now. Claude will open once you’re back online.</p>'}</div>
+     <form class="compose" id="cf"><textarea id="ci" rows="1" placeholder="Type your question…"></textarea><button type="submit">Open in Claude ↗</button></form>`);
+    $('#cst').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>openInClaude(st[i]));
+    $('#cf').onsubmit=e=>{e.preventDefault();const v=$('#ci').value.trim();if(v)openInClaude(v);else $('#ci').focus()};
+    return;
+  }
   sheet(`<div class="phead"><b>Ask Claude · <span class="ko">${esc(title)}</span></b><button class="x" data-close aria-label="Close">×</button></div>
    <div class="pbody" id="cm"><p class="small muted">Claude can already see this card. Ask anything, in English or Korean.</p><div class="chips" id="cst">${st.map(s=>`<button class="chip">${esc(s)}</button>`).join('')}</div></div>
    <form class="compose" id="cf"><textarea id="ci" rows="1" placeholder="Ask a question…"></textarea><button type="submit">Send</button></form>`);
   $('#cst').querySelectorAll('button').forEach(b=>b.onclick=()=>sendChat(b.textContent));
   $('#cf').onsubmit=e=>{e.preventDefault();const v=$('#ci').value.trim();if(v){$('#ci').value='';sendChat(v)}};
-  if(!sample)$('#cm').insertAdjacentHTML('beforeend','<p class="note">This is the offline app, so Claude can’t answer here. Ask anyway and you’ll get a link that opens the question in Claude when you’re online.</p>');
 }
 const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 async function sendChat(q){
   const cm=$('#cm');if(!cm||chat.ctl)return;if($('#cst'))$('#cst').remove();
   chat.msgs.push({role:'user',content:q});cm.insertAdjacentHTML('beforeend',`<div class="msg u">${fmt(q)}</div>`);
   const a=document.createElement('div');a.className='msg a';a.innerHTML='<span class="spin"></span>';cm.appendChild(a);cm.scrollTop=cm.scrollHeight;
-  if(!sample){const full=chat.ctx+'\n\nHis question: '+q;a.innerHTML='Ask Claude needs the Claude version. <a href="https://claude.ai/new?q='+encodeURIComponent(full.slice(0,6000))+'" target="_blank" rel="noopener">Open this question in Claude</a> (when you’re online).';chat.msgs.pop();return}
   const msgs=chat.msgs.map((m,i)=>i===0?{role:'user',content:chat.ctx+'\n\nHis question: '+m.content}:m);
   chat.ctl=new AbortController();
   try{const r=await sample(msgs,{cache:false,signal:chat.ctl.signal,onText:({text})=>{a.innerHTML=fmt(text);}});a.innerHTML=fmt(r.text);chat.msgs.push({role:'assistant',content:r.text})}
@@ -619,6 +628,11 @@ function mergeProgress(o){
 
 /* ---------- boot ---------- */
 loadLocal();
+/* Swipe right from the left edge inside a story → back to all stories */
+let edge=null;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];edge=(e.touches.length===1&&t.clientX<50&&tab==='read'&&story&&!$('#sheet').classList.contains('open'))?{x:t.clientX,y:t.clientY}:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!edge)return;const t=e.changedTouches[0],dx=t.clientX-edge.x,dy=Math.abs(t.clientY-edge.y);edge=null;if(dx>70&&dy<dx/2&&$('#bk'))$('#bk').click()},{passive:true});
+document.addEventListener('touchcancel',()=>{edge=null},{passive:true});
 fetch('stories.json').then(r=>r.json()).then(x=>{STORIES=x;if(tab==='read')render()}).catch(()=>{});
 fetch('cards.json').then(r=>r.json()).then(list=>{CARDS=list;BYID=Object.fromEntries(list.map(c=>[c.id,c]));buildOrder();render()})
  .catch(()=>{$('#view').innerHTML='<p>Couldn’t load the cards. Reload the page to try again.</p>'});
