@@ -66,7 +66,7 @@ h2{font-size:17px;margin:26px 0 10px;font-weight:600}
 .tile{padding:16px;border-radius:16px;background:var(--soft);margin-top:10px}
 /* nav */
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:560px}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:560px}
 nav button{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 0 6px;font-size:12px;color:var(--mut);border-radius:0}
 nav button b{font:700 17px/1.2 "Gowun Batang",serif}
 nav button.on{color:var(--red)}
@@ -144,6 +144,19 @@ nav button.on{color:var(--red)}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.prog i,.switch::after{transition:none}}
+.lvl{margin-top:22px}.story{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;background:var(--soft);margin-top:8px}
+.story .t{font-size:20px}.story .d{color:var(--mut);font-size:14px;grid-column:1}.story .ck{grid-row:1/3;grid-column:2;align-self:center;color:var(--ok);font-size:13px;font-weight:600}
+.back{display:inline-flex;align-items:center;padding:0 4px;color:var(--mut);font-size:15px}
+.sent{padding:12px 0;border-bottom:1px solid var(--line)}
+.sent .line{font-size:21px;line-height:1.85;word-break:keep-all}
+.sent .who{font:600 14px/1 "IBM Plex Sans KR",sans-serif;color:var(--red);margin-right:6px}
+.tok{min-height:0;padding:1px 2px;border-radius:6px;font:inherit;line-height:inherit;color:inherit}
+.tok.on{background:var(--ink);color:var(--bg)}
+.sent .tools{display:flex;gap:8px;align-items:center;margin-top:2px}
+.sent .tools .spk{width:36px;height:36px}
+.sent .en{color:var(--mut);font-size:15px;margin:4px 0 0}
+.wctx{padding:12px 14px;border-radius:14px;background:var(--soft);margin-top:12px;font-size:17px}
+.wctx b{color:var(--red)}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;display:none;max-width:90vw}
 </style>
 </head>
@@ -152,6 +165,7 @@ nav button.on{color:var(--red)}
 <nav><div>
   <button data-tab="home" class="on"><b>오늘</b>Today</button>
   <button data-tab="words"><b>단어</b>Words</button>
+  <button data-tab="read"><b>읽기</b>Read</button>
   <button data-tab="quiz"><b>퀴즈</b>Quiz</button>
   <button data-tab="settings"><b>설정</b>Settings</button>
 </div></nav>
@@ -184,10 +198,10 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
-const S={items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
+const S={read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
-function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
 let lsT=0;function saveLocal(){clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}},400)}
 const shardOf=id=>'s'+(hash(id)%NSH);
 const dirty=new Set(),inflight=new Set();let flushT=0;
@@ -195,7 +209,7 @@ function touch(doc){S.u[doc]=Date.now();dirty.add(doc);saveLocal();clearTimeout(
 function markItem(id){touch(shardOf(id))}
 function markSettings(){touch('settings')}
 function docBody(doc){
-  if(doc==='settings')return{u:S.u.settings||0,set:S.set,day:S.day,hist:S.hist,quiz:S.quiz.slice(-30),pri:S.pri};
+  if(doc==='settings')return{u:S.u.settings||0,set:S.set,day:S.day,hist:S.hist,quiz:S.quiz.slice(-30),pri:S.pri,read:S.read};
   const m={};for(const id in S.items)if(shardOf(id)===doc)m[id]=S.items[id];return{u:S.u[doc]||0,m};
 }
 async function flush(){
@@ -216,7 +230,7 @@ async function pull(){
   for(const d of snap.docs){
     const b=d.data()||{};seen.add(d.id);const ru=b.u||0,lu=S.u[d.id]||0;
     if(ru>lu){
-      if(d.id==='settings'){if(b.set)S.set=Object.assign(S.set,b.set);if(b.day)S.day=b.day;if(b.hist)S.hist=b.hist;if(b.quiz)S.quiz=b.quiz;if(b.pri)S.pri=b.pri}
+      if(d.id==='settings'){if(b.set)S.set=Object.assign(S.set,b.set);if(b.day)S.day=b.day;if(b.hist)S.hist=b.hist;if(b.quiz)S.quiz=b.quiz;if(b.pri)S.pri=b.pri;if(b.read)S.read=b.read}
       else if(/^s\d+$/.test(d.id)){for(const id in S.items)if(shardOf(id)===d.id)delete S.items[id];Object.assign(S.items,b.m||{})}
       S.u[d.id]=ru;
     }else if(lu>ru)dirty.add(d.id);
@@ -288,7 +302,7 @@ function backHtml(c){return`<div class="word ko">${esc(c.ko)} ${say(c.ko)}</div>
 /* ---------- views ---------- */
 function setTab(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
-function render(){({home:renderHome,words:renderWords,quiz:renderQuiz,settings:renderSettings})[tab]()}
+function render(){({home:renderHome,words:renderWords,read:renderRead,quiz:renderQuiz,settings:renderSettings})[tab]()}
 
 function renderHome(){
   const c=counts();const tot=CARDS.length;let k=0,m=0,l=0;
@@ -515,8 +529,63 @@ function renderSettings(){
   $('#rs').onclick=()=>sheet(`<div class="phead"><b>Reset all progress?</b><button class="x" data-close aria-label="Close">×</button></div><div class="pbody"><p>This clears every review, streak and quiz. It can’t be undone.</p><div style="display:grid;gap:8px"><button class="btn red" id="rsy">Reset everything</button><button class="btn ghost" data-close>Cancel</button></div></div>`)||($('#rsy').onclick=()=>{S.items={};S.hist={};S.quiz=[];S.pri=[];S.day={d:today(),n:0,p:0};for(let i=0;i<NSH;i++)touch('s'+i);markSettings();buildOrder();closeSheet();toast('Progress reset.');renderSettings()});
 }
 
+/* ---------- reading ---------- */
+let STORIES=[],story=null,showEn=false,openEn=new Set();
+const LV=['','Level 1 · Simple sentences','Level 2 · Linking ideas','Level 3 · Real conversation','Level 4 · Longer stories'];
+function renderRead(){
+  if(story){renderStory();return}
+  if(!STORIES.length){$('#view').innerHTML='<h1>Read</h1><p class="sub">Loading stories…</p>';return}
+  let html='<h1>Read</h1><p class="sub">Short stories that build in difficulty. Tap any word to see what it means in that sentence.</p>';
+  for(let lv=1;lv<LV.length;lv++){const L=STORIES.filter(s=>s.lv===lv);if(!L.length)continue;
+    html+=`<div class="lvl"><h2 style="margin:0 0 2px">${esc(LV[lv])}</h2>`+L.map(s=>`<button class="story" data-s="${esc(s.id)}"><span class="t ko">${esc(s.t)}</span><span class="d">${esc(s.te)} · ${esc(s.d)}</span>${S.read[s.id]?'<span class="ck">Read ✓</span>':''}</button>`).join('')+'</div>'}
+  $('#view').innerHTML=html;
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{story=b.dataset.s;openEn=new Set();renderRead();window.scrollTo(0,0)});
+}
+function renderStory(){
+  const s=STORIES.find(x=>x.id===story),i=STORIES.indexOf(s),nx=STORIES[i+1];
+  $('#view').innerHTML=`<button class="back" id="bk">← Stories</button>
+   <h1 class="ko" style="margin-top:8px">${esc(s.t)}</h1><p class="sub">${esc(s.te)} · ${esc(LV[s.lv].split(' · ')[0])}</p>
+   <div class="row" style="margin:12px 0 4px;gap:8px"><button class="chip ${showEn?'on':''}" id="en">Show all English</button><button class="chip" id="pl">▶ Listen to it all</button></div>
+   ${s.s.map((se,si)=>`<div class="sent"><div class="line ko">${se.sp?`<span class="who">${esc(se.sp)}</span>`:''}${se.tk.map((t,ti)=>`<button class="tok" data-si="${si}" data-ti="${ti}">${esc(t[0])}</button>`).join(' ')}</div>
+     <div class="tools">${say(se.ko)}<button class="chip" data-tr="${si}">${showEn||openEn.has(si)?'Hide':'Translate'}</button></div>
+     ${showEn||openEn.has(si)?`<p class="en">${esc(se.en)}</p>`:''}</div>`).join('')}
+   <div style="display:grid;gap:8px;margin-top:18px">
+    <button class="btn ${S.read[s.id]?'ghost':'red'}" id="done">${S.read[s.id]?'Read ✓':'Mark as read'}</button>
+    ${nx?`<button class="btn ghost" id="nx">Next: <span class="ko">${esc(nx.t)}</span></button>`:''}
+    <button class="btn ghost" id="sa">Ask Claude about this story</button></div>`;
+  $('#bk').onclick=()=>{story=null;renderRead();window.scrollTo(0,0)};
+  $('#en').onclick=()=>{showEn=!showEn;renderStory()};
+  $('#pl').onclick=()=>speak(s.s.map(x=>x.ko).join(' '));
+  document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const k=+b.dataset.tr;if(showEn){showEn=false;s.s.forEach((_,j)=>j!==k&&openEn.add(j));openEn.delete(k)}else openEn.has(k)?openEn.delete(k):openEn.add(k);renderStory()});
+  document.querySelectorAll('.tok').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');openWord(s,+b.dataset.si,+b.dataset.ti)});
+  $('#done').onclick=()=>{if(!S.read[s.id]){S.read[s.id]=Date.now();markSettings()}renderStory()};
+  if($('#nx'))$('#nx').onclick=()=>{story=nx.id;openEn=new Set();renderStory();window.scrollTo(0,0)};
+  $('#sa').onclick=()=>openChat(`${LEARNER}\n\nHe is reading this short graded story (level ${s.lv} of 4), titled "${s.t}":\n${s.s.map(x=>(x.sp?x.sp+': ':'')+x.ko+'  ('+x.en+')').join('\n')}`,s.t,['Explain the grammar in this story','Which expressions are most useful?','Ask me questions about the story in Korean']);
+}
+function openWord(s,si,ti){
+  const se=s.s[si],[disp,key]=se.tk[ti],g=s.g[key]||['',''];const base=g[0];
+  const card=CARDS.find(c=>c.ko===base)||CARDS.find(c=>c.ko===key);
+  const ctx=se.tk.map((t,j)=>j===ti?`<b>${esc(t[0])}</b>`:esc(t[0])).join(' ');
+  let deck='';
+  if(card){const[st,l]=status(card.id);deck=`<p class="small muted" style="margin-top:12px">In your deck: <span class="ko">${esc(card.ko)}</span> · ${esc(l)}</p>`}
+  sheet(`<div class="phead"><b class="ko" style="font-size:22px">${esc(key)}</b><button class="x" data-close aria-label="Close">×</button></div>
+   <div class="pbody">
+    <div class="row" style="justify-content:space-between"><div><div class="small muted">Dictionary form</div><div class="ko" style="font-size:24px">${esc(base)}</div></div>${say(key)}</div>
+    <p style="font-size:17px;margin:12px 0 0">${esc(g[1])}</p>
+    <div class="wctx ko">${se.sp?`<span class="who" style="color:var(--mut)">${esc(se.sp)}</span> `:''}${ctx}<div class="small muted" style="font-family:'IBM Plex Sans KR',sans-serif;margin-top:4px">${esc(se.en)}</div></div>
+    ${deck}
+    <div style="display:grid;gap:8px;margin-top:14px">
+     <button class="btn" id="wAsk">Ask Claude about this word</button>
+     ${card?`<button class="btn ghost" id="wCard">Open the flashcard</button>`:''}
+     ${card&&status(card.id)[0]==='new'?'<button class="btn ghost" id="wNext">Learn this card next</button>':''}
+    </div></div>`);
+  $('#wAsk').onclick=()=>openChat(`${LEARNER}\n\nHe is reading a graded story and tapped the word "${key}" (dictionary form: ${base}).\nSentence: ${(se.sp?se.sp+': ':'')+se.ko}\nTranslation: ${se.en}\nNote shown to him: ${g[1]}`,key,['Break this word down for me','Give me more examples of this form','Why is it used this way here?']);
+  if($('#wCard'))$('#wCard').onclick=()=>openCard(card.id);
+  if($('#wNext'))$('#wNext').onclick=()=>{S.pri=[card.id,...S.pri.filter(x=>x!==card.id)];buildOrder();markSettings();closeSheet();toast('It’ll be one of your next new cards.')};
+}
+
 /* ---------- move progress ---------- */
-function exportText(){return JSON.stringify({app:'sejong',v:1,at:Date.now(),items:S.items,hist:S.hist,day:S.day,set:S.set})}
+function exportText(){return JSON.stringify({app:'sejong',v:1,at:Date.now(),items:S.items,hist:S.hist,day:S.day,set:S.set,read:S.read})}
 async function copyProgress(){
   const t=exportText();
   try{await navigator.clipboard.writeText(t);toast('Progress copied. Paste it in the other version.');return}catch(e){}
@@ -535,6 +604,7 @@ function mergeProgress(o){
     for(const d of['r','p']){if(Array.isArray(b[d])&&b[d].length===7&&(!a[d]||b[d][3]>a[d][3])){m[d]=b[d];ch=true}}
     if(b.k&&!a.k){m.k=1;ch=true}
     if(ch){S.items[id]=m;markItem(id);n++}}
+  for(const k in o.read||{})if(!S.read[k])S.read[k]=o.read[k];
   for(const k in o.hist||{})S.hist[k]=Math.max(S.hist[k]||0,+o.hist[k]||0);
   if(o.day&&o.day.d===today()){rollDay();S.day.n=Math.max(S.day.n,o.day.n||0);S.day.p=Math.max(S.day.p||0,o.day.p||0)}
   markSettings();return n;
@@ -542,6 +612,7 @@ function mergeProgress(o){
 
 /* ---------- boot ---------- */
 loadLocal();
+fetch('stories.json').then(r=>r.json()).then(x=>{STORIES=x;if(tab==='read')render()}).catch(()=>{});
 fetch('cards.json').then(r=>r.json()).then(list=>{CARDS=list;BYID=Object.fromEntries(list.map(c=>[c.id,c]));buildOrder();render()})
  .catch(()=>{$('#view').innerHTML='<p>Couldn’t load the cards. Reload the page to try again.</p>'});
 (async()=>{
