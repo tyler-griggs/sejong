@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="세종">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>세종 Korean words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm daily study companion; quiet, warm, one thing at a time.
+   IDEA: a 원고지 (Korean manuscript-paper) index card — faint red grid behind the word.
+   PICTURE: the card itself, large, with the word set in brush-like Batang type.
+   COLOUR and TYPE: white paper, ink, 단청 red accent, deep blue for 존댓말; Gowun Batang + IBM Plex Sans KR.
+   LAYOUT: one column, max 560px, bottom tabs; study mode is full-screen with grade buttons pinned low. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--paper:light-dark(#ffffff,#1a1d22);--ink:light-dark(#17191e,#eceae6);--mut:light-dark(#6b6f78,#9aa0aa);
+--line:light-dark(#e6e3df,#2c3038);--soft:light-dark(#f5f3f0,#20242a);--red:light-dark(#c8372d,#ef6a5f);--blue:light-dark(#23407a,#8fb0ec);
+--grid:light-dark(rgba(200,55,45,.10),rgba(239,106,95,.10));--ok:light-dark(#2f6b4f,#7cc7a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.seal{width:58px;height:58px;flex:none}
+.ko{font-family:"Gowun Batang","Apple SD Gothic Neo",serif;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 96px}
+h1{font:700 32px/1.05 "Gowun Batang",serif;margin:6px 0 2px;text-wrap:balance}
+h2{font-size:17px;margin:26px 0 10px;font-weight:600}
+.sub{color:var(--mut);font-size:14px;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;font-weight:600;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--soft);font-size:14px;border:1px solid transparent}
+.chip.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.muted{color:var(--mut)}
+.small{font-size:13px}
+/* home */
+.hero{margin:18px 0 14px;padding:22px 20px;border-radius:20px;background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden}
+.hero::before,.card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+.hero>*{position:relative}
+.big{display:flex;gap:26px;margin:4px 0 18px}
+.big b{display:block;font:700 46px/1 "Gowun Batang",serif}
+.big span{font-size:14px;color:var(--mut)}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--soft);margin:8px 0 6px}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:92px;margin-top:6px}
+.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut)}
+.week s{display:block;width:100%;max-width:30px;background:var(--blue);border-radius:5px 5px 2px 2px;opacity:.8;text-decoration:none}
+.week em{font-style:normal;color:var(--ink);font-size:12px}
+.tile{padding:16px;border-radius:16px;background:var(--soft);margin-top:10px}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:560px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 0 6px;font-size:12px;color:var(--mut);border-radius:0}
+nav button b{font:700 17px/1.2 "Gowun Batang",serif}
+nav button.on{color:var(--red)}
+/* study */
+#study{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}
+#study.open{display:flex}
+.stop{display:flex;align-items:center;gap:10px;padding:8px 12px;max-width:560px;width:100%;margin:0 auto}
+.prog{flex:1;height:6px;background:var(--soft);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.sbody{flex:1;overflow-y:auto;padding:4px 16px 16px;max-width:560px;width:100%;margin:0 auto}
+.card{position:relative;border:1px solid var(--line);background:var(--paper);border-radius:22px;padding:22px 20px 20px;overflow:hidden}
+.card>*{position:relative}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--mut);margin-bottom:6px}
+.tags span{padding:2px 8px;border-radius:999px;background:var(--soft)}
+.tags .new{background:var(--red);color:#fff}
+.word{font-size:clamp(34px,10vw,50px);line-height:1.15;font-weight:700;margin:18px 0 6px;text-wrap:balance;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.word.en{font-family:"IBM Plex Sans KR",sans-serif;font-weight:600;font-size:clamp(26px,7.5vw,36px)}
+.gloss{font-size:19px;margin:0 0 4px}
+.spk{width:44px;height:44px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.spk svg{width:20px;height:20px}
+.ex{border-top:1px solid var(--line);padding:14px 0 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start}
+.ex .lv{grid-column:1/-1;font-size:12px;font-weight:600;letter-spacing:0}
+.ex .lv.b{color:var(--red)}.ex .lv.j{color:var(--blue)}
+.ex .k{font-size:20px;line-height:1.45}
+.ex .k mark{background:none;color:inherit;border-bottom:2px solid var(--red)}
+.ex .e{grid-column:1/2;color:var(--mut);font-size:15px}
+.note{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:15px}
+.hint{margin-top:16px}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto;border-top:1px solid var(--line)}
+.grades button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px;min-height:58px;font-weight:600;font-size:15px;background:var(--soft)}
+.grades button small{font-weight:400;font-size:12px;color:var(--mut)}
+.grades .g1{color:var(--red)}
+.grades .g3{background:var(--ink);color:var(--bg)}.grades .g3 small{color:inherit;opacity:.7}
+.foot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.ask{margin-top:14px}
+.done{text-align:center;padding:50px 10px}
+.done b{display:block;font:700 40px/1.1 "Gowun Batang",serif;margin-bottom:8px}
+/* list */
+.search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:16px}
+.list{margin-top:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;text-align:left;padding:10px 4px;border-bottom:1px solid var(--line);border-radius:0}
+.item .k{font-size:19px}
+.item .e{color:var(--mut);font-size:14px;grid-column:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{grid-row:1/3;grid-column:2;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot i{width:9px;height:9px;border-radius:50%;display:inline-block}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.35)}
+.sheet.open{display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.phead{display:flex;align-items:center;gap:8px;padding:10px 12px 6px 18px;border-bottom:1px solid var(--line)}
+.phead b{flex:1;font-size:17px}
+.pbody{overflow-y:auto;padding:14px 18px;flex:1}
+.x{width:44px;height:44px;font-size:22px;color:var(--mut)}
+.msg{margin:0 0 12px;padding:10px 14px;border-radius:16px;max-width:92%;white-space:normal;overflow-wrap:anywhere}
+.msg.u{background:var(--ink);color:var(--bg);margin-left:auto;border-bottom-right-radius:6px}
+.msg.a{background:var(--soft);border-bottom-left-radius:6px}
+.compose{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.compose textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--paper);font-size:16px;max-height:120px}
+.compose button{background:var(--red);color:#fff;padding:0 16px;font-weight:600}
+/* settings + quiz */
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.set label{flex:1}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;background:var(--soft);font-size:20px}
+.step output{min-width:34px;text-align:center;font-weight:600;font-size:18px}
+.switch{width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;min-height:32px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
+.switch.on{background:var(--ok)}.switch.on::after{left:23px}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q .n{font-size:12px;color:var(--mut);font-weight:600}
+.q .p{font-size:19px;margin:4px 0 10px}
+.q textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:18px;resize:vertical;min-height:52px}
+.res{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:15px}
+.res b.s2{color:var(--ok)}.res b.s1{color:var(--blue)}.res b.s0{color:var(--red)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.prog i,.switch::after{transition:none}}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;display:none;max-width:90vw}
+</style>
+</head>
+<body>
+<main class="wrap" id="view"><p class="muted">Loading cards…</p></main>
+<nav><div>
+  <button data-tab="home" class="on"><b>오늘</b>Today</button>
+  <button data-tab="words"><b>단어</b>Words</button>
+  <button data-tab="quiz"><b>퀴즈</b>Quiz</button>
+  <button data-tab="settings"><b>설정</b>Settings</button>
+</div></nav>
+<section id="study" aria-label="Study session"></section>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+/* ---------- constants & helpers ---------- */
+const CATS={food:'Food & cooking',home:'Home',family:'Family & people',body:'Body & health',weather:'Weather & nature',time:'Time & plans',shop:'Shopping & clothes',places:'Getting around',feel:'Feelings & personality',verbs:'Everyday actions',desc:'Describing things',adv:'Glue words',life:'Work, tech & hobbies',more:'Useful extras',grammar:'Grammar patterns',phrase:'Set phrases'};
+const TYPE={w:'Word',g:'Grammar',p:'Phrase'};
+const W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const DECAY=-0.5,FACTOR=19/81,DAY=864e5,NSH=16;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const Rf=(t,s)=>Math.pow(1+FACTOR*t/s,DECAY);
+const ivl=(s,r)=>s/FACTOR*(Math.pow(r,1/DECAY)-1);
+const D0=g=>clamp(W[4]-Math.exp(W[5]*(g-1))+1,1,10);
+const nextD=(d,g)=>{const dp=d-W[6]*(g-3)*(10-d)/9;return clamp(W[7]*D0(4)+(1-W[7])*dp,1,10)};
+const sRecall=(d,s,r,g)=>s*(Math.exp(W[8])*(11-d)*Math.pow(s,-W[9])*(Math.exp(W[10]*(1-r))-1)*(g===2?W[15]:1)*(g===4?W[16]:1)+1);
+const sForget=(d,s,r)=>Math.min(s,W[11]*Math.pow(d,-W[12])*(Math.pow(s+1,W[13])-1)*Math.exp(W[14]*(1-r)));
+const sShort=(s,g)=>s*Math.exp(W[17]*(g-3+W[18]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const dayOf=ms=>Math.floor((ms-new Date(ms).getTimezoneOffset()*6e4-4*36e5)/DAY);
+const today=()=>dayOf(Date.now());
+const spkSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const fmtD=d=>d<1?'soon':d<30?Math.round(d)+'d':d<365?(d/30).toFixed(d<60?1:0)+'mo':(d/365).toFixed(1)+'y';
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+
+/* ---------- state ---------- */
+let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
+const S={items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
+const LKEY='malmoi-v1';
+const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
+let lsT=0;function saveLocal(){clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}},400)}
+const shardOf=id=>'s'+(hash(id)%NSH);
+const dirty=new Set(),inflight=new Set();let flushT=0;
+function touch(doc){S.u[doc]=Date.now();dirty.add(doc);saveLocal();clearTimeout(flushT);flushT=setTimeout(flush,1200)}
+function markItem(id){touch(shardOf(id))}
+function markSettings(){touch('settings')}
+function docBody(doc){
+  if(doc==='settings')return{u:S.u.settings||0,set:S.set,day:S.day,hist:S.hist,quiz:S.quiz.slice(-30),pri:S.pri};
+  const m={};for(const id in S.items)if(shardOf(id)===doc)m[id]=S.items[id];return{u:S.u[doc]||0,m};
+}
+async function flush(){
+  if(!db||!uid)return;
+  for(const doc of [...dirty]){
+    if(inflight.has(doc))continue;
+    dirty.delete(doc);inflight.add(doc);
+    try{await db.collection('data/users/'+uid).doc(doc).set(JSON.parse(JSON.stringify(docBody(doc))))}
+    catch(e){dirty.add(doc);if(e&&e.code==='quota_exceeded')toast('Storage is full — progress kept on this device.')}
+    inflight.delete(doc);
+  }
+  if(dirty.size){clearTimeout(flushT);flushT=setTimeout(flush,4000)}
+}
+async function pull(){
+  const col=db.collection('data/users/'+uid);
+  const snap=await Promise.race([col.get(),new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),10000))]);
+  const seen=new Set();
+  for(const d of snap.docs){
+    const b=d.data()||{};seen.add(d.id);const ru=b.u||0,lu=S.u[d.id]||0;
+    if(ru>lu){
+      if(d.id==='settings'){if(b.set)S.set=Object.assign(S.set,b.set);if(b.day)S.day=b.day;if(b.hist)S.hist=b.hist;if(b.quiz)S.quiz=b.quiz;if(b.pri)S.pri=b.pri}
+      else if(/^s\d+$/.test(d.id)){for(const id in S.items)if(shardOf(id)===d.id)delete S.items[id];Object.assign(S.items,b.m||{})}
+      S.u[d.id]=ru;
+    }else if(lu>ru)dirty.add(d.id);
+  }
+  for(const k in S.u)if(!seen.has(k))dirty.add(k);
+  saveLocal();synced=true;flush();
+}
+
+/* ---------- scheduling ---------- */
+function sched(p,g,now){
+  let s,d,reps,lapses;
+  if(!p){s=W[g-1];d=D0(g);reps=1;lapses=0}
+  else{const [ps,pd,,last,pr,pl,st]=p;const t=(now-last)/DAY;
+    s=t<1?sShort(ps,g):(g===1?sForget(pd,ps,Rf(t,ps)):sRecall(pd,ps,Rf(t,ps),g));
+    d=nextD(pd,g);reps=pr+1;lapses=pl+(g===1&&st===2?1:0)}
+  s=clamp(s,0.1,36500);const t0=dayOf(now);
+  if(g===1)return[s,d,t0,now,reps,lapses,1];
+  let days=Math.max(1,Math.round(ivl(s,S.set.ret)));
+  if(days>=4)days=Math.round(days*(0.95+(hash(String(now))%100)/1000));
+  return[s,d,t0+Math.min(days,36500),now,reps,lapses,2];
+}
+function rollDay(){const t=today();if(S.day.d!==t){S.day={d:t,n:0,p:0,x:0};markSettings()}}
+function buildOrder(){
+  const by={};for(const c of CARDS)(by[c.c]??=[]).push(c);
+  const keys=S.set.focus.length?S.set.focus:Object.keys(by);
+  const arr=[];for(const k of keys)(by[k]||[]).forEach((c,i,L)=>arr.push([(i+0.5)/L.length+(hash(c.id)%997)*1e-7,c.id]));
+  arr.sort((a,b)=>a[0]-b[0]);
+  const pri=S.pri.filter(id=>BYID[id]);
+  ORDER=[...pri,...arr.map(x=>x[1]).filter(id=>!pri.includes(id))];
+}
+const newCands=()=>ORDER.filter(id=>{const it=S.items[id];return!it||(!it.r&&!it.k)});
+function prodCands(){const out=[];for(const id in S.items){const it=S.items[id];if(BYID[id]&&!it.k&&it.r&&!it.p&&it.r[6]===2&&it.r[0]>=3&&dayOf(it.r[3])<today())out.push([it.r[3],id])}return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function dueKeys(){const t=today(),out=[];for(const id in S.items){const it=S.items[id];if(it.k||!BYID[id])continue;for(const dir of['r','p']){const c=it[dir];if(c&&c[2]<=t)out.push([c[2]+(hash(id+dir+t)%1000)/1e4,id+'|'+dir])}}return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function counts(){rollDay();const due=dueKeys().length;const n=Math.min(Math.max(0,S.set.newPerDay+(S.day.x||0)-S.day.n),newCands().length);const p=Math.min(Math.max(0,S.set.newPerDay-S.day.p),prodCands().length);return{due:Math.min(due,S.set.revMax),n,p}}
+function buildSession(){
+  const c=counts();const rev=dueKeys().slice(0,S.set.revMax);
+  const news=[...newCands().slice(0,c.n).map(id=>id+'|r'),...prodCands().slice(0,c.p).map(id=>id+'|p')];
+  for(let i=news.length-1;i>c.n;i--){const j=c.n+(hash(news[i]+today())%(i-c.n+1));[news[i],news[j]]=[news[j],news[i]]}
+  const q=[];let ri=0,ni=0;
+  while(ri<rev.length||ni<news.length){for(let k=0;k<3&&ri<rev.length;k++)q.push(rev[ri++]);if(ni<news.length)q.push(news[ni++])}
+  return{q,i:0,shown:false,hint:false,undo:null,total:q.length,done:0};
+}
+function status(id){const it=S.items[id];if(!it)return['new','New','var(--line)'];if(it.k)return['known','Known','var(--ok)'];if(!it.r)return['new','New','var(--line)'];const s=Math.max(it.r[0],it.p?.[0]||0);return s>=21?['mature','Solid','var(--blue)']:['learning','Learning','var(--red)']}
+
+/* ---------- speech ---------- */
+let koVoice=null;
+function loadVoices(){try{const vs=speechSynthesis.getVoices();koVoice=vs.find(v=>/^ko(-|_|$)/i.test(v.lang))||null}catch(e){}}
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+function speak(text){
+  if(!koVoice&&tts){tts.speak(text,{language:'ko',rate:S.set.rate}).catch(()=>{});return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';if(koVoice)u.voice=koVoice;u.rate=S.set.rate;speechSynthesis.speak(u)}catch(e){if(tts)tts.speak(text,{language:'ko'}).catch(()=>{})}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}},true);
+
+/* ---------- card rendering ---------- */
+function mark(sent,c){
+  const s=esc(sent);if(c.t!=='w')return s;
+  const stem=c.ko.endsWith('다')?c.ko.slice(0,-1).replace(/ /g,''):c.ko;
+  if(stem.length<2)return s;const i=s.indexOf(stem);return i<0?s:s.slice(0,i)+'<mark>'+stem+'</mark>'+s.slice(i+stem.length);
+}
+const say=t=>`<button class="spk" data-say="${esc(t)}" aria-label="Play audio">${spkSvg}</button>`;
+function tagsHtml(c,dir,isNew){return`<div class="tags">${isNew?'<span class="new">New</span>':''}<span>${esc(TYPE[c.t])}</span><span>${esc(CATS[c.c]||c.c)}</span>${dir?`<span>${dir==='r'?'Korean → English':'English → Korean'}</span>`:''}</div>`}
+function examples(c){return`
+  <div class="ex"><div class="lv b">반말</div><div class="k ko">${mark(c.b,c)}</div>${say(c.b)}<div class="e">${esc(c.be)}</div></div>
+  <div class="ex"><div class="lv j">존댓말</div><div class="k ko">${mark(c.j,c)}</div>${say(c.j)}<div class="e">${esc(c.je)}</div></div>
+  ${c.n?`<div class="note">${esc(c.n)}</div>`:''}`}
+function backHtml(c){return`<div class="word ko">${esc(c.ko)} ${say(c.ko)}</div><p class="gloss">${esc(c.en)}</p>${examples(c)}`}
+
+/* ---------- views ---------- */
+function setTab(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+function render(){({home:renderHome,words:renderWords,quiz:renderQuiz,settings:renderSettings})[tab]()}
+
+function renderHome(){
+  const c=counts();const tot=CARDS.length;let k=0,m=0,l=0;
+  for(const card of CARDS){const st=status(card.id)[0];if(st==='known')k++;else if(st==='mature')m++;else if(st==='learning')l++}
+  const n=tot-k-m-l,pct=x=>(100*x/tot).toFixed(2)+'%';
+  const t=today(),fc=[];for(let i=0;i<7;i++)fc.push(0);
+  for(const id in S.items){const it=S.items[id];if(it.k||!BYID[id])continue;for(const dir of['r','p']){const x=it[dir];if(x){const o=Math.max(0,x[2]-t);if(o<7)fc[o]++}}}
+  const mx=Math.max(1,...fc),dn=['Today','Tmrw'];
+  let streak=0;for(let d=t;;d--){const key=String(d);if(S.hist[key])streak++;else if(d!==t)break;if(d<t-3650)break}
+  const total=c.due+c.n+c.p;const studied=S.hist[String(t)]||0;
+  $('#view').innerHTML=`
+  <div class="row" style="gap:14px"><svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="10" fill="var(--red)"/><rect x="8" y="8" width="48" height="48" rx="6" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/><text x="32" y="30" text-anchor="middle" font-family="Gowun Batang,serif" font-weight="700" font-size="21" fill="#fff">세</text><text x="32" y="51" text-anchor="middle" font-family="Gowun Batang,serif" font-weight="700" font-size="21" fill="#fff">종</text></svg><div><h1 class="ko">세종</h1><p class="sub">Everyday Korean for talking with family</p></div></div>
+  <div class="hero">
+    <div class="big"><div><b>${c.due}</b><span>reviews due</span></div><div><b>${c.n+c.p}</b><span>new today</span></div></div>
+    ${total?`<button class="btn red" id="go">${studied?'Keep going':'Start today’s cards'}</button>`:`<p style="margin:0 0 10px">All done for today. Want more?</p><div class="row"><button class="btn red" data-more="5">5 more new</button><button class="btn ghost" data-more="10">10 more</button></div>`}
+    <p class="small muted" style="margin:10px 0 0">${studied?`${studied} cards studied today · `:''}${streak?`${streak}-day streak`:'Start a streak today'}${c.p?` · ${c.p} new Korean-recall cards`:''}</p>
+  </div>
+  <h2>Your deck · ${tot} cards</h2>
+  <div class="bar"><i style="width:${pct(m)};background:var(--blue)"></i><i style="width:${pct(l)};background:var(--red)"></i><i style="width:${pct(k)};background:var(--ok)"></i></div>
+  <div class="legend"><span><i style="background:var(--blue)"></i>Solid ${m}</span><span><i style="background:var(--red)"></i>Learning ${l}</span><span><i style="background:var(--ok)"></i>Already known ${k}</span><span><i style="background:var(--line)"></i>New ${n}</span></div>
+  <h2>Coming up</h2>
+  <div class="week">${fc.map((v,i)=>`<div><em>${v||''}</em><s style="height:${Math.max(3,70*v/mx)}%"></s>${i<2?dn[i]:new Date(Date.now()+i*DAY).toLocaleDateString('en-US',{weekday:'short'})}</div>`).join('')}</div>
+  <div class="tile"><b>Quiz yourself</b><p class="small muted" style="margin:4px 0 10px">Claude writes sentences that mix words you’ve learned, then checks your answers.</p><button class="btn ghost" id="toQuiz">Open quiz</button></div>
+  <p class="small muted" style="margin-top:18px">${db?(synced?'Progress syncs to your Claude account.':'Syncing…'):IN_CLAUDE?'Progress is saved on this device.':'Offline app · progress is saved on this phone. Use Settings to move it to or from the Claude version.'}</p>`;
+  if($('#go'))$('#go').onclick=startStudy;document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>learnMore(+b.dataset.more));$('#toQuiz').onclick=()=>setTab('quiz');
+}
+
+/* ---------- study ---------- */
+function learnMore(k){rollDay();S.day.x=Math.max(0,(S.day.n||0)-S.set.newPerDay)+k;markSettings();if(!newCands().length){toast('You’ve started every card in your focus themes.');return}startStudy()}
+function startStudy(){sess=buildSession();if(!sess.q.length){toast('Nothing due right now.');return}$('#study').classList.add('open');renderStudy()}
+function closeStudy(){$('#study').classList.remove('open');sess=null;try{speechSynthesis.cancel()}catch(e){}render()}
+function renderStudy(){
+  const el=$('#study');
+  if(sess.i>=sess.q.length){
+    el.innerHTML=`<div class="stop"><button class="x" id="sx" aria-label="Close">×</button></div><div class="sbody"><div class="done"><b class="ko">잘했어요!</b><p>${sess.done} cards done.</p><div style="display:grid;gap:8px"><button class="btn red" data-more="5">Keep going: 5 more new</button><button class="btn ghost" id="fin">Back to today</button></div>${sess.undo?'<button class="btn ghost" id="un" style="margin-top:8px">Undo last answer</button>':''}</div></div>`;
+    $('#sx').onclick=closeStudy;$('#fin').onclick=closeStudy;el.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>learnMore(+b.dataset.more));if($('#un'))$('#un').onclick=undo;return;
+  }
+  const key=sess.q[sess.i],[id,dir]=key.split('|'),c=BYID[id],it=S.items[id]||{},cur=it[dir],isNew=!cur;
+  const left=sess.q.length-sess.i;const p=100*sess.done/Math.max(1,sess.done+left);
+  let front=dir==='r'?`<div class="word ko">${esc(c.ko)} ${say(c.ko)}</div>`:`<div class="word en">${esc(c.en)}</div><p class="muted small">Say it in Korean</p>`;
+  let hint='';
+  if(sess.hint&&!sess.shown)hint=dir==='r'
+    ?`<div class="hint"><div class="ex"><div class="lv b">반말</div><div class="k ko">${mark(c.b,c)}</div>${say(c.b)}</div><div class="ex"><div class="lv j">존댓말</div><div class="k ko">${mark(c.j,c)}</div>${say(c.j)}</div></div>`
+    :`<div class="hint note">Starts with <b class="ko">${esc([...c.ko][0])}…</b> · ${esc(c.be)} / ${esc(c.je)}</div>`;
+  const body=sess.shown?backHtml(c):front+hint;
+  el.innerHTML=`
+   <div class="stop"><button class="x" id="sx" aria-label="End session">×</button><div class="prog"><i style="width:${p}%"></i></div><span class="small muted">${left} left</span>${sess.undo?'<button class="chip" id="un">Undo</button>':''}</div>
+   <div class="sbody"><div class="card">${tagsHtml(c,dir,isNew)}${body}</div>
+   ${sess.shown?`<div class="row ask"><button class="btn ghost" id="ask">Ask Claude</button>${isNew&&dir==='r'?'<button class="btn ghost" id="know">Already know</button>':''}</div>`:''}</div>
+   ${sess.shown?`<div class="grades">${[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([g,l])=>{const n=sched(cur,g,Date.now());return`<button class="g${g}" data-g="${g}">${l}<small>${g===1?'soon':fmtD(n[2]-today())}</small></button>`}).join('')}</div>`
+   :`<div class="foot"><button class="btn" id="show">Show answer</button><div class="row">${sess.hint?'':`<button class="btn ghost" id="hint">${dir==='r'?'Examples':'Hint'}</button>`}${isNew&&dir==='r'?'<button class="btn ghost" id="know">Already know</button>':''}</div></div>`}`;
+  $('#sx').onclick=closeStudy;if($('#un'))$('#un').onclick=undo;
+  if($('#know'))$('#know').onclick=()=>markKnown(id);
+  if(sess.shown){el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>answer(+b.dataset.g));$('#ask').onclick=()=>openChat(cardContext(c,dir),c.ko,starters(c));if(S.set.autoplay)speak(c.ko)}
+  else{$('#show').onclick=()=>{sess.shown=true;renderStudy()};if($('#hint'))$('#hint').onclick=()=>{sess.hint=true;renderStudy()};if(S.set.autoplay&&dir==='r')speak(c.ko)}
+  el.querySelector('.sbody').scrollTop=0;
+}
+function answer(g){
+  const key=sess.q[sess.i],[id,dir]=key.split('|');const it=S.items[id]??={};const prev=it[dir]?[...it[dir]]:null;
+  it[dir]=sched(prev,g,Date.now());
+  if(!prev){if(dir==='r')S.day.n++;else S.day.p++}
+  const tk=String(today());S.hist[tk]=(S.hist[tk]||0)+1;
+  let ins=-1;if(g===1){ins=Math.min(sess.i+4,sess.q.length);sess.q.splice(ins,0,key)}
+  sess.undo={id,dir,prev,i:sess.i,ins,known:false};
+  sess.i++;sess.done++;sess.shown=false;sess.hint=false;
+  markItem(id);markSettings();renderStudy();
+}
+function markKnown(id){
+  const it=S.items[id]??={};it.k=1;sess.undo={id,dir:'r',prev:null,i:sess.i,ins:-1,known:true};
+  sess.q.splice(sess.i,1);
+  const extra=newCands().find(x=>!sess.q.includes(x+'|r'));
+  if(extra&&S.day.n+sess.q.filter(k=>k.endsWith('|r')&&!S.items[k.split('|')[0]]?.r).length<S.set.newPerDay+(S.day.x||0))sess.q.splice(Math.min(sess.i+3,sess.q.length),0,extra+'|r');
+  sess.shown=false;sess.hint=false;markItem(id);toast('Marked as known.');renderStudy();
+}
+function undo(){
+  const u=sess.undo;if(!u)return;const it=S.items[u.id]||{};
+  if(u.known){delete it.k;sess.q.splice(u.i,0,u.id+'|r')}
+  else{if(u.prev)it[u.dir]=u.prev;else{delete it[u.dir];if(u.dir==='r')S.day.n=Math.max(0,S.day.n-1);else S.day.p=Math.max(0,S.day.p-1)}
+    if(u.ins>=0)sess.q.splice(u.ins,1);const tk=String(today());S.hist[tk]=Math.max(0,(S.hist[tk]||1)-1);sess.done=Math.max(0,sess.done-1)}
+  S.items[u.id]=it;sess.i=u.i;sess.shown=!u.known;sess.undo=null;markItem(u.id);markSettings();renderStudy();
+}
+
+/* ---------- words ---------- */
+let wq='',wf='all',wlim=120;
+function renderWords(){
+  $('#view').innerHTML=`<h1>Words</h1><p class="sub">${CARDS.length} cards · tap one to see examples</p>
+   <input class="search" id="ws" type="search" placeholder="Search Korean or English" value="${esc(wq)}" style="margin-top:14px">
+   <div class="chips" style="margin-top:10px">${[['all','All'],['learning','Learning'],['mature','Solid'],['new','New'],['known','Known']].map(([k,l])=>`<button class="chip ${wf===k?'on':''}" data-f="${k}">${l}</button>`).join('')}</div>
+   <div class="list" id="wl"></div>`;
+  const ws=$('#ws');ws.oninput=()=>{wq=ws.value;wlim=120;list()};
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{wf=b.dataset.f;wlim=120;renderWords()});list();
+}
+function list(){
+  const q=wq.trim().toLowerCase();
+  const rank=c=>!q?0:c.ko===q?0:c.ko.startsWith(q)?1:c.ko.includes(q)||c.en.toLowerCase().includes(q)?2:c.b.includes(q)||c.j.includes(q)||c.be.toLowerCase().includes(q)||c.je.toLowerCase().includes(q)?3:9;
+  const rows=CARDS.filter(c=>(wf==='all'||status(c.id)[0]===wf)&&rank(c)<9).map((c,i)=>[rank(c),i,c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+  $('#wl').innerHTML=rows.slice(0,wlim).map(c=>{const[,l,col]=status(c.id);return`<button class="item" data-id="${esc(c.id)}"><span class="k ko">${esc(c.ko)}</span><span class="e">${esc(c.en)}</span><span class="dot"><i style="background:${col}"></i>${l}</span></button>`}).join('')
+   +(rows.length>wlim?`<button class="btn ghost" id="more" style="margin-top:12px">Show more (${rows.length-wlim})</button>`:'')+(rows.length?'':'<p class="muted">No matches.</p>');
+  document.querySelectorAll('.item').forEach(b=>b.onclick=()=>openCard(b.dataset.id));
+  if($('#more'))$('#more').onclick=()=>{wlim+=200;list()};
+}
+function openCard(id){
+  const c=BYID[id],it=S.items[id]||{},[st]=status(id);
+  const r=it.r;const info=r?`Seen ${r[4]}× · next review ${fmtD(Math.max(0,r[2]-today()))==='soon'?'today':'in '+fmtD(r[2]-today())}`:'Not studied yet';
+  sheet(`<div class="phead"><b>${esc(TYPE[c.t])} · ${esc(CATS[c.c])}</b><button class="x" data-close aria-label="Close">×</button></div>
+   <div class="pbody"><div class="card" style="border:0;padding:0;background:none">${backHtml(c)}</div><p class="small muted">${esc(info)}</p>
+   <div style="display:grid;gap:8px;margin-top:8px"><button class="btn" id="cAsk">Ask Claude</button>
+   ${st==='new'?'<button class="btn ghost" id="cNext">Learn this next</button>':''}
+   <button class="btn ghost" id="cKnow">${it.k?'Bring it back into my reviews':'Already know'}</button></div></div>`);
+  $('#cAsk').onclick=()=>openChat(cardContext(c,null),c.ko,starters(c));
+  if($('#cNext'))$('#cNext').onclick=()=>{S.pri=[id,...S.pri.filter(x=>x!==id)];buildOrder();markSettings();closeSheet();toast('It’ll be one of your next new cards.')};
+  $('#cKnow').onclick=()=>{const x=S.items[id]??={};if(x.k)delete x.k;else x.k=1;markItem(id);closeSheet();if(tab==='words')list();else render()};
+}
+
+/* ---------- sheet & Ask Claude ---------- */
+function sheet(html){$('#panel').innerHTML=html;$('#sheet').classList.add('open');$('#panel').querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheet)}
+function closeSheet(){$('#sheet').classList.remove('open');if(chat.ctl)chat.ctl.abort();chat.ctl=null}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+const LEARNER='You are a warm, concise Korean tutor inside a phone flashcard app. The learner is a native English speaker at an intermediate level: comfortable with present, past and future tense, now building everyday vocabulary. He speaks 반말 with his Korean wife and 존댓말 (해요체 with honorifics) with her parents and family. He reads Hangul easily, so never use romanization. Any 반말 you write as if to his wife must be warm and kind — soft requests like -아/어 줄래?, -자, -(으)ㄹ까?, never curt or bossy commands. Keep answers short enough for a phone screen: a few short paragraphs or a short list, Korean examples with English translations, and nuance explained plainly. Use **bold** sparingly and no headings or tables.';
+function cardContext(c,dir){return`${LEARNER}\n\nHe is looking at this ${TYPE[c.t].toLowerCase()} card${dir?` (${dir==='r'?'Korean → English':'English → Korean'})`:''}:\nKorean: ${c.ko}\nMeaning: ${c.en}\n반말 example: ${c.b} (${c.be})\n존댓말 example: ${c.j} (${c.je})${c.n?`\nNote: ${c.n}`:''}`}
+function starters(c){return c.t==='g'?['Explain how to attach this','Give me 3 more examples','When would I NOT use this?']:c.t==='p'?['When exactly do people say this?','How should I reply?','Are there other ways to say it?']:['What nuance do these sentences carry?','Give me 3 more everyday examples','Similar words and how they differ']}
+const chat={ctx:'',msgs:[],ctl:null};
+function openChat(ctx,title,st){
+  chat.ctx=ctx;chat.msgs=[];
+  sheet(`<div class="phead"><b>Ask Claude · <span class="ko">${esc(title)}</span></b><button class="x" data-close aria-label="Close">×</button></div>
+   <div class="pbody" id="cm"><p class="small muted">Claude can already see this card. Ask anything, in English or Korean.</p><div class="chips" id="cst">${st.map(s=>`<button class="chip">${esc(s)}</button>`).join('')}</div></div>
+   <form class="compose" id="cf"><textarea id="ci" rows="1" placeholder="Ask a question…"></textarea><button type="submit">Send</button></form>`);
+  $('#cst').querySelectorAll('button').forEach(b=>b.onclick=()=>sendChat(b.textContent));
+  $('#cf').onsubmit=e=>{e.preventDefault();const v=$('#ci').value.trim();if(v){$('#ci').value='';sendChat(v)}};
+  if(!sample)$('#cm').insertAdjacentHTML('beforeend','<p class="note">This is the offline app, so Claude can’t answer here. Ask anyway and you’ll get a link that opens the question in Claude when you’re online.</p>');
+}
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+async function sendChat(q){
+  const cm=$('#cm');if(!cm||chat.ctl)return;if($('#cst'))$('#cst').remove();
+  chat.msgs.push({role:'user',content:q});cm.insertAdjacentHTML('beforeend',`<div class="msg u">${fmt(q)}</div>`);
+  const a=document.createElement('div');a.className='msg a';a.innerHTML='<span class="spin"></span>';cm.appendChild(a);cm.scrollTop=cm.scrollHeight;
+  if(!sample){const full=chat.ctx+'\n\nHis question: '+q;a.innerHTML='Ask Claude needs the Claude version. <a href="https://claude.ai/new?q='+encodeURIComponent(full.slice(0,6000))+'" target="_blank" rel="noopener">Open this question in Claude</a> (when you’re online).';chat.msgs.pop();return}
+  const msgs=chat.msgs.map((m,i)=>i===0?{role:'user',content:chat.ctx+'\n\nHis question: '+m.content}:m);
+  chat.ctl=new AbortController();
+  try{const r=await sample(msgs,{cache:false,signal:chat.ctl.signal,onText:({text})=>{a.innerHTML=fmt(text);}});a.innerHTML=fmt(r.text);chat.msgs.push({role:'assistant',content:r.text})}
+  catch(e){a.textContent=e&&e.code==='rate_limited'?'Claude is busy — try again in a minute.':e&&e.code==='not_granted'?'Ask Claude is turned off for this page.':(e&&e.name==='AbortError')?'Stopped.':'Something went wrong. Try again.';chat.msgs.pop()}
+  chat.ctl=null;const m=$('#cm');if(m)m.scrollTop=m.scrollHeight;
+}
+
+/* ---------- quiz ---------- */
+let quiz=null;
+function learnedPool(){const out=[];for(const id in S.items){const it=S.items[id];const c=BYID[id];if(!c||!it.r||it.r[6]===undefined)continue;if(it.k)continue;out.push([it.r[0]+(it.r[5]||0)*-3+(hash(id+Date.now())%10),id])}return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function renderQuiz(){
+  const pool=learnedPool();
+  if(!quiz){
+    const last=S.quiz.slice(-5).reverse();
+    $('#view').innerHTML=`<h1>Quiz</h1><p class="sub">Claude writes everyday sentences that mix words you’ve learned. Answer in your own words; it grades for meaning and the right speech level.</p>
+     <div class="hero"><div class="big"><div><b>${pool.length}</b><span>words you’ve studied</span></div></div>
+     ${pool.length<12?`<p class="small muted">Study at least 12 cards to unlock the quiz (${12-pool.length} to go).</p>`:`<div class="row"><button class="btn red" data-n="5">5 questions</button><button class="btn ghost" data-n="10">10 questions</button></div>`}</div>
+     ${last.length?`<h2>Recent quizzes</h2>${last.map(q=>`<div class="set"><span>${new Date(q.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><b>${q.score} / ${q.max}</b></div>`).join('')}`:''}
+     ${sample?'':'<p class="note">The quiz needs Claude, so it only works in the Claude version of the app.</p>'}`;
+    document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>makeQuiz(+b.dataset.n,pool));return;
+  }
+  if(quiz.loading){$('#view').innerHTML=`<h1>Quiz</h1><p class="sub"><span class="spin"></span> ${esc(quiz.loading)}</p>`;return}
+  const graded=!!quiz.results;
+  $('#view').innerHTML=`<h1>Quiz</h1><p class="sub">${graded?`Score ${quiz.score} / ${quiz.qs.length*2}`:'Type your answers, then check them. You can use the Korean keyboard or dictation.'}</p>
+   ${graded&&quiz.summary?`<div class="note" style="margin-top:12px">${esc(quiz.summary)}</div>`:''}
+   ${quiz.qs.map((q,i)=>{const r=graded?quiz.results[i]||{}:null;return`<div class="q"><div class="n">${i+1} · ${q.type==='en2ko'?'Say it in Korean'+(q.level?` (${esc(q.level)})`:''):q.type==='ko2en'?'Translate to English':'Reply in Korean'+(q.level?` (${esc(q.level)})`:'')}</div>
+     <div class="p ${q.type==='en2ko'?'':'ko'}">${esc(q.prompt)}</div>
+     <textarea data-i="${i}" rows="2" ${graded?'readonly':''} lang="${q.type==='ko2en'?'en':'ko'}">${esc(quiz.ans[i]||'')}</textarea>
+     ${r?`<div class="res"><b class="s${r.score}">${['Not quite','Close','Correct'][r.score]??''}</b> ${r.fix?`· <span class="ko">${esc(r.fix)}</span>`:''}<br><span class="muted">${esc(r.why||'')}</span>${r.score<2?`<br><button class="chip" data-ask="${i}" style="margin-top:8px">Ask Claude about this</button>`:''}</div>`:''}</div>`}).join('')}
+   <div style="display:grid;gap:8px;margin-top:16px">${graded?'<button class="btn" id="qnew">Done</button>':'<button class="btn red" id="qchk">Check my answers</button><button class="btn ghost" id="qx">Cancel</button>'}</div>`;
+  document.querySelectorAll('.q textarea').forEach(t=>t.oninput=()=>{quiz.ans[+t.dataset.i]=t.value});
+  if($('#qchk'))$('#qchk').onclick=gradeQuiz;if($('#qx'))$('#qx').onclick=()=>{quiz=null;renderQuiz()};if($('#qnew'))$('#qnew').onclick=()=>{quiz=null;renderQuiz()};
+  document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ask,q=quiz.qs[i],r=quiz.results[i];openChat(`${LEARNER}\n\nHe just answered a quiz question.\nQuestion (${q.type}${q.level?', '+q.level:''}): ${q.prompt}\nModel answer: ${q.answer}\nHis answer: ${quiz.ans[i]||'(blank)'}\nCorrection given: ${r.fix}\nExplanation given: ${r.why}`,'quiz question '+(i+1),['Why was mine wrong?','Break down the model answer','Other natural ways to say it'])});
+}
+async function askJSON(prompt,tier){
+  if(sample.json){try{return await sample.json(prompt,{modelTier:tier})}catch(e){if(e&&(e.code==='rate_limited'||e.code==='not_granted'))throw e}}
+  const r=await sample(prompt+'\n\nReturn only the JSON object, no other text.',{modelTier:tier});const m=r.text.match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:r.text);
+}
+async function makeQuiz(n,pool){
+  if(!sample){toast('The quiz needs Claude — open this page from your Claude account.');return}
+  const pick=pool.slice(0,Math.min(pool.length,Math.max(18,n*3)));
+  quiz={loading:'Claude is writing your quiz…',items:pick};renderQuiz();
+  const lst=pick.map((id,i)=>`[${i}] ${BYID[id].ko} — ${BYID[id].en}`).join('\n');
+  const prompt=`Write a ${n}-question Korean quiz for this learner. He is a native English speaker, intermediate in grammar, learning everyday words to talk with his Korean wife (반말) and her parents and family (존댓말, 해요체 with honorifics). Keep every 반말 line to his wife warm and kind: soft requests (-아/어 줄래?, -자), never curt commands. Each question must naturally combine 2–3 of the studied items below in a short everyday sentence (home, food, family, weather, plans, shopping). Keep each Korean sentence under 15 words.
+Mix types: about half "en2ko" (an English sentence he must say in Korean; set "level" to "반말" or "존댓말" and make the scene clear, for example "to your mother-in-law"), a few "ko2en" (a Korean sentence to translate into English; "level" empty), and one or two "reply" (a short Korean line from his wife or mother-in-law that he answers in Korean; "level" is the level he should use).
+Studied items:
+${lst}
+Return JSON: {"questions":[{"type":"en2ko|ko2en|reply","prompt":"what he sees","level":"반말|존댓말|","items":[indexes of studied items used],"answer":"one natural model answer"}]}`;
+  try{const j=await askJSON(prompt,'default');const qs=(j.questions||[]).filter(q=>q&&q.prompt).slice(0,n);if(!qs.length)throw 0;quiz={qs,ans:[],items:pick};}
+  catch(e){quiz=null;toast(e&&e.code==='rate_limited'?'Claude is busy — try again in a minute.':'Couldn’t make a quiz. Try again.')}
+  renderQuiz();
+}
+async function gradeQuiz(){
+  const qs=quiz.qs,ans=quiz.ans;quiz.loading='Claude is checking your answers…';renderQuiz();
+  const data=qs.map((q,i)=>({n:i+1,type:q.type,level:q.level||'',prompt:q.prompt,model:q.answer,his:(ans[i]||'').trim()}));
+  const prompt=`Grade a Korean learner's quiz answers. He's intermediate, speaking 반말 with his wife and 존댓말 with her family. For each answer give "score": 2 if correct and natural (any natural correct wording counts, not just the model), 1 if understandable but with an error or the wrong speech level, 0 if wrong or blank. "fix": a corrected natural version of HIS answer (or the model answer if blank or ko2en; for ko2en give the correct English). "why": one or two short sentences in English naming the key error or nuance, or a brief note of praise if correct.
+Answers: ${JSON.stringify(data)}
+Return JSON: {"results":[{"score":0,"fix":"","why":""}],"summary":"one encouraging sentence naming the main thing to practice"}`;
+  try{const j=await askJSON(prompt,'default');const res=(j.results||[]).map(r=>({score:clamp(Math.round(+r.score||0),0,2),fix:String(r.fix||''),why:String(r.why||'')}));
+    quiz.results=res;quiz.summary=String(j.summary||'');quiz.score=res.reduce((a,r)=>a+r.score,0);quiz.loading=null;
+    const t=today();let moved=0;res.forEach((r,i)=>{if(r.score<2)for(const ix of qs[i].items||[]){const id=quiz.items[ix];const it=S.items[id];if(it&&it.r&&it.r[2]>t+1){it.r[2]=t+1;markItem(id);moved++}}});
+    S.quiz.push({at:Date.now(),score:quiz.score,max:qs.length*2});markSettings();
+    if(moved)toast(`${moved} word${moved>1?'s':''} you missed will come back tomorrow.`);
+  }catch(e){quiz.loading=null;toast('Couldn’t check answers. Try again.')}
+  renderQuiz();
+}
+
+/* ---------- settings ---------- */
+function renderSettings(){
+  const s=S.set;const cats=Object.keys(CATS);
+  $('#view').innerHTML=`<h1>Settings</h1>
+   <div class="set"><label>New cards per day<br><span class="small muted">Recall-in-Korean cards follow the same limit</span></label><div class="step"><button id="nm" aria-label="Fewer">−</button><output id="nv">${s.newPerDay}</output><button id="np" aria-label="More">+</button></div></div>
+   <div class="set"><label>Review strictness<br><span class="small muted">Higher means more frequent reviews</span></label><select id="ret" style="min-height:44px;border-radius:10px;padding:0 8px;background:var(--soft);border:0">${[[0.85,'Relaxed'],[0.9,'Balanced'],[0.95,'Strict']].map(([v,l])=>`<option value="${v}" ${s.ret==v?'selected':''}>${l}</option>`).join('')}</select></div>
+   <div class="set"><label>Play audio automatically</label><button class="switch ${s.autoplay?'on':''}" id="ap" role="switch" aria-checked="${s.autoplay}" aria-label="Autoplay audio"></button></div>
+   <div class="set"><label>Speech speed</label><div class="step"><button id="rm" aria-label="Slower">−</button><output>${s.rate.toFixed(2)}</output><button id="rp" aria-label="Faster">+</button></div></div>
+   <h2>Focus on themes</h2><p class="small muted" style="margin-top:-4px">New cards come from these themes. Leave all off to mix everything.</p>
+   <div class="chips">${cats.map(k=>`<button class="chip ${s.focus.includes(k)?'on':''}" data-c="${k}">${esc(CATS[k])}</button>`).join('')}</div>
+   <h2>Move progress between versions</h2><p class="small muted" style="margin-top:-4px">${IN_CLAUDE?'Use this to carry progress to and from the offline app.':'Use this to carry progress to and from the Claude version.'} Pasting merges: for each card the most recent review wins.</p><div class="row"><button class="btn ghost" id="cp">Copy progress</button><button class="btn ghost" id="pp">Paste progress</button></div>
+   <div style="margin-top:28px"><button class="btn ghost" id="rs" style="color:var(--red)">Reset all progress</button></div>`;
+  const up=()=>{markSettings();renderSettings()};
+  $('#nm').onclick=()=>{s.newPerDay=Math.max(0,s.newPerDay-5);up()};$('#np').onclick=()=>{s.newPerDay=Math.min(60,s.newPerDay+5);up()};
+  $('#ret').onchange=e=>{s.ret=+e.target.value;markSettings()};
+  $('#ap').onclick=()=>{s.autoplay=!s.autoplay;up()};
+  $('#rm').onclick=()=>{s.rate=Math.max(0.5,+(s.rate-0.1).toFixed(2));up()};$('#rp').onclick=()=>{s.rate=Math.min(1.3,+(s.rate+0.1).toFixed(2));up();speak('천천히 말씀해 주세요.')};
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;s.focus=s.focus.includes(k)?s.focus.filter(x=>x!==k):[...s.focus,k];buildOrder();up()});
+  $('#cp').onclick=copyProgress;$('#pp').onclick=pasteProgress;
+  $('#rs').onclick=()=>sheet(`<div class="phead"><b>Reset all progress?</b><button class="x" data-close aria-label="Close">×</button></div><div class="pbody"><p>This clears every review, streak and quiz. It can’t be undone.</p><div style="display:grid;gap:8px"><button class="btn red" id="rsy">Reset everything</button><button class="btn ghost" data-close>Cancel</button></div></div>`)||($('#rsy').onclick=()=>{S.items={};S.hist={};S.quiz=[];S.pri=[];S.day={d:today(),n:0,p:0};for(let i=0;i<NSH;i++)touch('s'+i);markSettings();buildOrder();closeSheet();toast('Progress reset.');renderSettings()});
+}
+
+/* ---------- move progress ---------- */
+function exportText(){return JSON.stringify({app:'sejong',v:1,at:Date.now(),items:S.items,hist:S.hist,day:S.day,set:S.set})}
+async function copyProgress(){
+  const t=exportText();
+  try{await navigator.clipboard.writeText(t);toast('Progress copied. Paste it in the other version.');return}catch(e){}
+  sheet(`<div class="phead"><b>Copy progress</b><button class="x" data-close aria-label="Close">×</button></div><div class="pbody"><p class="small muted">Copying isn’t allowed here automatically. Tap the box, Select All, then Copy.</p><textarea id="cpt" readonly style="width:100%;height:180px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper);font-size:13px">${esc(t)}</textarea></div>`);
+  const ta=$('#cpt');ta.focus();ta.select();
+}
+function pasteProgress(){
+  sheet(`<div class="phead"><b>Paste progress</b><button class="x" data-close aria-label="Close">×</button></div><div class="pbody"><p class="small muted">Paste what you copied from the other version.</p><textarea id="ppt" style="width:100%;height:160px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper);font-size:16px" placeholder="Paste here"></textarea><div style="display:grid;gap:8px;margin-top:10px"><button class="btn red" id="ppm">Merge progress</button><button class="btn ghost" data-close>Cancel</button></div></div>`);
+  $('#ppm').onclick=()=>{let o;try{o=JSON.parse($('#ppt').value.trim())}catch(e){toast('That doesn’t look like copied progress.');return}
+    if(!o||o.app!=='sejong'||typeof o.items!=='object'){toast('That doesn’t look like copied progress.');return}
+    const n=mergeProgress(o);closeSheet();toast(n?`Merged ${n} card update${n>1?'s':''}.`:'Already up to date.');render()};
+}
+function mergeProgress(o){
+  let n=0;
+  for(const id in o.items){if(!BYID[id])continue;const a=S.items[id]||{},b=o.items[id]||{},m={...a};let ch=false;
+    for(const d of['r','p']){if(Array.isArray(b[d])&&b[d].length===7&&(!a[d]||b[d][3]>a[d][3])){m[d]=b[d];ch=true}}
+    if(b.k&&!a.k){m.k=1;ch=true}
+    if(ch){S.items[id]=m;markItem(id);n++}}
+  for(const k in o.hist||{})S.hist[k]=Math.max(S.hist[k]||0,+o.hist[k]||0);
+  if(o.day&&o.day.d===today()){rollDay();S.day.n=Math.max(S.day.n,o.day.n||0);S.day.p=Math.max(S.day.p||0,o.day.p||0)}
+  markSettings();return n;
+}
+
+/* ---------- boot ---------- */
+loadLocal();
+fetch('cards.json').then(r=>r.json()).then(list=>{CARDS=list;BYID=Object.fromEntries(list.map(c=>[c.id,c]));buildOrder();render()})
+ .catch(()=>{$('#view').innerHTML='<p>Couldn’t load the cards. Reload the page to try again.</p>'});
+(async()=>{
+  if(typeof claude==='undefined'||!claude.use)return;
+  try{const[d,u,sm,t]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('sample'),claude.use('tts')]);
+    sample=sm||null;tts=t||null;
+    if(d&&u){uid=await u.id();if(uid){db=d;if(CARDS.length)render();try{await pull()}catch(e){}if(CARDS.length){buildOrder();if(!sess)render()}}}
+  }catch(e){}
+})();
+if(!IN_CLAUDE&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else if(!sess&&CARDS.length)render()});
+}
+</script>
+</body>
+</html>
