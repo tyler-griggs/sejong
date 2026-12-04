@@ -24,7 +24,7 @@
 :root{color-scheme:light dark;--lib:light-dark(#f3e9da,#1d1712);--plaq:light-dark(#fffaf2,#29211a);--plaqb:light-dark(rgba(139,94,60,.22),rgba(220,180,140,.16));--wood:light-dark(#8b5e3c,#7a5235);--woodd:light-dark(#5f3c22,#4a301c);
 --bg:light-dark(#f3e9da,#1d1712);--paper:light-dark(#fffaf2,#29211a);--ink:light-dark(#2b1e15,#efe5d6);--mut:light-dark(#7d6b5a,#ab9a89);
 --line:light-dark(#e2d2bc,#3b3027);--soft:light-dark(#ecdfcb,#30271f);--red:light-dark(#b9412f,#e8755f);--blue:light-dark(#2f4f7a,#9bb6e0);
---grid:light-dark(rgba(200,55,45,.10),rgba(239,106,95,.10));--ok:light-dark(#2f6b4f,#7cc7a2)}
+--grid:light-dark(rgba(200,55,45,.10),rgba(239,106,95,.10));--grid2:light-dark(#efe2cf,#352b22);--ok:light-dark(#2f6b4f,#7cc7a2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -66,7 +66,7 @@ h2{font-size:17px;margin:26px 0 10px;font-weight:600}
 .tile{padding:16px;border-radius:14px;background:var(--paper);border:1px solid var(--plaqb);margin-top:12px}
 /* nav */
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:3px solid var(--wood);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:560px}
+nav div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;max-width:560px}
 nav button{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 0 6px;font-size:12px;color:var(--mut);border-radius:0}
 nav button b{font:700 17px/1.2 "Gowun Batang",serif}
 nav button.on{color:var(--red)}
@@ -220,6 +220,48 @@ nav button.on{color:var(--red)}
 .hfctl{display:flex;gap:14px;justify-content:center;align-items:center;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
 .hfctl button{width:64px;height:64px;border-radius:50%;background:var(--paper);border:1px solid var(--plaqb);font-size:22px}
 .hfctl .main{width:84px;height:84px;background:var(--red);color:#fff;border:0;font-size:30px}
+.eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut);text-transform:none}
+.todayline{margin:2px 0 0;font-size:22px}.todayline b{font:700 48px/1 "Gowun Batang",serif;margin-right:6px}
+.streak{background:var(--red);color:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.sheetwrap{background:var(--paper);border:1px solid var(--plaqb);border-radius:12px;padding:10px;margin-top:4px}
+.msheet{display:block;width:100%;height:auto}.msheet .sbg{fill:none}
+.msheet rect:not(.sbg){fill:var(--grid2)}.msheet .sl{fill:var(--red);opacity:.55}.msheet .sm{fill:var(--ink)}.msheet .sk{fill:var(--ok);opacity:.75}
+.lg{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.lg.sm{background:var(--ink)}.lg.sl{background:var(--red);opacity:.55}.lg.sk{background:var(--ok);opacity:.75}.lg.sn{background:var(--grid2)}
+.legend{margin-top:8px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:14px;background:var(--paper);border:1px solid var(--plaqb);text-align:left;box-shadow:0 4px 0 -1px var(--wood)}
+.act b{font-size:16px}.act span{font-size:12px;color:var(--mut)}
+#cheer.corner{align-items:flex-start;justify-content:flex-end;background:none;pointer-events:none}
+#cheer.low{align-items:stretch;justify-content:flex-end;background:none;pointer-events:none;padding-bottom:120px}
+.bub{display:flex;align-items:flex-end;gap:4px;margin:0 0 110px 10px;animation:slidein .45s cubic-bezier(.2,1.4,.4,1) both}
+.bub .mascot{width:74px;height:74px;margin:0}
+.bubtxt{background:var(--paper);border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:8px 12px;box-shadow:3px 3px 0 var(--ink);margin-bottom:46px;max-width:220px}
+.bubtxt b{display:block;font:400 20px "Black Han Sans",sans-serif}.bubtxt span{font-size:12px;color:var(--mut)}
+#cheer .ban{margin:0 22% 0 0;padding:10px 18px 10px 22px;border-radius:0 999px 999px 0;box-shadow:0 6px 0 rgba(0,0,0,.18);animation:slidein .45s cubic-bezier(.2,1.3,.4,1) both}
+#cheer .ban b{display:block;font:400 30px/1.1 "Black Han Sans",sans-serif}#cheer .ban span{font-size:13px;opacity:.9}
+.mascot.peek{position:absolute;right:12px;bottom:110px;width:96px;height:96px}
+@keyframes slidein{from{transform:translateX(-110%)}to{transform:none}}
+.stampbig{border:6px solid #c8241a;color:#c8241a;border-radius:50%;width:190px;height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 34px/1.1 "Black Han Sans",sans-serif;padding:18px;transform:rotate(var(--r));animation:slam .45s cubic-bezier(.3,1.5,.5,1) both;background:rgba(255,250,242,.9);box-shadow:inset 0 0 0 4px rgba(200,36,26,.25)}
+@keyframes slam{0%{transform:scale(3) rotate(var(--r));opacity:0}100%{transform:scale(1) rotate(var(--r));opacity:1}}
+.rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,215,90,.28) 0 10deg,transparent 10deg 20deg);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.duo{display:flex;gap:6px}.duo .mascot{width:90px;height:90px}
+.petal{position:absolute;top:-20px;width:10px;height:14px;border-radius:60% 0;animation:fall linear both;opacity:.9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.rays,.petal,.bub,.ban,.stampbig{animation:none}}
+.tlist{display:flex;flex-direction:column;gap:8px}
+.tscene{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--plaqb);text-align:left;box-shadow:0 3px 0 -1px var(--wood)}
+.tscene.done{opacity:.8}.tt{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;min-width:0}.tt b{font-size:17px}.tt span{font-size:12px;color:var(--mut)}
+.treg{box-shadow:none;font-size:12px;padding:3px 8px;border-radius:999px;white-space:nowrap}.treg.rb{background:#ffe1d6;color:#9a3a1f}.treg.rj{background:#dfe9f7;color:#244a7a}
+.tdur{font-size:12px;color:var(--mut);white-space:nowrap}
+#talk{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}#talk.open{display:flex}
+.tbody{flex:1;overflow:auto;padding:8px 18px 20px;max-width:620px;margin:0 auto;width:100%}
+.tl{padding:10px 12px;border-radius:12px;margin:6px 0;border:1px solid transparent;transition:background .2s}
+.tl.o{background:var(--paper);margin-right:36px}.tl.me{margin-left:36px;background:color-mix(in srgb,var(--red) 8%,var(--paper))}
+.tl.now{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 25%,transparent)}
+.tl.think .tcue::after{content:" · your turn — say it out loud";color:var(--red);font-weight:700}
+.tko{font-size:18px}.tl small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.dots{letter-spacing:4px;color:var(--mut);font-size:12px}
+.tcue{font-size:14px;color:var(--ink)}.tans{margin-top:6px;font-size:13px;color:var(--mut);text-decoration:underline dotted}.tans.on{text-decoration:none;color:var(--ink)}.tans.on .ko{font-size:18px;display:block}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;display:none;max-width:90vw}
 </style>
 </head>
@@ -229,6 +271,7 @@ nav button.on{color:var(--red)}
   <button data-tab="home" class="on"><b>오늘</b>Today</button>
   <button data-tab="words"><b>단어</b>Words</button>
   <button data-tab="read"><b>읽기</b>Read</button>
+  <button data-tab="talk"><b>말하기</b>Talk</button>
   <button data-tab="quiz"><b>퀴즈</b>Quiz</button>
   <button data-tab="settings"><b>설정</b>Settings</button>
 </div></nav>
@@ -262,7 +305,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 4 · audio fix';
+const APP_VERSION='Dec 4 · natural voice, Talk, new Today';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -273,7 +316,7 @@ function touch(doc){S.u[doc]=Date.now();dirty.add(doc);saveLocal();clearTimeout(
 function markItem(id){touch(shardOf(id))}
 function markSettings(){touch('settings')}
 function docBody(doc){
-  if(doc==='settings')return{u:S.u.settings||0,set:S.set,day:S.day,hist:S.hist,quiz:S.quiz.slice(-30),pri:S.pri,read:S.read,custom:S.custom};
+  if(doc==='settings')return{u:S.u.settings||0,set:S.set,day:S.day,hist:S.hist,quiz:S.quiz.slice(-30),pri:S.pri,read:S.read,custom:S.custom,talk:S.talk||{},ms:S.ms||{}};
   const m={};for(const id in S.items)if(shardOf(id)===doc)m[id]=S.items[id];return{u:S.u[doc]||0,m};
 }
 async function flush(){
@@ -294,7 +337,7 @@ async function pull(){
   for(const d of snap.docs){
     const b=d.data()||{};seen.add(d.id);const ru=b.u||0,lu=S.u[d.id]||0;
     if(ru>lu){
-      if(d.id==='settings'){if(b.set)S.set=Object.assign(S.set,b.set);if(b.day)S.day=b.day;if(b.hist)S.hist=b.hist;if(b.quiz)S.quiz=b.quiz;if(b.pri)S.pri=b.pri;if(b.read)S.read=b.read;if(b.custom){S.custom=b.custom;mergeCustom()}}
+      if(d.id==='settings'){if(b.set)S.set=Object.assign(S.set,b.set);if(b.day)S.day=b.day;if(b.hist)S.hist=b.hist;if(b.quiz)S.quiz=b.quiz;if(b.pri)S.pri=b.pri;if(b.read)S.read=b.read;if(b.custom){S.custom=b.custom;mergeCustom()}if(b.talk)S.talk=b.talk;if(b.ms)S.ms=b.ms}
       else if(/^s\d+$/.test(d.id)){for(const id in S.items)if(shardOf(id)===d.id)delete S.items[id];Object.assign(S.items,b.m||{})}
       S.u[d.id]=ru;
     }else if(lu>ru)dirty.add(d.id);
@@ -323,7 +366,7 @@ function practiceToday(id){rollDay();const it=S.items[id]??={};let msg;
   if(it.k)delete it.k;
   if(it.r){if(it.r[2]>today())it.r[2]=today();msg='Added to today’s reviews.'}
   else{S.day.add=[...(S.day.add||[]).filter(x=>x!==id),id];markSettings();msg='Added to today’s cards.'}
-  markItem(id);toast(msg);}
+  markItem(id);toast(msg);setTimeout(()=>cheer('practice'),100)}
 function buildOrder(){
   const by={};for(const c of CARDS)if(c.c!=='reading')(by[c.c]??=[]).push(c);
   const keys=S.set.focus.length?S.set.focus:Object.keys(by);
@@ -353,7 +396,18 @@ try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 let curU=null,spkBtn=null,spkWarned=false;
 function spkState(on){if(spkBtn)spkBtn.classList.toggle('talking',on);if(!on)spkBtn=null}
 function speakTTS(text){if(!tts)return false;spkState(true);tts.speak(text,{language:'ko',rate:S.set.rate}).catch(()=>{}).finally(()=>spkState(false));return true}
-function speak(text){
+const cyrb53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
+const AUD=new Audio();AUD.preload='auto';let audTok=0,seqTok=0,clipsOK=!IN_CLAUDE;
+const clipRate=()=>Math.max(.6,Math.min(1.4,(S.set.rate||.85)/.85));
+function stopAudio(){audTok++;seqTok++;try{AUD.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}}
+function playClip(text){return new Promise((res,rej)=>{if(!clipsOK)return rej();const tok=++audTok;let fin=false;
+  const end=ok=>{if(fin)return;fin=true;spkState(false);ok?res():rej()};
+  AUD.onplaying=()=>{if(tok===audTok)spkState(true)};AUD.onended=()=>tok===audTok&&end(true);AUD.onerror=()=>tok===audTok&&end(false);
+  AUD.onpause=()=>{if(tok===audTok&&!AUD.ended)end(true)};
+  AUD.src='audio/'+cyrb53(text)+'.m4a';AUD.playbackRate=clipRate();try{AUD.preservesPitch=true}catch(e){}
+  const p=AUD.play();if(p&&p.catch)p.catch(()=>tok===audTok&&end(false))})}
+function speak(text){try{talkPause()}catch(e){}playClip(text).catch(()=>speakDevice(text))}
+function speakDevice(text){
   const ss=('speechSynthesis'in window)?window.speechSynthesis:null;
   if(!ss){if(!speakTTS(text))toast('Audio isn’t supported in this view.');return}
   if(!koVoice)loadVoices();
@@ -387,39 +441,52 @@ function backHtml(c){return`<div class="word ko">${esc(c.ko)} ${say(c.ko)}</div>
 /* ---------- views ---------- */
 function setTab(t){if(t==='read'){story=null;book=null}document.body.dataset.tab=t;tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
-function render(){document.body.dataset.tab=tab;({home:renderHome,words:renderWords,read:renderRead,quiz:renderQuiz,settings:renderSettings})[tab]()}
+function render(){document.body.dataset.tab=tab;({home:renderHome,words:renderWords,read:renderRead,talk:renderTalk,quiz:renderQuiz,settings:renderSettings})[tab]()}
 
+function deckStats(){let k=0,m=0,l=0;const tot=CARDS.filter(c=>c.c!=='reading').length;
+  for(const card of CARDS){if(card.c==='reading')continue;const st=status(card.id)[0];if(st==='known')k++;else if(st==='mature')m++;else if(st==='learning')l++}
+  return{tot,k,m,l,n:tot-k-m-l}}
+function streakDays(){const t=today();let s=0;for(let d=t;;d--){if(S.hist[String(d)])s++;else if(d!==t)break;if(d<t-3650)break}return s}
+function sheetSvg(st){const cols=40,cell=10,rows=Math.ceil(st.tot/cols);let i=0,r='';
+  const put=(n,cls)=>{for(let x=0;x<n;x++,i++){r+=`<rect class="${cls}" x="${(i%cols)*cell+1}" y="${Math.floor(i/cols)*cell+1}" width="${cell-2}" height="${cell-2}" rx="1.5"/>`}};
+  put(st.m,'sm');put(st.l,'sl');put(st.k,'sk');put(st.n,'sn');
+  return`<svg class="msheet" viewBox="0 0 ${cols*cell} ${rows*cell}" role="img" aria-label="${st.m} solid, ${st.l} learning, ${st.k} known, ${st.n} new of ${st.tot}"><rect width="100%" height="100%" class="sbg"/>${r}</svg>`}
+const MS=[10,25,50,100,200,300,500,750,1000];
 function renderHome(){
-  const c=counts();const tot=CARDS.length;let k=0,m=0,l=0;
-  for(const card of CARDS){const st=status(card.id)[0];if(st==='known')k++;else if(st==='mature')m++;else if(st==='learning')l++}
-  const n=tot-k-m-l,pct=x=>(100*x/tot).toFixed(2)+'%';
-  const t=today(),fc=[];for(let i=0;i<7;i++)fc.push(0);
-  for(const id in S.items){const it=S.items[id];if(it.k||!BYID[id])continue;for(const dir of['r','p']){const x=it[dir];if(x){const o=Math.max(0,x[2]-t);if(o<7)fc[o]++}}}
-  const mx=Math.max(1,...fc),dn=['Today','Tmrw'];
-  let streak=0;for(let d=t;;d--){const key=String(d);if(S.hist[key])streak++;else if(d!==t)break;if(d<t-3650)break}
-  const total=c.due+c.n+c.p;const studied=S.hist[String(t)]||0;
+  const c=counts(),st=deckStats(),t=today();
+  let tmr=0;for(const id in S.items){const it=S.items[id];if(it.k||!BYID[id])continue;for(const dir of['r','p']){const x=it[dir];if(x&&x[2]===t+1)tmr++}}
+  const total=c.due+c.n+c.p,studied=S.hist[String(t)]||0,sk=streakDays(),hr=new Date().getHours();
+  const greet=hr<11?['좋은 아침이에요','Good morning']:hr<17?['좋은 오후예요','Good afternoon']:['좋은 저녁이에요','Good evening'];
+  const learned=st.l+st.m,nm=MS.find(x=>x>st.m);
   $('#view').innerHTML=`
-  <div class="row" style="gap:14px"><img class="seal" src="icon-192.png" alt=""><div><h1 class="ko">세종</h1><p class="sub">Everyday Korean for talking with family</p></div></div>
-  <div class="hero">
-    <div class="big"><div><b>${c.due}</b><span>reviews due</span></div><div><b>${c.n+c.p}</b><span>new today</span></div></div>
-    ${total?`<button class="btn red" id="go">${studied?'Keep going':'Start today’s cards'}</button>`:`<p style="margin:0 0 10px">All done for today. Want more?</p><div class="row"><button class="btn red" data-more="5">5 more new</button><button class="btn ghost" data-more="10">10 more</button></div>`}
-    <p class="small muted" style="margin:10px 0 0">${studied?`${studied} cards studied today · `:''}${streak?`${streak}-day streak`:'Start a streak today'}${c.p?` · ${c.p} new Korean-recall cards`:''}</p>
+  <div class="row" style="gap:14px;align-items:center"><img class="seal" src="icon-192.png" alt=""><div style="flex:1"><h1 class="ko" style="margin:0">${greet[0]}</h1><p class="sub">${greet[1]}</p></div>${sk?`<span class="streak ko">${sk}일 연속</span>`:''}</div>
+  <div class="hero today">
+    ${total?`<p class="eyebrow">Today</p><p class="todayline"><b>${total}</b> card${total>1?'s':''} waiting</p>
+      <p class="small muted" style="margin:2px 0 16px">${[c.due?`${c.due} review${c.due>1?'s':''}`:'',c.n?`${c.n} new word${c.n>1?'s':''}`:'',c.p?`${c.p} to say in Korean`:''].filter(Boolean).join(' · ')}</p>
+      <button class="btn red" id="go">${studied?'Keep going':'Start'}</button>`
+    :`<p class="eyebrow">Today</p><p class="todayline ko">다 했어요!</p><p class="small muted" style="margin:2px 0 14px">You’re done for today${studied?` — ${studied} cards studied`:''}. Want more?</p>
+      <div class="row"><button class="btn red" data-more="5">5 new words</button><button class="btn ghost" data-more="10">10 more</button></div>`}
+    <p class="small muted" style="margin:14px 0 0">${tmr?`Tomorrow: about ${tmr} review${tmr>1?'s':''}. `:''}Reviews are words coming back just before you’d forget them — each time you get one right, it waits longer.</p>
   </div>
-  <h2>Your deck · ${tot} cards</h2>
-  <div class="bar"><i style="width:${pct(m)};background:var(--blue)"></i><i style="width:${pct(l)};background:var(--red)"></i><i style="width:${pct(k)};background:var(--ok)"></i></div>
-  <div class="legend"><span><i style="background:var(--blue)"></i>Solid ${m}</span><span><i style="background:var(--red)"></i>Learning ${l}</span><span><i style="background:var(--ok)"></i>Already known ${k}</span><span><i style="background:var(--line)"></i>New ${n}</span></div>
-  <h2>Coming up</h2>
-  <div class="week">${fc.map((v,i)=>`<div><em>${v||''}</em><s style="height:${Math.max(3,70*v/mx)}%"></s>${i<2?dn[i]:new Date(Date.now()+i*DAY).toLocaleDateString('en-US',{weekday:'short'})}</div>`).join('')}</div>
-  <div class="tile"><b>Hands-free listening</b><p class="small muted" style="margin:4px 0 10px">For walks and commutes: hear each word, its meaning and an example, one after another.</p><button class="btn ghost" id="toHF">Start listening</button></div>
-  <div class="tile"><b>Quiz yourself</b><p class="small muted" style="margin:4px 0 10px">A mix of question types from the words and stories you’ve studied.</p><button class="btn ghost" id="toQuiz">Open quiz</button></div>
-  <p class="small muted" style="margin-top:18px">${db?(synced?'Progress syncs to your Claude account.':'Syncing…'):IN_CLAUDE?'Progress is saved on this device.':'Offline app · progress is saved on this phone. Use Settings to move it to or from the Claude version.'}</p>`;
-  if($('#go'))$('#go').onclick=startStudy;document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>learnMore(+b.dataset.more));$('#toQuiz').onclick=()=>setTab('quiz');$('#toHF').onclick=openHF;
+  <h2 style="display:flex;justify-content:space-between;align-items:baseline"><span>Your 원고지</span><span class="small muted" style="font-weight:400">${learned} of ${st.tot} words started</span></h2>
+  <div class="sheetwrap">${sheetSvg(st)}</div>
+  <div class="legend"><span><i class="lg sm"></i>Solid ${st.m}</span><span><i class="lg sl"></i>Learning ${st.l}</span><span><i class="lg sk"></i>Already knew ${st.k}</span><span><i class="lg sn"></i>Not yet ${st.n}</span></div>
+  ${nm?`<p class="small muted" style="margin:6px 0 0">Each square is one card. Next milestone: <b>${nm} solid words</b> (${nm-st.m} to go).</p>`:''}
+  <div class="acts">
+    <button class="act" id="toTalk"><b>Talk</b><span>Audio conversations</span></button>
+    <button class="act" id="toQuiz"><b>Quiz</b><span>Mixed questions</span></button>
+    <button class="act" id="toRead"><b>Read</b><span>Stories</span></button>
+  </div>
+  <p class="small muted" style="margin-top:16px;text-align:center">${db?(synced?'Synced to your Claude account':'Syncing…'):IN_CLAUDE?'Saved on this device':'Offline app · saved on this phone'}</p>`;
+  if($('#go'))$('#go').onclick=startStudy;document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>learnMore(+b.dataset.more));
+  $('#toQuiz').onclick=()=>setTab('quiz');$('#toTalk').onclick=()=>setTab('talk');$('#toRead').onclick=()=>setTab('read');
 }
 
 /* ---------- hands-free ---------- */
 let hf=null,enVoice=null;
 function pickEn(){try{const vs=speechSynthesis.getVoices();enVoice=vs.find(v=>/^en(-|_)US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
-function sayP(text,lang){return new Promise(res=>{
+function sayP(text,lang){if(lang!=='en'&&clipsOK)return playClip(text).catch(()=>sayP0(text,lang));return sayP0(text,lang)}
+function sayP0(text,lang){return new Promise(res=>{
   const done=()=>res();
   try{if('speechSynthesis'in window&&(lang==='en'||koVoice||!tts)){const u=new SpeechSynthesisUtterance(text);u.lang=lang==='en'?'en-US':'ko-KR';if(lang==='en'){pickEn();if(enVoice)u.voice=enVoice;u.rate=1}else{if(koVoice)u.voice=koVoice;u.rate=S.set.rate}
     u.onend=done;u.onerror=done;speechSynthesis.speak(u);setTimeout(done,Math.max(4000,text.length*260));return}}catch(e){}
@@ -432,7 +499,7 @@ function hfList(src){const t=today();let ids=[];
   return[...new Set(ids)]}
 function openHF(){hf={src:'recent',ex:true,i:0,playing:false,step:0,list:[],tok:0};hf.list=hfList(hf.src);
   let el=$('#hf');if(!el){el=document.createElement('section');el.id='hf';document.body.appendChild(el)}el.classList.add('open');renderHF()}
-function closeHF(){if(hf)hf.tok++;try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}try{hf.lock&&hf.lock.release()}catch(e){}hf=null;$('#hf').classList.remove('open')}
+function closeHF(){if(hf)hf.tok++;stopAudio();try{hf.lock&&hf.lock.release()}catch(e){}hf=null;$('#hf').classList.remove('open')}
 function renderHF(){
   const el=$('#hf');const c=hf.list.length?BYID[hf.list[hf.i]]:null;
   el.innerHTML=`<div class="stop"><button class="x" id="hfx" aria-label="Close">×</button><div class="prog"><i style="width:${hf.list.length?100*hf.i/hf.list.length:0}%"></i></div><span class="small muted">${hf.list.length?hf.i+1:0} / ${hf.list.length}</span></div>
@@ -447,11 +514,11 @@ function renderHF(){
   $('#hfx').onclick=closeHF;
   el.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{hf.src=b.dataset.src;hf.list=hfList(hf.src);hf.i=0;hf.step=0;restartHF()});
   $('#hfex').onclick=()=>{hf.ex=!hf.ex;renderHF()};
-  $('#hfpl').onclick=()=>{hf.playing=!hf.playing;if(hf.playing){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>hf&&(hf.lock=l)).catch(()=>{})}catch(e){}runHF()}else{hf.tok++;try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}renderHF()}};
+  $('#hfpl').onclick=()=>{hf.playing=!hf.playing;if(hf.playing){try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>hf&&(hf.lock=l)).catch(()=>{})}catch(e){}runHF()}else{hf.tok++;stopAudio();renderHF()}};
   $('#hfn').onclick=()=>{hf.i=Math.min(hf.list.length-1,hf.i+1);hf.step=0;restartHF()};
   $('#hfp').onclick=()=>{hf.i=Math.max(0,hf.i-1);hf.step=0;restartHF()};
 }
-function restartHF(){hf.tok++;try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}if(hf.playing)runHF();else renderHF()}
+function restartHF(){hf.tok++;stopAudio();if(hf.playing)runHF();else renderHF()}
 async function runHF(){const tok=++hf.tok;const ok=()=>hf&&hf.tok===tok&&hf.playing;
   while(ok()&&hf.i<hf.list.length){const c=BYID[hf.list[hf.i]];if(!c){hf.i++;continue}
     hf.step=1;renderHF();await sayP(c.ko,'ko');if(!ok())return;await wait(1400);if(!ok())return;
@@ -459,36 +526,122 @@ async function runHF(){const tok=++hf.tok;const ok=()=>hf&&hf.tok===tok&&hf.play
     await sayP(c.ko,'ko');if(!ok())return;await wait(800);if(!ok())return;
     if(hf.ex&&c.b){hf.step=3;renderHF();await sayP(c.b,'ko');if(!ok())return;await wait(600);if(!ok())return;hf.step=4;renderHF();await sayP(c.be,'en');if(!ok())return}
     await wait(1500);if(!ok())return;hf.i++;hf.step=0}
-  if(ok()){hf.playing=false;hf.i=Math.max(0,hf.list.length-1);renderHF();cheer('done',['다 들었다!','You listened to them all!'])}}
+  if(ok()){hf.playing=false;hf.i=Math.max(0,hf.list.length-1);renderHF();cheer('listen')}}
+
+function audioUrls(){const T=new Set();for(const c of CARDS){if(c.id.startsWith('c:'))continue;for(const k of['ko','b','j'])if(c[k])T.add(c[k])}for(const s of STORIES||[])for(const x of s.s)T.add(x.ko);
+  return[...[...T].map(t=>'audio/'+cyrb53(t)+'.m4a'),...(TALK||[]).map(x=>'talk/'+x.id+'.m4a')]}
+async function downloadAudio(){const b=$('#dla'),st=$('#dlst');if(!('caches'in window)){toast('This browser can’t save audio offline.');return}
+  await loadTalk();const urls=audioUrls();let done=0,fail=0;b.disabled=true;const c=await caches.open('sejong-audio-v1');
+  const one=async u=>{const key=new URL(u,location.href).href;try{if(!(await c.match(key))){const r=await fetch(key);if(r.ok)await c.put(key,r);else fail++}}catch(e){fail++}done++;if(st&&done%25===0)st.textContent=`Downloading… ${Math.round(100*done/urls.length)}%`};
+  const q=[...urls];await Promise.all(Array.from({length:6},async()=>{while(q.length)await one(q.shift())}));
+  b.disabled=false;S.set.audioDl=Date.now();markSettings();if(st)st.textContent=fail?`Done, but ${fail} clips didn’t download. Try again on Wi-Fi.`:'Downloaded. Everything plays offline now.';}
+
+/* ---------- talk ---------- */
+let TALK=null,tk=null;const TA=new Audio();TA.preload='auto';
+function loadTalk(){if(TALK)return Promise.resolve(TALK);return fetch('talk.json').then(r=>r.json()).then(x=>TALK=x).catch(()=>TALK=[])}
+const fmtT=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function renderTalk(){
+  if(!TALK){$('#view').innerHTML='<p class="muted">Loading…</p>';loadTalk().then(()=>tab==='talk'&&renderTalk());return}
+  S.talk=S.talk||{};const lv={1:'Level 1 · Short and everyday',2:'Level 2 · A bit longer',3:'Level 3 · Real-life back-and-forth'};
+  $('#view').innerHTML=`<h1 class="ko" style="margin-bottom:2px">말하기</h1><p class="sub" style="margin-top:0">Put your headphones in. Each scene plays like a phone call: they talk, you hear a short English hint, and then it’s your turn to answer out loud. After a pause you’ll hear one natural way to say it. Say whatever comes to mind — it doesn’t need to match.</p>
+  ${!TALK.length?`<p class="muted">${IN_CLAUDE?'Talk scenes play in the Home Screen app (they need the audio files).':'Couldn’t load the scenes. Check your connection once, then they’ll work offline.'}</p>`:''}
+  ${[1,2,3].map(L=>{const xs=TALK.filter(x=>x.lv===L);if(!xs.length)return'';return`<h2>${lv[L]}</h2><div class="tlist">${xs.map(x=>`<button class="tscene ${S.talk[x.id]?'done':''}" data-ts="${x.id}">
+     <span class="treg ${x.reg==='반말'?'rb':'rj'} ko">${x.reg}</span><span class="tt"><b class="ko">${esc(x.t)}</b><span>${esc(x.te)} · ${esc(x.who)}</span></span><span class="tdur">${S.talk[x.id]?'✓ ':''}${Math.round(x.dur/60)} min</span></button>`).join('')}</div>`}).join('')}
+  <h2>Word listening</h2><button class="act" id="toHF" style="width:100%;flex-direction:row;justify-content:space-between;align-items:center"><span style="display:flex;flex-direction:column;gap:2px;text-align:left"><b style="font-size:16px;color:var(--ink)">Review words by ear</b><span>Korean → English → example sentence, for words you’ve studied</span></span><span style="font-size:20px">▶</span></button>`;
+  document.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>openTalk(b.dataset.ts));$('#toHF').onclick=openHF;
+}
+function openTalk(id){const sc=TALK.find(x=>x.id===id);if(!sc)return;stopAudio();tk={sc,show:false,rev:{},cur:-2};
+  let el=$('#talk');if(!el){el=document.createElement('section');el.id='talk';document.body.appendChild(el)}
+  el.classList.add('open');TA.src='talk/'+id+'.m4a';TA.playbackRate=clipRate();try{TA.preservesPitch=true}catch(e){}
+  TA.ontimeupdate=talkTick;TA.onplay=TA.onpause=()=>talkBtn();TA.onended=()=>{S.talk=S.talk||{};const first=!S.talk[id];S.talk[id]=Date.now();markSettings();talkBtn();if(first)cheer('talk');else cheer('done',['끝까지 해냈다!','Finished the scene!'])};
+  try{if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:sc.t+' · '+sc.te,artist:'세종 Talk',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+    navigator.mediaSession.setActionHandler('seekbackward',()=>talkSeek(-10));navigator.mediaSession.setActionHandler('seekforward',()=>talkSeek(10))}}catch(e){}
+  renderTalkP()}
+function talkSeek(d){TA.currentTime=Math.max(0,Math.min(TA.duration||1e9,TA.currentTime+d));talkTick()}
+function talkPause(){if(tk&&!TA.paused)TA.pause()}
+function closeTalk(){TA.pause();tk=null;$('#talk').classList.remove('open');if(tab==='talk')renderTalk()}
+function talkBtn(){const b=$('#tpl');if(b){b.textContent=TA.paused?'▶':'❚❚';b.setAttribute('aria-label',TA.paused?'Play':'Pause')}}
+function renderTalkP(){const {sc}=tk,el=$('#talk');
+  el.innerHTML=`<div class="stop"><button class="x" id="tx" aria-label="Close">×</button><div class="prog"><i id="tprog"></i></div><span class="small muted" id="ttime">0:00 / ${fmtT(sc.dur)}</span></div>
+  <div class="tbody" id="tbody"><p class="eyebrow">${esc(sc.who)} · <span class="ko">${sc.reg}</span></p><h1 class="ko" style="margin:2px 0 4px">${esc(sc.t)}</h1><p class="small muted" style="margin:0 0 14px">${esc(sc.setup)}</p>
+   <div class="chips" style="margin-bottom:10px"><button class="chip ${tk.show?'on':''}" id="tshow">Show their Korean</button></div>
+   ${sc.lines.map((ln,i)=>ln[0]==='me'?`<div class="tl me" data-i="${i}"><div class="tcue">Your turn: ${esc(ln[1])}</div><div class="tans ${tk.rev[i]?'on':''}" data-rev="${i}">${tk.rev[i]?`<span class="ko">${esc(ln[2])}</span><small>${esc(ln[3])}</small>`:'Tap to see one way to say it'}</div></div>`
+     :`<div class="tl o" data-i="${i}"><div class="tko ko">${tk.show?esc(ln[1]):'<span class="dots">● ● ●</span>'}</div><small>${tk.show?esc(ln[2]):''}</small></div>`).join('')}
+   <p class="small muted" style="margin:18px 0 0">You can lock your phone — it keeps playing. Tap any line to jump to it.</p></div>
+  <div class="hfctl"><button id="tb" aria-label="Back 10 seconds">↺10</button><button class="main" id="tpl" aria-label="Play">▶</button><button id="tf" aria-label="Forward 10 seconds">10↻</button></div>`;
+  $('#tx').onclick=closeTalk;$('#tpl').onclick=()=>{if(TA.paused){stopAudio();TA.playbackRate=clipRate();TA.play().catch(()=>toast('Couldn’t play. Check your connection the first time.'))}else TA.pause()};
+  $('#tb').onclick=()=>talkSeek(-10);$('#tf').onclick=()=>talkSeek(10);
+  $('#tshow').onclick=()=>{tk.show=!tk.show;const t=TA.currentTime;renderTalkP();talkTick(true)};
+  el.querySelectorAll('[data-rev]').forEach(b=>b.onclick=e=>{e.stopPropagation();tk.rev[b.dataset.rev]=1;renderTalkP();talkTick(true)});
+  el.querySelectorAll('.tl').forEach(d=>d.onclick=()=>{const i=+d.dataset.i,sg=sc.seg.find(s=>s[3]===i);if(sg){TA.currentTime=sg[0];if(TA.paused){stopAudio();TA.play().catch(()=>{})}talkTick(true)}});
+  talkBtn();talkTick(true)}
+function talkTick(force){if(!tk)return;const t=TA.currentTime,sc=tk.sc;let cur=-1,kind='';for(const s of sc.seg){if(t>=s[0]-.05){cur=s[3];kind=s[2]}else break}
+  const p=$('#tprog');if(p)p.style.width=(100*t/sc.dur)+'%';const tt=$('#ttime');if(tt)tt.textContent=`${fmtT(t)} / ${fmtT(sc.dur)}`;
+  if(kind==='ans'||kind==='rep'){if(!tk.rev[cur]){tk.rev[cur]=1;const a=document.querySelector(`[data-rev="${cur}"]`);const ln=sc.lines[cur];if(a){a.classList.add('on');a.innerHTML=`<span class="ko">${esc(ln[2])}</span><small>${esc(ln[3])}</small>`}}}
+  const key=cur+kind;if(key===tk.cur&&force!==true)return;tk.cur=key;
+  document.querySelectorAll('#talk .tl').forEach(d=>{const on=+d.dataset.i===cur;d.classList.toggle('now',on);d.classList.toggle('think',on&&kind==='think')});
+  const n=document.querySelector('#talk .tl.now');if(n&&!TA.paused)n.scrollIntoView({block:'center',behavior:'smooth'})}
 
 /* ---------- celebrations ---------- */
 const CHEERS={
- streak:[['대박!','Awesome!'],['폼 미쳤다','Your form is on fire'],['오늘 좀 치는데?','You’re on a roll today'],['찢었다!','You crushed it'],['실화냐?','Is this for real?'],['레전드 각','Legend status'],['감 잡았다!','You’ve got the hang of it'],['클라스 보소','Look at that class']],
- done:[['오늘 할 일 끝!','Today’s work: done!'],['퇴근각!','Time to clock out!'],['갓생 인정','Certified good life'],['수고했어요~','Good work~'],['오늘도 해냈다!','Did it again today!']],
- solid:[['졸업 축하해!','This card graduated to Solid'],['완전 내 거','Totally mine now']],
- known:[['이미 알지롱~','Already knew it~'],['패스!','Pass!']],
- quizgreat:[['천재 등장','A genius appears'],['한국 사람 다 됐네','Practically Korean now'],['박수 짝짝짝','Clap clap clap']],
- quizperfect:[['만점 실화?','A perfect score, for real?']],
- quizok:[['나쁘지 않은데?','Not bad at all'],['점점 늘고 있어!','Getting better and better']],
- read:[['완독!','Finished reading!'],['책벌레 인정','Certified bookworm']]};
-const CAPC=[['#ffe14d','#c8241a'],['#ff9bbd','#4a1f6b'],['#8fe7ff','#173d73'],['#c4f56f','#1f5520'],['#fff','#e0442f']];
+ streak:[['대박!','Awesome!'],['폼 미쳤다','Your form is on fire'],['오늘 좀 치는데?','You’re on a roll today'],['찢었다!','You crushed it'],['실화냐?','Is this for real?'],['레전드 각','Legend status'],['감 잡았다!','You’ve got the hang of it'],['클라스 보소','Look at that class'],['무쌍 찍는 중','Flawless run going'],['브레이크 고장 났다','The brakes are broken!'],['이 구역 에이스','Ace of the neighborhood'],['천재 아님?','Are you a genius?'],['정답 행진','A parade of right answers']],
+ solid:[['졸업 축하해!','This card graduated to Solid'],['완전 내 거','Totally mine now'],['이제 안 까먹지','Won’t forget this one now'],['머리에 저장 완료','Saved to brain'],['장기기억 입성','Entered long-term memory']],
+ known:[['이미 알지롱~','Already knew it~'],['패스!','Pass!'],['이 정도는 기본이지','This much is basic'],['껌이지~','Piece of cake~']],
+ knownRun:[['이 정도면 원어민?','Basically a native speaker?'],['너무 쉬운데?','Too easy, huh?']],
+ done:[['오늘 할 일 끝!','Today’s work: done!'],['퇴근각!','Time to clock out!'],['갓생 인정','Certified good life'],['수고했어요~','Good work~'],['오늘도 해냈다!','Did it again today!'],['미션 클리어','Mission clear'],['하루 숙제 완료','Daily homework: done'],['치킨 각?','Chicken to celebrate?'],['내일 또 만나요~','See you tomorrow~']],
+ first:[['출석 체크!','Attendance checked!'],['오늘도 왔구나','You came again today'],['공부 시작!','Study time!'],['가보자고!','Let’s gooo!']],
+ comeback:[['돌아왔구나!','You’re back!'],['보고 싶었어~','Missed you~'],['다시 시작이 반이다','Starting again is half the battle']],
+ night:[['야행성 공부러','Night-owl studier'],['자기 전에 한 장 더','One more card before bed']],
+ morning:[['아침형 인간 등장','A morning person appears'],['부지런하다!','So diligent!']],
+ practice:[['찜!','Saved for today!'],['오늘 리스트에 쏙!','Popped into today’s list'],['이 단어 내 거','This word is mine']],
+ collect:[['단어 수집 완료!','Word collected!'],['득템!','Loot acquired!']],
+ read:[['완독!','Finished reading!'],['책벌레 인정','Certified bookworm'],['다음 화 궁금해…','Can’t wait for the next one…'],['정주행 중','Binge-reading']],
+ quizperfect:[['만점 실화?','A perfect score, for real?'],['백 점 만점에 백 점!','100 out of 100!'],['퍼펙트!','Perfect!']],
+ quizgreat:[['천재 등장','A genius appears'],['한국 사람 다 됐네','Practically Korean now'],['박수 짝짝짝','Clap clap clap'],['교수님 모셔라','Someone call this professor']],
+ quizok:[['나쁘지 않은데?','Not bad at all'],['점점 늘고 있어!','Getting better and better'],['이 정도면 합격!','That’s a pass!']],
+ quizlow:[['괜찮아, 괜찮아','It’s okay, it’s okay'],['실수는 성장의 기회!','Mistakes help you grow'],['다음엔 더 잘할 거야','You’ll do better next time']],
+ combo:[['삼연속!','Three in a row!'],['콤보!','Combo!'],['연속 정답!','Back-to-back!']],
+ talk:[['대화 성공!','Conversation complete!'],['말문이 트였다!','The words are flowing!'],['수다왕 등극','Crowned chatterbox'],['티키타카 완벽','Perfect back-and-forth']],
+ listen:[['다 들었다!','You listened to them all!'],['귀가 트인다!','Your ears are opening up!']]};
+const TIER={first:'s',known:'s',practice:'s',collect:'s',combo:'s',night:'s',morning:'s',streak:'m',solid:'m',read:'m',quizok:'m',quizlow:'m',knownRun:'m',done:'b',milestone:'b',quizgreat:'b',quizperfect:'b',listen:'b',comeback:'b',talk:'b'};
+const STYLES={s:['bubble','banner'],m:['pop','banner','pop'],b:['stamp','burst','pop']};
+const CAPC=[['#ffe14d','#c8241a'],['#ff9bbd','#4a1f6b'],['#8fe7ff','#173d73'],['#c4f56f','#1f5520'],['#fff','#e0442f'],['#ffb347','#5a2a0c']];
+const BANC=[['#ff5c8a','#fff'],['#ffd23f','#3a2412'],['#3a86ff','#fff'],['#2ec4b6','#fff']];
+const ARMS=(c)=>`<path d="M22 70l-12-16M98 70l12-16" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`;
+const FACE=(y,ink='#3a2412',blush='#ff7a8a')=>`<ellipse cx="44" cy="${y+10}" rx="7" ry="4" fill="${blush}" opacity=".6"/><ellipse cx="76" cy="${y+10}" rx="7" ry="4" fill="${blush}" opacity=".6"/><path d="M45 ${y}q4-6 8 0M67 ${y}q4-6 8 0" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M53 ${y+12}q7 8 14 0" fill="${ink}"/>`;
 const MASCOT={
- 귤이:`<svg class="mascot" viewBox="0 0 120 120"><path d="M60 22c4-10 14-14 22-12-3 8-11 13-22 12z" fill="#4c9a3c"/><path d="M58 24c0-5 1-9 4-12" stroke="#6b4a24" stroke-width="3" fill="none"/><circle cx="60" cy="68" r="40" fill="#ff9a1f"/><circle cx="60" cy="68" r="40" fill="url(#gl)"/><defs><radialGradient id="gl" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient></defs><ellipse cx="44" cy="74" rx="7" ry="4" fill="#ff6b6b" opacity=".6"/><ellipse cx="76" cy="74" rx="7" ry="4" fill="#ff6b6b" opacity=".6"/><path d="M45 62q4-6 8 0M67 62q4-6 8 0" stroke="#3a2412" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M52 78q8 9 16 0" fill="#7a2a12"/><path d="M22 58l-12-16M98 58l12-16" stroke="#ff9a1f" stroke-width="8" stroke-linecap="round"/></svg>`,
- 떡이:`<svg class="mascot" viewBox="0 0 120 120"><path d="M18 86c0-30 18-52 42-52s42 22 42 52c0 12-18 16-42 16s-42-4-42-16z" fill="#fffaf2" stroke="#e9d8c4" stroke-width="3"/><ellipse cx="42" cy="78" rx="7" ry="4" fill="#ff9fb4"/><ellipse cx="78" cy="78" rx="7" ry="4" fill="#ff9fb4"/><circle cx="47" cy="68" r="4" fill="#3a2412"/><circle cx="73" cy="68" r="4" fill="#3a2412"/><path d="M54 78q6 6 12 0" stroke="#3a2412" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 72l-10-14M100 72l10-14" stroke="#e9d8c4" stroke-width="9" stroke-linecap="round"/><path d="M52 40q8-8 16 0" stroke="#8fcf8a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
- 구름이:`<svg class="mascot" viewBox="0 0 120 120"><circle cx="86" cy="30" r="14" fill="#ffd34d"/><path d="M28 92a20 20 0 0 1 2-40 26 26 0 0 1 50-6 20 20 0 0 1 14 46z" fill="#fff" stroke="#c9d8e8" stroke-width="3"/><circle cx="50" cy="68" r="4" fill="#2b3a55"/><circle cx="72" cy="68" r="4" fill="#2b3a55"/><ellipse cx="42" cy="77" rx="6" ry="3.5" fill="#ffb3c4"/><ellipse cx="80" cy="77" rx="6" ry="3.5" fill="#ffb3c4"/><path d="M55 76q6 7 12 0" stroke="#2b3a55" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`};
+ 귤이:`<svg class="mascot" viewBox="0 0 120 120"><path d="M60 22c4-10 14-14 22-12-3 8-11 13-22 12z" fill="#4c9a3c"/><circle cx="60" cy="68" r="40" fill="#ff9a1f"/>${FACE(62)}${ARMS('#ff9a1f')}</svg>`,
+ 떡이:`<svg class="mascot" viewBox="0 0 120 120"><path d="M18 86c0-30 18-52 42-52s42 22 42 52c0 12-18 16-42 16s-42-4-42-16z" fill="#fffaf2" stroke="#e9d8c4" stroke-width="3"/>${FACE(66,'#3a2412','#ff9fb4')}${ARMS('#e9d8c4')}<path d="M52 40q8-8 16 0" stroke="#8fcf8a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+ 구름이:`<svg class="mascot" viewBox="0 0 120 120"><circle cx="88" cy="28" r="14" fill="#ffd34d"/><path d="M28 92a20 20 0 0 1 2-40 26 26 0 0 1 50-6 20 20 0 0 1 14 46z" fill="#fff" stroke="#c9d8e8" stroke-width="3"/>${FACE(66,'#2b3a55','#ffb3c4')}</svg>`,
+ 만두:`<svg class="mascot" viewBox="0 0 120 120"><path d="M14 84c6-30 26-46 46-46s40 16 46 46c-14 10-78 10-92 0z" fill="#fff6e6" stroke="#e8cfa6" stroke-width="3"/><path d="M40 44q4 8 0 14M52 40q3 8 0 14M64 40q-3 8 0 14M76 44q-4 8 0 14" stroke="#e8cfa6" stroke-width="3" fill="none"/>${FACE(68)}</svg>`,
+ 콩이:`<svg class="mascot" viewBox="0 0 120 120"><ellipse cx="60" cy="70" rx="38" ry="34" fill="#e7b77a"/><ellipse cx="26" cy="54" rx="12" ry="22" fill="#a86b35" transform="rotate(20 26 54)"/><ellipse cx="94" cy="54" rx="12" ry="22" fill="#a86b35" transform="rotate(-20 94 54)"/><ellipse cx="60" cy="82" rx="16" ry="11" fill="#f6dcb6"/><circle cx="60" cy="76" r="5" fill="#3a2412"/><circle cx="46" cy="62" r="4" fill="#3a2412"/><circle cx="74" cy="62" r="4" fill="#3a2412"/><path d="M54 86q6 6 12 0" stroke="#3a2412" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 92q0 10 6 10" stroke="#ff7a8a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+ 김밥이:`<svg class="mascot" viewBox="0 0 120 120"><circle cx="60" cy="66" r="40" fill="#1f2a1c"/><circle cx="60" cy="66" r="32" fill="#fffdf6"/><rect x="50" y="78" width="9" height="9" fill="#ff9a1f"/><rect x="62" y="78" width="9" height="9" fill="#6fbf4a"/><rect x="56" y="88" width="9" height="6" fill="#ffd84d"/>${FACE(58)}</svg>`,
+ 해님:`<svg class="mascot" viewBox="0 0 120 120"><g stroke="#ffb020" stroke-width="6" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="60" y1="10" x2="60" y2="20" transform="rotate(${a} 60 64)"/>`).join('')}</g><circle cx="60" cy="64" r="34" fill="#ffd34d"/>${FACE(58,'#7a3b0a','#ff8a5c')}</svg>`};
+const SFX=['짝짝짝','두둥!','와아~','오오!','쾅!','뿅!','띠용','후훗'];
 let actx=null;
 function chime(){if(!S.set.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[[1318.5,0],[1760,.11],[2093,.22]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.5);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.55)})}catch(e){}}
-let cheerT=0;
+let cheerT=0,cheerLvl=0;
+const pickr=a=>a[Math.floor(Math.random()*a.length)];
 function cheer(kind,custom){
-  if(S.set.cheers===false)return;const pool=CHEERS[kind]||CHEERS.streak;const [ko,en]=custom||pool[Math.floor(Math.random()*pool.length)];
-  const [cf,cs]=CAPC[Math.floor(Math.random()*CAPC.length)],r=(Math.random()*10-5).toFixed(1),names=Object.keys(MASCOT),m=names[Math.floor(Math.random()*names.length)];
-  let el=$('#cheer');if(!el){el=document.createElement('div');el.id='cheer';document.body.appendChild(el);el.onclick=()=>el.classList.remove('on')}
-  const sp=['★','♥','✦','짝','✿'].map((s,i)=>`<span class="spark" style="--dx:${(i-2)*55}px;--dy:${-60-Math.random()*60}px;animation-delay:${.1+i*.06}s">${s}</span>`).join('');
-  el.style.setProperty('--cf',cf);el.style.setProperty('--cs',cs);
-  el.innerHTML=`<div style="position:relative;display:flex;flex-direction:column;align-items:center">${sp}<div class="cap" style="--r:${r}deg">${esc(ko)}</div><div class="capen">${esc(en)}</div>${MASCOT[m]}</div>`;
-  el.classList.add('on');chime();clearTimeout(cheerT);cheerT=setTimeout(()=>el.classList.remove('on'),kind==='done'||kind==='quizperfect'?2600:1800);
+  if(S.set.cheers===false)return;const tier=TIER[kind]||'m',lvl={s:1,m:2,b:3}[tier];
+  const el0=$('#cheer');if(el0&&el0.classList.contains('on')&&lvl<cheerLvl)return;cheerLvl=lvl;
+  const [ko,en]=custom||pickr(CHEERS[kind]||CHEERS.streak),style=pickr(STYLES[tier]),[cf,cs]=pickr(CAPC),m=pickr(Object.keys(MASCOT)),r=(Math.random()*10-5).toFixed(1);
+  let el=$('#cheer');if(!el){el=document.createElement('div');el.id='cheer';document.body.appendChild(el);el.onclick=()=>{el.classList.remove('on');cheerLvl=0}}
+  el.className='';el.style.setProperty('--cf',cf);el.style.setProperty('--cs',cs);
+  const sp=(n)=>Array.from({length:n},(_,i)=>`<span class="spark" style="--dx:${(i-(n-1)/2)*50}px;--dy:${-50-Math.random()*70}px;animation-delay:${.1+i*.05}s">${i%2?pickr(['★','♥','✦','✿']):pickr(SFX)}</span>`).join('');
+  let html='';
+  if(style==='bubble'){el.classList.add('corner');html=`<div class="bub">${MASCOT[m]}<div class="bubtxt"><b class="ko">${esc(ko)}</b><span>${esc(en)}</span></div></div>`}
+  else if(style==='banner'){const [bb,bt]=pickr(BANC);el.classList.add('low');html=`<div class="ban" style="background:${bb};color:${bt}"><b class="ko">${esc(ko)}</b><span>${esc(en)}</span></div>${MASCOT[m].replace('class="mascot"','class="mascot peek"')}`}
+  else if(style==='stamp'){html=`<div class="stampbig ko" style="--r:${-8-Math.random()*8}deg"><span>${esc(ko)}</span></div><div class="capen">${esc(en)}</div>${MASCOT[m]}`}
+  else if(style==='burst'){html=`<div class="rays"></div>${petals(26)}<div style="position:relative;display:flex;flex-direction:column;align-items:center">${sp(5)}<div class="cap" style="--r:${r}deg">${esc(ko)}</div><div class="capen">${esc(en)}</div><div class="duo">${MASCOT[m]}${MASCOT[pickr(Object.keys(MASCOT).filter(x=>x!==m))]}</div></div>`}
+  else html=`<div style="position:relative;display:flex;flex-direction:column;align-items:center">${sp(5)}<div class="cap" style="--r:${r}deg">${esc(ko)}</div><div class="capen">${esc(en)}</div>${MASCOT[m]}</div>`;
+  el.innerHTML=html;el.classList.add('on');if(tier!=='s'||Math.random()<.3)chime();
+  clearTimeout(cheerT);cheerT=setTimeout(()=>{el.classList.remove('on');cheerLvl=0},tier==='b'?2800:tier==='m'?1900:1500);
 }
-
+function petals(n){return Array.from({length:n},()=>`<i class="petal" style="left:${Math.random()*100}%;animation-delay:${Math.random()*.8}s;animation-duration:${1.8+Math.random()*1.4}s;background:${pickr(['#ff9fb4','#ffd34d','#8fe7ff','#c4f56f','#fff'])}"></i>`).join('')}
+function checkMilestones(){const st=deckStats();S.ms=S.ms||{l:0,m:0};const learned=st.l+st.m;let hit=null;
+  for(const x of MS){if(learned>=x&&S.ms.l<x){hit=[`${x}단어 돌파!`,`${x} words started!`];S.ms.l=x}if(st.m>=x&&S.ms.m<x){hit=[`${x}개 졸업!`,`${x} words are Solid!`];S.ms.m=x}}
+  if(hit){markSettings();setTimeout(()=>cheer('milestone',hit),350);return true}return false}
 /* ---------- study ---------- */
 function learnMore(k){rollDay();S.day.x=Math.max(0,(S.day.n||0)-S.set.newPerDay)+k;markSettings();if(!newCands().length){toast('You’ve started every card in your focus themes.');return}startStudy()}
 function startStudy(){sess=buildSession();if(!sess.q.length){toast('Nothing due right now.');return}$('#study').classList.add('open');renderStudy()}
@@ -539,7 +692,10 @@ function answer(g){
   const key=sess.q[sess.i],[id,dir]=key.split('|');const it=S.items[id]??={};const prev=it[dir]?[...it[dir]]:null;
   it[dir]=sched(prev,g,Date.now());
   sess.run=g>=3?(sess.run||0)+1:0;const nowS=it[dir][0];
-  if(prev&&prev[0]<21&&nowS>=21)setTimeout(()=>cheer('solid'),250);else if(sess.run&&sess.run%7===0)setTimeout(()=>cheer('streak'),250);
+  const firstToday=!S.hist[String(today())];
+  if(firstToday){const hr=new Date().getHours();let gap=0;for(let d=today()-1;d>today()-30&&!S.hist[String(d)];d--)gap++;
+    setTimeout(()=>cheer(gap>=2&&Object.keys(S.hist).length?'comeback':hr>=23||hr<4?'night':hr<7?'morning':'first'),250)}
+  else if(!checkMilestones()){if(prev&&prev[0]<21&&nowS>=21)setTimeout(()=>cheer('solid'),250);else if(sess.run&&sess.run%7===0)setTimeout(()=>cheer('streak'),250)}
   const wasAdd=!prev&&dir==='r'&&(S.day.add||[]).includes(id);
   if(!prev&&!wasAdd){if(dir==='r')S.day.n++;else S.day.p++}
   const tk=String(today());S.hist[tk]=(S.hist[tk]||0)+1;
@@ -548,7 +704,7 @@ function answer(g){
   sess.i++;sess.done++;sess.shown=false;sess.hint=false;
   markItem(id);markSettings();renderStudy();
 }
-function markKnown(id){setTimeout(()=>cheer('known'),150);
+function markKnown(id){sess.kn=(sess.kn||0)+1;setTimeout(()=>cheer(sess.kn%3===0?'knownRun':'known'),150);
   const it=S.items[id]??={};it.k=1;sess.undo={id,dir:'r',prev:null,i:sess.i,ins:-1,known:true};
   sess.q.splice(sess.i,1);
   const extra=newCands().find(x=>!sess.q.includes(x+'|r'));
@@ -737,10 +893,10 @@ function renderOQ(){
   document.querySelectorAll('[data-self]').forEach(b=>b.onclick=()=>{const v=+b.dataset.self;answerOQ(v===2,{self:v,partial:v===1})});
   if($('#qnext'))$('#qnext').onclick=()=>{oq.i++;oq.state=null;renderOQ();window.scrollTo(0,0)};
 }
-function answerOQ(ok,extra){const q=oq.qs[oq.i];oq.state={ok,...extra};oq.res[oq.i]={ok,partial:!!extra.partial,id:q.id};
+function answerOQ(ok,extra){const q=oq.qs[oq.i];oq.run=ok?(oq.run||0)+1:0;if(oq.run&&oq.run%3===0&&extra.self==null)setTimeout(()=>cheer('combo'),150);oq.state={ok,...extra};oq.res[oq.i]={ok,partial:!!extra.partial,id:q.id};
   if(q.type==='trans'&&extra.self!=null){oq.i++;oq.state=null;renderOQ();window.scrollTo(0,0);return}renderOQ()}
 function renderOQDone(){
-  if(!oq.saved){oq.saved=1;const score=oq.res.reduce((a,r)=>a+(r.ok?1:r.partial?.5:0),0);oq.score=score;const fr=score/oq.qs.length;setTimeout(()=>cheer(fr===1?'quizperfect':fr>=.8?'quizgreat':fr>=.5?'quizok':'quizok'),250);
+  if(!oq.saved){oq.saved=1;const score=oq.res.reduce((a,r)=>a+(r.ok?1:r.partial?.5:0),0);oq.score=score;const fr=score/oq.qs.length;setTimeout(()=>cheer(fr===1?'quizperfect':fr>=.8?'quizgreat':fr>=.5?'quizok':'quizlow'),250);
     S.quiz.push({at:Date.now(),score:Math.round(score*10)/10,max:oq.qs.length});
     const t=today();oq.missed=[...new Set(oq.res.filter(r=>r&&!r.ok&&r.id).map(r=>r.id))];
     for(const id of oq.missed){const it=S.items[id];if(it&&it.r&&it.r[2]>t+1){it.r[2]=t+1;markItem(id)}}markSettings()}
@@ -796,10 +952,11 @@ function renderSettings(){
    <div class="set"><label>Celebration pop-ups</label><button class="switch ${s.cheers!==false?'on':''}" id="chs" role="switch" aria-label="Celebration pop-ups"></button></div>
    <div class="set"><label>Sound effects</label><button class="switch ${s.sound?'on':''}" id="snd" role="switch" aria-label="Sound effects"></button></div>
    <div class="set"><label>Play audio automatically</label><button class="switch ${s.autoplay?'on':''}" id="ap" role="switch" aria-checked="${s.autoplay}" aria-label="Autoplay audio"></button></div>
-   <div class="set"><label>Speech speed</label><div class="step"><button id="rm" aria-label="Slower">−</button><output>${s.rate.toFixed(2)}</output><button id="rp" aria-label="Faster">+</button></div></div>
+   <div class="set"><label>Speech speed</label><div class="step"><button id="rm" aria-label="Slower">−</button><output>${clipRate().toFixed(1)}×</output><button id="rp" aria-label="Faster">+</button></div></div>
    <h2>Focus on themes</h2><p class="small muted" style="margin-top:-4px">New cards come from these themes. Leave all off to mix everything.</p>
    <div class="chips">${cats.map(k=>`<button class="chip ${s.focus.includes(k)?'on':''}" data-c="${k}">${esc(CATS[k])}</button>`).join('')}</div>
    <h2>Move progress between versions</h2><p class="small muted" style="margin-top:-4px">${IN_CLAUDE?'Use this to carry progress to and from the offline app.':'Use this to carry progress to and from the Claude version.'} Pasting merges: for each card the most recent review wins.</p><div class="row"><button class="btn ghost" id="cp">Copy progress</button><button class="btn ghost" id="pp">Paste progress</button></div>
+   ${IN_CLAUDE?'':`<h2>Audio</h2><div class="set"><label>Download all audio for offline<br><span class="small muted" id="dlst">${S.set.audioDl?'Downloaded. New audio downloads as you use it.':'About 35 MB. Otherwise each clip saves the first time it plays.'}</span></label><button class="btn ghost" id="dla" style="width:auto">${S.set.audioDl?'Refresh':'Download'}</button></div>`}
    <h2>App version</h2><div class="set" style="border:0;padding-top:0"><label>${esc(APP_VERSION)}<br><span class="small muted" id="upst">${IN_CLAUDE?'The Claude version updates when you reload.':'Updates download when you open the app online.'}</span></label>${IN_CLAUDE?'':'<button class="btn ghost" id="upd" style="width:auto">Check for updates</button>'}</div>
    <div style="margin-top:28px"><button class="btn ghost" id="rs" style="color:var(--red)">Reset all progress</button></div>`;
   const up=()=>{markSettings();renderSettings()};
@@ -807,6 +964,7 @@ function renderSettings(){
   $('#ret').onchange=e=>{s.ret=+e.target.value;markSettings()};
   $('#chs').onclick=()=>{s.cheers=s.cheers===false;up();if(s.cheers)cheer('streak')};$('#snd').onclick=()=>{s.sound=!s.sound;up();chime()};
   $('#ap').onclick=()=>{s.autoplay=!s.autoplay;up()};
+  if($('#dla'))$('#dla').onclick=downloadAudio;
   $('#rm').onclick=()=>{s.rate=Math.max(0.5,+(s.rate-0.1).toFixed(2));up()};$('#rp').onclick=()=>{s.rate=Math.min(1.3,+(s.rate+0.1).toFixed(2));up();speak('천천히 말씀해 주세요.')};
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;s.focus=s.focus.includes(k)?s.focus.filter(x=>x!==k):[...s.focus,k];buildOrder();up()});
   if($('#upd'))$('#upd').onclick=checkUpdate;
@@ -872,7 +1030,7 @@ function renderStory(){
     <button class="btn ghost" id="sa">Ask Claude about this story</button></div>`;
   $('#bk').onclick=()=>{story=null;renderRead();window.scrollTo(0,0)};
   $('#en').onclick=()=>{showEn=!showEn;renderStory()};
-  $('#pl').onclick=()=>speak(s.s.map(x=>x.ko).join(' '));
+  $('#pl').onclick=async()=>{if(clipsOK){stopAudio();const tok=seqTok;for(const x of s.s){if(seqTok!==tok)break;try{await playClip(x.ko)}catch(e){await sayP0(x.ko,'ko')}if(seqTok!==tok)break;await wait(350)}}else speak(s.s.map(x=>x.ko).join(' '))};
   document.querySelectorAll('.tok').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tok.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');openWord(s,+b.dataset.si,+b.dataset.ti)});
   $('#done').onclick=()=>{if(!S.read[s.id]){S.read[s.id]=Date.now();markSettings();setTimeout(()=>cheer('read'),150)}renderStory()};
   if($('#nx'))$('#nx').onclick=()=>{story=nx.id;openEn=new Set();renderStory();window.scrollTo(0,0)};
@@ -898,12 +1056,12 @@ function openWord(s,si,ti){
   $('#wAsk').onclick=()=>openChat(`${LEARNER}\n\nHe is reading a graded story and tapped the word "${key}" (dictionary form: ${base}).\nSentence: ${(se.sp?se.sp+': ':'')+se.ko}\nTranslation: ${se.en}\nNote shown to him: ${g[1]}`,key,['Break this word down for me','Give me more examples of this form','Why is it used this way here?']);
   if($('#wCard'))$('#wCard').onclick=()=>openCard(card.id);
   $('#wPr').onclick=()=>{let id=card&&card.id;
-    if(!id){id='c:'+base;if(!BYID[id]){const c={id,t:'w',c:'reading',ko:base,en:(g[1].split(/ \+ | — | → |: |; /)[0]||g[1]).replace(/\s*\(.*$/,'')||base,b:se.ko,be:se.en.replace(/^[^:]{1,12}: /,''),j:'',je:'',n:`${key}: ${g[1]} — from “${s.t}”`};S.custom[id]=c;CARDS.push(c);BYID[id]=c;markSettings()}}
+    if(!id){id='c:'+base;if(!BYID[id]){const c={id,t:'w',c:'reading',ko:base,en:(g[1].split(/ \+ | — | → |: |; /)[0]||g[1]).replace(/\s*\(.*$/,'')||base,b:se.ko,be:se.en.replace(/^[^:]{1,12}: /,''),j:'',je:'',n:`${key}: ${g[1]} — from “${s.t}”`};S.custom[id]=c;CARDS.push(c);BYID[id]=c;markSettings();setTimeout(()=>cheer('collect'),500)}}
     practiceToday(id);closeSheet()};
 }
 
 /* ---------- move progress ---------- */
-function exportText(){return JSON.stringify({app:'sejong',v:1,at:Date.now(),items:S.items,hist:S.hist,day:S.day,set:S.set,read:S.read,custom:S.custom})}
+function exportText(){return JSON.stringify({app:'sejong',v:1,at:Date.now(),items:S.items,hist:S.hist,day:S.day,set:S.set,read:S.read,custom:S.custom,talk:S.talk||{},ms:S.ms||{}})}
 async function copyProgress(){
   const t=exportText();
   try{await navigator.clipboard.writeText(t);toast('Progress copied. Paste it in the other version.');return}catch(e){}
@@ -924,6 +1082,8 @@ function mergeProgress(o){
     if(ch){S.items[id]=m;markItem(id);n++}}
   for(const k in o.custom||{})if(!S.custom[k])S.custom[k]=o.custom[k];mergeCustom();
   for(const k in o.read||{})if(!S.read[k])S.read[k]=o.read[k];
+  S.talk=S.talk||{};for(const k in o.talk||{})if(!S.talk[k])S.talk[k]=o.talk[k];
+  if(o.ms){S.ms=S.ms||{l:0,m:0};S.ms.l=Math.max(S.ms.l||0,o.ms.l||0);S.ms.m=Math.max(S.ms.m||0,o.ms.m||0)}
   for(const k in o.hist||{})S.hist[k]=Math.max(S.hist[k]||0,+o.hist[k]||0);
   if(o.day&&o.day.d===today()){rollDay();S.day.n=Math.max(S.day.n,o.day.n||0);S.day.p=Math.max(S.day.p||0,o.day.p||0)}
   markSettings();return n;
