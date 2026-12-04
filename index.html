@@ -87,6 +87,7 @@ nav button.on{color:var(--red)}
 .gloss{font-size:19px;margin:0 0 4px}
 .spk{width:44px;height:44px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .spk svg{width:20px;height:20px}
+.spk.talking{background:var(--red);color:#fff;animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
 .ex{border-top:1px solid var(--line);padding:14px 0 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start}
 .ex .lv{grid-column:1/-1;font-size:12px;font-weight:600;letter-spacing:0}
 .ex .lv.b{color:var(--red)}.ex .lv.j{color:var(--blue)}
@@ -261,7 +262,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Nov 30 · library theme, swipe cards, pop-ups, hands-free';
+const APP_VERSION='Dec 4 · audio fix';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -349,11 +350,25 @@ function status(id){const it=S.items[id];if(!it)return['new','New','var(--line)'
 let koVoice=null;
 function loadVoices(){try{const vs=speechSynthesis.getVoices();koVoice=vs.find(v=>/^ko(-|_|$)/i.test(v.lang))||null}catch(e){}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+let curU=null,spkBtn=null,spkWarned=false;
+function spkState(on){if(spkBtn)spkBtn.classList.toggle('talking',on);if(!on)spkBtn=null}
+function speakTTS(text){if(!tts)return false;spkState(true);tts.speak(text,{language:'ko',rate:S.set.rate}).catch(()=>{}).finally(()=>spkState(false));return true}
 function speak(text){
-  if(!koVoice&&tts){tts.speak(text,{language:'ko',rate:S.set.rate}).catch(()=>{});return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';if(koVoice)u.voice=koVoice;u.rate=S.set.rate;speechSynthesis.speak(u)}catch(e){if(tts)tts.speak(text,{language:'ko'}).catch(()=>{})}
+  const ss=('speechSynthesis'in window)?window.speechSynthesis:null;
+  if(!ss){if(!speakTTS(text))toast('Audio isn’t supported in this view.');return}
+  if(!koVoice)loadVoices();
+  if(!koVoice&&tts){speakTTS(text);return}
+  const go=()=>{try{
+    const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';if(koVoice)u.voice=koVoice;u.rate=S.set.rate;u.volume=1;
+    let started=false;u.onstart=()=>{started=true;spkState(true)};u.onend=u.onerror=()=>spkState(false);
+    curU=u;ss.resume();ss.speak(u);
+    setTimeout(()=>{if(!started&&!ss.speaking){spkState(false);if(tts){speakTTS(text);return}
+      if(!spkWarned){spkWarned=true;toast('No sound? Check that your phone isn’t on silent, and that a Korean voice is installed (Settings → Accessibility → Spoken Content → Voices).')}}},1500);
+  }catch(e){if(!speakTTS(text))toast('Couldn’t play audio.')}};
+  // iOS drops an utterance queued right after cancel(), so only cancel when something is playing, then wait a beat
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(go,120)}else go();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(b){e.stopPropagation();e.preventDefault();spkBtn=b;speak(b.dataset.say)}},true);
 
 /* ---------- card rendering ---------- */
 function mark(sent,c){
