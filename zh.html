@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>说 Shuō · Mandarin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Josefin+Sans:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101c33;--bg2:#16264a;--card:#1b2d55;--line:#2c4170;--gold:#d9a441;--gold2:#f3d48a;--cream:#f6efe3;--mut:#9fb0cf;--ver:#e4574a;--jade:#2fb889;
+ --t1:#f2c14e;--t2:#3ccf91;--t3:#6aa9ff;--t4:#ff6f61;--t0:#8d9bb8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 Inter,system-ui,-apple-system,"PingFang SC",sans-serif}
+body{background:radial-gradient(1200px 500px at 50% -200px,#21386a 0,transparent 70%),var(--bg);min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#view{max-width:620px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 110px}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:34px;margin:0}h2{font-size:22px;margin:26px 0 10px;color:var(--gold2);display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sub{color:var(--mut);margin:4px 0 0;font-size:14px}
+.deco{font-family:"Josefin Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--gold)}
+.hz{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif}
+.top{display:flex;align-items:center;gap:12px}
+.seal{width:52px;height:52px;border-radius:12px;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font:600 30px "PingFang SC",sans-serif;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold)}
+.switch{margin-left:auto;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:6px 12px;font-size:13px;font-family:"Josefin Sans";letter-spacing:.05em}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.card.deco-frame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(217,164,65,.35);border-radius:12px;pointer-events:none}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;background:var(--gold);color:var(--bg);font-weight:700;font-family:"Josefin Sans";letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.small{font-size:13px}.muted{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:600}
+.lesson{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px;margin:0 0 10px}
+.lnum{width:44px;height:44px;flex:none;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 16px "Josefin Sans";color:var(--gold2)}
+.lesson.done .lnum{background:var(--gold);color:var(--bg)}
+.lt{flex:1;min-width:0}.lt b{display:block;font-weight:600}.lt span{font-size:13px;color:var(--mut)}
+.bar{height:3px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.py{font-family:Inter,sans-serif;font-weight:500}
+.py .s1{color:var(--t1)}.py .s2{color:var(--t2)}.py .s3{color:var(--t3)}.py .s4{color:var(--t4)}.py .s0{color:var(--t0)}
+.nocolor .py span{color:inherit!important}
+.ph{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ph:last-child{border-bottom:0}.ph .t{flex:1;min-width:0}.ph .py{font-size:18px}.ph .en{font-size:13px;color:var(--mut)}.ph .hzs{font-size:15px;color:var(--mut)}
+.ib{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold2)}
+.ib.play.on{background:var(--gold);color:var(--bg)}
+.ib svg{width:18px;height:18px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(16,28,51,.96);backdrop-filter:blur(8px);border-top:1px solid var(--gold);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto}
+nav button{padding:9px 0 7px;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);font-family:"Josefin Sans";letter-spacing:.06em;text-transform:uppercase}
+nav button b{font:500 18px "PingFang SC",sans-serif;text-transform:none;letter-spacing:0}
+nav button.on{color:var(--gold2)}
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}.overlay.open{display:flex}
+.otop{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
+.x{width:36px;height:36px;font-size:24px;color:var(--mut)}
+.prog{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+.obody{flex:1;overflow:auto;padding:6px 18px 18px;max-width:620px;margin:0 auto;width:100%}
+.stage{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 10px;margin:6px 0 12px}
+.stage .narr{color:var(--mut);font-size:15px;font-style:italic;max-width:440px}
+.stage .bigpy{font-size:clamp(26px,8vw,40px);line-height:1.25;margin:4px 0}
+.stage .bighz{font-size:clamp(22px,7vw,34px);margin:2px 0;color:var(--cream)}
+.stage .en{color:var(--mut);margin-top:6px}
+.stage .cue{font-size:20px;color:var(--cream)}
+.stage .turn{margin-top:12px;color:var(--ver);font-weight:700;font-family:"Josefin Sans";letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.stage .rep{margin-top:10px;color:var(--jade);font-size:13px;font-family:"Josefin Sans";letter-spacing:.12em;text-transform:uppercase}
+.ctl{display:flex;gap:16px;justify-content:center;align-items:center;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
+.ctl button{width:60px;height:60px;border-radius:50%;border:1px solid var(--line);color:var(--gold2);font-size:15px}
+.ctl .main{width:80px;height:80px;background:var(--gold);color:var(--bg);border:0;font-size:28px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}
+.legend{display:flex;gap:12px;justify-content:center;font-size:12px;margin:6px 0}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:currentColor}
+.coach-svg{width:100%;height:auto;display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.rec{width:84px;height:84px;border-radius:50%;background:var(--ver);color:#fff;font:700 14px "Josefin Sans";letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 0 6px rgba(228,87,74,.18)}
+.rec.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(228,87,74,.05)}}
+.verdict{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.vs{padding:8px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;text-align:center}
+.vs.ok{border-color:var(--jade);color:var(--jade)}.vs.bad{border-color:var(--ver)}
+.vs b{display:block;font-size:18px}
+.drills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.drill{padding:10px 4px;border-radius:12px;border:1px solid var(--line);text-align:center}
+.drill .py{font-size:17px;display:block}.drill small{color:var(--mut);font-size:11px}
+.drill.best{border-color:var(--jade)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set label{flex:1}
+.tog{width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;flex:none}.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--cream);transition:.2s}
+.tog.on{background:var(--jade)}.tog.on::after{left:23px}
+textarea{width:100%;min-height:90px;background:var(--bg2);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px monospace}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--cream);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:50;max-width:90vw;text-align:center}
+.note{font-size:13px;color:var(--mut);margin-top:4px}
+#pop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:40;pointer-events:none}
+#pop.on{display:flex}
+#pop .big{font:400 clamp(44px,14vw,70px) "DM Serif Display",serif;color:var(--gold2);text-shadow:0 0 30px rgba(217,164,65,.6);animation:popin .5s cubic-bezier(.2,1.5,.4,1) both}
+#pop .sm{margin-top:6px;background:var(--cream);color:var(--bg);padding:5px 12px;border-radius:999px;font-size:14px;animation:popin .5s .1s both}
+@keyframes popin{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<main id="view"></main>
+<nav><div>
+ <button data-tab="lessons" class="on"><b>课</b>Lessons</button>
+ <button data-tab="tones"><b>声调</b>Tones</button>
+ <button data-tab="phrases"><b>短语</b>Phrases</button>
+ <button data-tab="settings"><b>设置</b>Settings</button>
+</div></nav>
+<section class="overlay" id="player"></section>
+<section class="overlay" id="coach"></section>
+<div id="toast"></div><div id="pop"></div>
+<script>
+'use strict';
+try{localStorage.setItem('sejong-last','zh')}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2800)}
+const cyrb53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
+const KEY='shuo-v1';
+const S={set:{py:true,hz:false,color:true,wait:true,rate:0.9},les:{},pos:{},coach:{}};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){Object.assign(S,j);S.set=Object.assign({py:true,hz:false,color:true,wait:true,rate:0.9},j.set||{})}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let D=null,tab='lessons';
+const playSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+const micSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>';
+
+/* ---------- pinyin coloring ---------- */
+const TM={'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
+const V='aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ';
+const SYL=new RegExp(`(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[${V}]+(?:ng(?![${V}])|n(?![${V}])|r(?![${V}]))?`,'gi');
+function pyHTML(py){return esc(py).replace(/[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙ]+/g,w=>w.replace(SYL,s=>{let t=0;for(const c of s.toLowerCase())if(TM[c])t=TM[c];return`<span class="s${t}">${s}</span>`}))}
+function phHTML(hz,py,cls=''){return`${S.set.py?`<div class="py ${cls}">${pyHTML(py)}</div>`:''}${S.set.hz||!S.set.py?`<div class="hz hzs">${esc(hz)}</div>`:''}`}
+
+/* ---------- audio ---------- */
+const AUD=new Audio();AUD.preload='auto';let audBtn=null;
+function playClip(hash,btn){if(lp&&!LA.paused)LA.pause();if(audBtn)audBtn.classList.remove('on');audBtn=btn||null;if(btn)btn.classList.add('on');
+  AUD.src='zh/p/'+hash+'.m4a';AUD.playbackRate=1;AUD.onended=AUD.onerror=()=>{if(audBtn)audBtn.classList.remove('on');audBtn=null};AUD.play().catch(()=>toast('Couldn’t play. Connect once so the audio can download.'))}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-clip]');if(b){e.stopPropagation();playClip(b.dataset.clip,b)}},true);
+
+/* ---------- tabs ---------- */
+function setTab(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function render(){document.body.classList.toggle('nocolor',!S.set.color);if(!D){$('#view').innerHTML='<p class="muted">Loading…</p>';return}({lessons:renderLessons,tones:renderTones,phrases:renderPhrases,settings:renderSettings})[tab]()}
+function pop(big,sm){const el=$('#pop');el.innerHTML=`<div class="big hz">${esc(big)}</div><div class="sm">${esc(sm)}</div>`;el.classList.add('on');clearTimeout(pop.t);pop.t=setTimeout(()=>el.classList.remove('on'),2200)}
+
+/* ---------- lessons ---------- */
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function nextLesson(){return D.lessons.find(l=>!S.les[l.id])||D.lessons[D.lessons.length-1]}
+function renderLessons(){const nx=nextLesson(),done=Object.keys(S.les).length;
+  $('#view').innerHTML=`<div class="top"><div class="seal">说</div><div><h1>Shuō</h1><div class="deco">Speak Mandarin</div></div><button class="switch" id="sw">한국어 →</button></div>
+  <div class="card deco-frame" style="margin-top:20px;padding:20px">
+    <div class="deco">${S.pos[nx.id]?'Continue':'Next lesson'}</div>
+    <div style="font:400 26px 'DM Serif Display',serif;margin:6px 0 2px">${esc(nx.title)}</div>
+    <div class="py" style="font-size:18px">${pyHTML(nx.py)}</div>
+    <p class="small muted" style="margin:8px 0 14px">${esc(nx.goal)} About ${Math.round(nx.dur/60)} minutes, plus your answers.</p>
+    <button class="btn" id="go">${S.pos[nx.id]?'Resume':'Start'}</button>
+  </div>
+  <p class="small muted" style="margin:14px 2px 0">Headphones in. Repeat everything out loud, even when it feels silly. When you’re asked a question, answer before you hear it. ${done?`${done} of ${D.lessons.length} lessons done.`:''}</p>
+  <h2>All lessons</h2>
+  ${D.lessons.map((l,i)=>{const p=S.pos[l.id]||0;return`<button class="card lesson ${S.les[l.id]?'done':''}" data-l="${l.id}"><span class="lnum">${S.les[l.id]?'✓':i+1}</span><span class="lt"><b>${esc(l.title)}</b><span class="py">${pyHTML(l.py)}</span> <span>· ${Math.round(l.dur/60)} min</span>${p&&!S.les[l.id]?`<div class="bar"><i style="width:${100*p/l.dur}%"></i></div>`:''}</span></button>`}).join('')}
+  <p class="small muted">More lessons are coming. Tell Claude what situations you want next.</p>`;
+  $('#go').onclick=()=>openLesson(nx.id);$('#sw').onclick=goKorean;
+  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>openLesson(b.dataset.l))}
+function goKorean(){try{localStorage.setItem('sejong-last','ko')}catch(e){}location.href='index.html?stay=1'}
+
+const LA=new Audio();LA.preload='auto';let lp=null;
+function openLesson(id){const L=D.lessons.find(x=>x.id===id);if(!L)return;AUD.pause();lp={L,wait:null,passed:-1,cur:null};
+  const el=$('#player');el.classList.add('open');LA.src='zh/'+id+'.m4a';LA.playbackRate=S.set.rate;try{LA.preservesPitch=true}catch(e){}
+  LA.onloadedmetadata=()=>{const p=S.pos[id]||0;if(p>5&&p<L.dur-5){LA.currentTime=Math.max(0,segStart(p))}};
+  LA.ontimeupdate=lessonTick;LA.onplay=LA.onpause=()=>{ctlBtn();if(lp){S.pos[lp.L.id]=LA.currentTime;save()}};
+  LA.onended=()=>{const first=!S.les[id];S.les[id]=Date.now();delete S.pos[id];save();ctlBtn();pop(first?'太棒了！':'好极了！',first?'Lesson complete!':'Done again — nice.')};
+  try{if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:L.title,artist:'Shuō · Mandarin',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+    navigator.mediaSession.setActionHandler('play',lessonPlay);navigator.mediaSession.setActionHandler('pause',()=>LA.pause());
+    navigator.mediaSession.setActionHandler('seekbackward',()=>lseek(-10));navigator.mediaSession.setActionHandler('seekforward',()=>lseek(10))}}catch(e){}
+  renderPlayer()}
+function segStart(t){const s=lp.L.seg;let st=0;for(const x of s){if(x[0]>t)break;if(x[2]==='n'||x[2]==='q')st=x[0]}return st}
+function lessonPlay(){if(!lp)return;AUD.pause();if(lp.wait!=null){const i=lp.L.seg.indexOf(lp.wait);const nx=lp.L.seg[i+1];lp.passed=i;lp.wait=null;if(nx)LA.currentTime=nx[0]}
+  LA.playbackRate=S.set.rate;LA.play().catch(()=>toast('Couldn’t play. Connect once so the lesson can download.'));lessonTick(true)}
+function lseek(d){if(!lp)return;lp.wait=null;lp.passed=-1;LA.currentTime=Math.max(0,Math.min(lp.L.dur,LA.currentTime+d));lessonTick(true)}
+function closeLesson(){if(lp){S.pos[lp.L.id]=LA.currentTime;save()}LA.pause();lp=null;$('#player').classList.remove('open');render()}
+function ctlBtn(){const b=$('#lpl');if(b){b.textContent=LA.paused?'▶':'❚❚';b.setAttribute('aria-label',LA.paused?'Play':'Pause')}}
+function renderPlayer(){const {L}=lp,el=$('#player');
+  el.innerHTML=`<div class="otop"><button class="x" id="lx" aria-label="Close">×</button><div class="prog"><i id="lprog"></i></div><span class="small muted" id="ltime">0:00 / ${fmt(L.dur)}</span></div>
+  <div class="obody"><div class="deco" style="text-align:center">${esc(L.title)}</div>
+   <div class="stage" id="stage"></div>
+   <div class="toggles">
+    <button class="chip ${S.set.wait?'on':''}" data-t="wait">Wait for me</button>
+    <button class="chip ${S.set.py?'on':''}" data-t="py">Pinyin</button>
+    <button class="chip ${S.set.hz?'on':''}" data-t="hz">Characters</button>
+    ${[0.8,0.9,1].map(r=>`<button class="chip ${S.set.rate===r?'on':''}" data-r="${r}">${r}×</button>`).join('')}
+   </div>
+   ${S.set.py&&S.set.color?`<div class="legend"><span style="color:var(--t1)">1 high</span><span style="color:var(--t2)">2 rising</span><span style="color:var(--t3)">3 low</span><span style="color:var(--t4)">4 falling</span></div>`:''}
+   <h2>In this lesson</h2>
+   <div class="card" style="padding:4px 14px">${L.items.map(([hz,py,en])=>{const p=D.phrases.find(x=>x.hz===hz);return`<div class="ph"><div class="t">${phHTML(hz,py)}<div class="en">${esc(en)}</div></div>${p?`<button class="ib play" data-clip="${p.a}" aria-label="Play">${playSvg}</button><button class="ib" data-coach="${esc(hz)}" aria-label="Practice tones">${micSvg}</button>`:''}</div>`}).join('')}</div>
+  </div>
+  <div class="ctl"><button id="lb" aria-label="Back 10 seconds">↺10</button><button class="main" id="lpl">▶</button><button id="lf" aria-label="Forward 10 seconds">10↻</button></div>`;
+  $('#lx').onclick=closeLesson;$('#lpl').onclick=()=>{if(LA.paused)lessonPlay();else LA.pause()};$('#lb').onclick=()=>lseek(-10);$('#lf').onclick=()=>lseek(10);
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=b.dataset.t;S.set[k]=!S.set[k];save();renderPlayer()});
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.set.rate=+b.dataset.r;LA.playbackRate=S.set.rate;save();renderPlayer()});
+  el.querySelectorAll('[data-coach]').forEach(b=>b.onclick=()=>{LA.pause();openCoach([D.phrases.find(x=>x.hz===b.dataset.coach)],0)});
+  ctlBtn();lessonTick(true)}
+function lessonTick(force){if(!lp)return;const t=LA.currentTime,L=lp.L;let si=-1;for(let i=0;i<L.seg.length;i++){if(t>=L.seg[i][0]-.05)si=i;else break}
+  const p=$('#lprog');if(p)p.style.width=(100*t/L.dur)+'%';const tt=$('#ltime');if(tt)tt.textContent=`${fmt(t)} / ${fmt(L.dur)}`;
+  const sg=L.seg[si];
+  if(sg&&sg[2]==='think'&&S.set.wait&&!LA.paused&&lp.wait==null&&si>lp.passed){lp.wait=sg;LA.pause();force=true}
+  const key=si+'|'+(lp.wait?'w':'');if(key===lp.cur&&force!==true)return;lp.cur=key;
+  const st=$('#stage');if(!st)return;
+  if(!sg){st.innerHTML=`<div class="narr">Tap ▶ to begin.</div>`;return}
+  // find the most recent narration/prompt for context
+  let lastN=null;for(let i=si;i>=0&&i>si-4;i--){if(L.seg[i][2]==='n'||L.seg[i][2]==='q'){lastN=L.seg[i];break}}
+  const ph=sg[3]!=null?L.ph[sg[3]]:null,k=sg[2];
+  if(k==='n')st.innerHTML=`<div class="narr">${esc(sg[4])}</div>`;
+  else if(k==='q')st.innerHTML=`<div class="cue">${esc(sg[4])}</div>`;
+  else if(k==='think')st.innerHTML=`<div class="cue">${esc(lastN&&lastN[2]==='q'?lastN[4]:'')}</div><div class="turn">${lp.wait?'Your turn — say it, then tap ▶':'Your turn — say it out loud'}</div>`;
+  else if(ph){const showAns=k==='z'||k==='rep'||k==='ans';st.innerHTML=`${S.set.py?`<div class="bigpy py">${pyHTML(ph[1])}</div>`:''}${S.set.hz||!S.set.py?`<div class="bighz hz">${esc(ph[0])}</div>`:''}${ph[2]?`<div class="en">${esc(ph[2])}</div>`:''}${k==='rep'?'<div class="rep">Repeat</div>':''}`}
+}
+
+/* ---------- tone coach ---------- */
+let co=null,micStream=null,actx=null;
+function renderTones(){const c=D.coach;
+  $('#view').innerHTML=`<h1>Tones</h1><p class="sub">Listen, then record yourself. Your pitch line is drawn over hers, and each syllable gets a quick check. Use headphones or a quiet room.</p>
+  <div class="legend" style="justify-content:flex-start;margin-top:10px"><span style="color:var(--t1)">1 high, flat</span><span style="color:var(--t2)">2 rising</span><span style="color:var(--t3)">3 low</span><span style="color:var(--t4)">4 falling</span></div>
+  <h2>Four tones</h2><div class="drills">${c.single.map((x,i)=>drillBtn(x,'single',i)).join('')}</div>
+  <h2>Tone pairs</h2><p class="small muted" style="margin-top:-4px">Real words, one for each common tone pair. Pairs are where tones really live.</p><div class="drills">${c.pairs.map((x,i)=>drillBtn(x,'pairs',i)).join('')}</div>
+  <h2>Lesson phrases</h2><p class="small muted" style="margin-top:-4px">Any phrase from the Phrases tab: tap the mic next to it.</p>`;
+  document.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const [g,i]=b.dataset.dr.split(':');openCoach(D.coach[g],+i)})}
+function drillBtn(x,g,i){const best=S.coach[x.hz];return`<button class="drill ${best>=1?'best':''}" data-dr="${g}:${i}"><span class="py">${pyHTML(x.py)}</span><small>${esc(x.en)}${best>=1?' ✓':''}</small></button>`}
+function openCoach(list,i){co={list,i,res:null,rec:false};$('#coach').classList.add('open');renderCoach()}
+function closeCoach(){stopRec(true);co=null;$('#coach').classList.remove('open');if(!lp)render()}
+function renderCoach(){const x=co.list[co.i],el=$('#coach');
+  el.innerHTML=`<div class="otop"><button class="x" id="cx" aria-label="Close">×</button><div class="deco" style="flex:1;text-align:center">Tone coach ${co.list.length>1?`· ${co.i+1} / ${co.list.length}`:''}</div><span style="width:36px"></span></div>
+  <div class="obody" style="text-align:center">
+   <div class="bigpy py" style="font-size:clamp(30px,10vw,46px);margin-top:10px">${pyHTML(x.py)}</div>
+   ${S.set.hz?`<div class="bighz hz" style="font-size:24px">${esc(x.hz)}</div>`:''}
+   <div class="muted">${esc(x.en)} · tones ${x.t.map(t=>t||'·').join('-')}</div>
+   ${x.t.some((t,j)=>t!==toneOf(x.py,j))?`<div class="note">Tone change: two tone threes in a row, so the first one rises.</div>`:''}
+   ${x.t.length===1&&x.t[0]===3?`<div class="note">Tone 3 on its own is the hardest one for the checker to judge, so trust your ear here. The tone pairs check it better.</div>`:''}
+   <div style="display:flex;gap:18px;justify-content:center;align-items:center;margin:18px 0">
+     <button class="ib play" data-clip="${x.a}" style="width:60px;height:60px" aria-label="Listen">${playSvg}</button>
+     <button class="rec ${co.rec?'on':''}" id="rec">${co.rec?'Stop':'Record'}</button>
+     <button class="ib" id="mine" style="width:60px;height:60px;${co.res?'':'opacity:.3'}" aria-label="Play my recording">Me</button>
+   </div>
+   <div id="cres">${co.res?resultHTML(x,co.res):`<p class="small muted">${x.c?'Tap Record and say it. It stops by itself when you finish.':'This phrase is too long for the pitch check, but you can still compare by ear.'}</p>`}</div>
+   ${co.list.length>1?`<div style="display:flex;gap:10px;margin-top:16px"><button class="btn ghost" id="cp" ${co.i?'':'disabled style="opacity:.3"'}>‹ Prev</button><button class="btn ghost" id="cn" ${co.i<co.list.length-1?'':'disabled style="opacity:.3"'}>Next ›</button></div>`:''}
+  </div>`;
+  $('#cx').onclick=closeCoach;$('#rec').onclick=()=>co.rec?stopRec():startRec();
+  if($('#mine'))$('#mine').onclick=()=>{if(co.res&&co.res.buf)playBuf(co.res.buf)};
+  if($('#cp'))$('#cp').onclick=()=>{co.i--;co.res=null;renderCoach()};if($('#cn'))$('#cn').onclick=()=>{co.i++;co.res=null;renderCoach()};
+}
+function toneOf(py,j){const t=[];py.replace(/[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+/g,w=>{(w.match(SYL)||[]).forEach(s=>{let k=0;for(const c of s.toLowerCase())if(TM[c])k=TM[c];t.push(k)});return w});return t[j]}
+
+let recBuf=[],recNode=null,recSrc=null,recT=0,recSR=48000;
+async function startRec(){
+  try{if(!micStream)micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}
+  catch(e){toast('Microphone access is needed for the tone coach. Allow it in Settings → Safari (or for this app).');return}
+  AUD.pause();actx=actx||new (window.AudioContext||window.webkitAudioContext)();await actx.resume();recSR=actx.sampleRate;
+  recBuf=[];recSrc=actx.createMediaStreamSource(micStream);recNode=actx.createScriptProcessor(2048,1,1);
+  let speech=false,quiet=0;const t0=performance.now();
+  recNode.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);recBuf.push(new Float32Array(d));let r=0;for(let i=0;i<d.length;i+=4)r+=d[i]*d[i];r=Math.sqrt(r/(d.length/4));
+    if(r>0.02){speech=true;quiet=0}else if(speech)quiet+=d.length/recSR;
+    const el=(performance.now()-t0)/1000;if((speech&&quiet>0.8)||el>5)stopRec()};
+  recSrc.connect(recNode);recNode.connect(actx.destination);co.rec=true;renderCoach()}
+function stopRec(cancel){if(!recNode)return;try{recNode.disconnect();recSrc.disconnect()}catch(e){}recNode=null;if(!co)return;co.rec=false;
+  if(cancel)return;let n=0;for(const b of recBuf)n+=b.length;const x=new Float32Array(n);let o=0;for(const b of recBuf){x.set(b,o);o+=b.length}
+  co.res=analyze(x,recSR,co.list[co.i]);renderCoach();
+  if(co.res&&co.res.ok!=null){const it=co.list[co.i];const sc=co.res.ok/co.res.n;S.coach[it.hz]=Math.max(S.coach[it.hz]||0,sc);save();if(sc===1)pop(['完美！','很好！','对了！'][Math.floor(Math.random()*3)],'All tones right')}}
+function playBuf(x){const b=actx.createBuffer(1,x.length,recSR);b.getChannelData(0).set(x);const s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start()}
+
+/* pitch: YIN at ~22 kHz, 10 ms hop, parabolic interpolation, octave-jump repair */
+function pitchTrack(x,sr){const dec=Math.max(1,Math.round(sr/22050)),fs=sr/dec,y=new Float32Array(Math.floor(x.length/dec));for(let i=0;i<y.length;i++){let s=0;for(let k=0;k<dec;k++)s+=x[i*dec+k];y[i]=s/dec}
+  const N=Math.round(fs*.03),hop=Math.round(fs*.01),tmin=Math.floor(fs/450),tmax=Math.ceil(fs/70),out=[];const d=new Float32Array(tmax+2),c=new Float32Array(tmax+2);
+  let peak=0;for(let i=0;i<y.length;i++)peak=Math.max(peak,Math.abs(y[i]));
+  for(let st=0;st+N+tmax<y.length;st+=hop){let r=0;for(let i=0;i<N;i++)r+=y[st+i]*y[st+i];r=Math.sqrt(r/N);
+    if(r<Math.max(0.004,peak*0.04)){out.push(null);continue}
+    for(let t=1;t<=tmax+1;t++){let s=0;for(let i=0;i<N;i++){const v=y[st+i]-y[st+i+t];s+=v*v}d[t]=s}
+    let run=0;c[0]=1;for(let t=1;t<=tmax+1;t++){run+=d[t];c[t]=d[t]*t/(run||1)}
+    let best=-1;for(let t=tmin;t<=tmax;t++){if(c[t]<0.15){while(t+1<=tmax&&c[t+1]<c[t])t++;best=t;break}}
+    if(best<0){let m=1e9;for(let t=tmin;t<=tmax;t++)if(c[t]<m){m=c[t];best=t}if(m>0.35)best=-1}
+    if(best>0){const a=c[best-1],b=c[best],e=c[best+1],den=a-2*b+e;const sh=den?0.5*(a-e)/den:0;out.push(fs/(best+Math.max(-1,Math.min(1,sh))))}else out.push(null)}
+  const v=out.filter(z=>z!=null).sort((a,b)=>a-b),med=v.length?v[Math.floor(v.length/2)]:0;
+  const fx=out.map(z=>{if(z==null||!med)return z;if(z>med*1.7)z/=2;else if(z<med*0.6)z*=2;return z});
+  return fx.map((z,i)=>{if(z==null)return null;const w=fx.slice(Math.max(0,i-2),i+3).filter(q=>q!=null).sort((a,b)=>a-b);return w[Math.floor(w.length/2)]})}
+function toSemi(f){const v=f.filter(z=>z!=null).sort((a,b)=>a-b);if(v.length<5)return null;const m=v[Math.floor(v.length/2)];return f.map(z=>z==null?null:12*Math.log2(z/m))}
+function trimNull(a){let s=0,e=a.length;while(s<e&&a[s]==null)s++;while(e>s&&a[e-1]==null)e--;return a.slice(s,e)}
+function splitSyl(c,n){// voiced runs separated by >=4 null frames; else even split of the span
+  const runs=[];let cur=null,gap=0;c.forEach((v,i)=>{if(v!=null){if(!cur||gap>=4){cur=[i,i];runs.push(cur)}else cur[1]=i;gap=0}else gap++});
+  let segs=runs.filter(r=>r[1]-r[0]>=3);
+  if(segs.length!==n){const L=c.length;segs=Array.from({length:n},(_,k)=>[Math.floor(L*k/n),Math.floor(L*(k+1)/n)-1])}
+  return segs.map(([a,b])=>c.slice(a,b+1).filter(v=>v!=null))}
+function sylStats(s){const n=s.length,q=Math.max(1,Math.floor(n/4)),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;const st=avg(s.slice(0,q)),en=avg(s.slice(n-q)),mn=Math.min(...s);const mi=s.indexOf(mn);
+  return{st,en,sl:en-st,lvl:avg(s),dip:Math.min(st,en)-mn,mi:mi/n}}
+function judgeShape(e,u,r,n){if(!u)return{ok:false,tip:'Too short to read'};
+  const dsl=u.sl-r.sl,tol=Math.max(2.6,0.5*Math.abs(r.sl)),dl=n>1?u.lvl-r.lvl:0;
+  const name={1:'high and flat',2:'rising',3:'low',4:'falling'}[e];
+  if(e===4&&u.sl>-1.5)return{ok:false,tip:'Start high and drop it sharply.'};
+  if(e===2&&r.sl>=1.5&&u.sl<1)return{ok:false,tip:'Make it rise, like asking “what?”'};
+  if(dsl>tol)return{ok:false,tip:e===1?'It rose. Hold it level.':e===4?'Drop it more sharply.':e===3?'Too much rise. Stay low.':'A little less rise.'};
+  if(dsl<-tol)return{ok:false,tip:e===1?'It dropped. Hold it high and flat.':e===2?'Make it rise more, like asking “what?”':e===3?'Stay low, don’t drop away.':'A little less fall.'};
+  if(dl<-3.2)return{ok:false,tip:e===3?'Good and low — just not quite that low.':'Pitch it higher.'};
+  if(dl>3.2)return{ok:false,tip:e===3?'Go lower. Let your voice sink.':'Bring it down a little.'};
+  return{ok:true}}
+function judge(e,u,r,n){if(!u)return{ok:false,tip:'Too short to read'};
+  if(e===1&&Math.abs(r.sl)<1.5&&u.sl>=2.2)return{ok:false,tip:'It rose. Hold it level.'};
+  if(e===1&&Math.abs(r.sl)<1.5&&u.sl<=-2.2)return{ok:false,tip:'It dropped. Hold it high and flat.'};
+  if(e===2&&r.sl>=2.5&&u.sl<Math.min(2.5,r.sl*0.55))return{ok:false,tip:'Make it rise more, like asking “what?”'};
+  if(e===4&&r.sl<=-2.5&&u.sl>Math.max(-2.5,r.sl*0.55))return{ok:false,tip:'Start high and drop it sharply.'};
+  if(e===3&&n>1&&u.lvl<=r.lvl+2.5)return{ok:true};
+  return judgeShape(e,u,r,n)}
+function analyze(x,sr,item){const f=pitchTrack(x,sr),semi=toSemi(f);if(!semi)return{msg:'I couldn’t hear a clear voice. Try again a little louder, closer to the phone.',buf:x};
+  const c=trimNull(semi),n=item.t.length;if(!item.c)return{msg:'Recorded. Compare by ear with the ▶ button.',buf:x,c};
+  const us=splitSyl(c,n),rs=splitSyl(item.c,n);
+  const ver=us.map((s,j)=>{const e=item.t[j];if(!e)return{exp:e,skip:true};const u=s.length>=3?sylStats(s):null,r=rs[j]&&rs[j].length>=3?sylStats(rs[j]):{lvl:0,sl:0};const J=judge(e,u,r,n);return{exp:e,ok:J.ok,tip:J.tip||''}});
+  const sc=ver.filter(v=>!v.skip);return{buf:x,c,ver,ok:sc.filter(v=>v.ok).length,n:sc.length}}
+function resultHTML(item,r){if(r.msg&&!r.ver)return`<p class="muted">${esc(r.msg)}</p>${r.c&&item.c?chartSVG(item.c,r.c):''}`;
+  const syl=[];item.py.replace(/[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+/g,w=>{(w.match(SYL)||[]).forEach(s=>syl.push(s));return w});
+  return`${chartSVG(item.c,r.c)}<div class="legend"><span style="color:var(--gold)">Her</span><span style="color:var(--ver)">You</span></div>
+  <div class="verdict">${r.ver.map((v,j)=>v.skip?`<div class="vs"><b class="py">${pyHTML(syl[j]||'')}</b>light tone</div>`:`<div class="vs ${v.ok?'ok':'bad'}"><b class="py">${pyHTML(syl[j]||'')}</b>${v.ok?'✓ tone '+v.exp:esc(v.tip)}</div>`).join('')}</div>
+  <p class="small muted">${r.ok===r.n?'All tones right. Try it faster, or move on.':'Listen once more, copy the shape, and try again.'}</p>`}
+function chartSVG(ref,me){const W=320,H=140,pad=10;const line=(a,col,w)=>{const L=a.length;let d='',pen=false;a.forEach((v,i)=>{if(v==null){pen=false;return}const x=pad+(W-2*pad)*i/Math.max(1,L-1),y=H/2-v*6;d+=(pen?'L':'M')+x.toFixed(1)+' '+Math.max(4,Math.min(H-4,y)).toFixed(1)+' ';pen=true});return`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`};
+  return`<svg class="coach-svg" viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#2c4170" stroke-dasharray="4 4"/>${line(ref,'#d9a441',5)}${me?line(me,'#e4574a',3):''}</svg>`}
+
+/* ---------- phrases ---------- */
+function renderPhrases(){
+  $('#view').innerHTML=`<h1>Phrases</h1><p class="sub">Everything from the lessons. Tap ▶ to hear it, or the mic to practice its tones.</p>
+  ${D.lessons.map(l=>`<h2>${esc(l.title)}</h2><div class="card" style="padding:2px 14px">${D.phrases.filter(p=>p.l===l.id).map(p=>`<div class="ph"><div class="t">${phHTML(p.hz,p.py)}<div class="en">${esc(p.en)}</div>${p.note?`<details><summary class="small muted">Note</summary><div class="note">${esc(p.note)}</div></details>`:''}</div><button class="ib play" data-clip="${p.a}" aria-label="Play">${playSvg}</button><button class="ib" data-pc="${esc(p.hz)}" aria-label="Practice tones">${micSvg}</button></div>`).join('')}</div>`).join('')}`;
+  document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{const l=D.phrases.filter(x=>x.l===D.phrases.find(p=>p.hz===b.dataset.pc).l);openCoach(l,l.findIndex(x=>x.hz===b.dataset.pc))})}
+
+/* ---------- settings ---------- */
+function renderSettings(){const s=S.set;
+  $('#view').innerHTML=`<h1>Settings</h1>
+  <div class="set"><label>Show pinyin<br><span class="small muted">The romanization with tone marks</span></label><button class="tog ${s.py?'on':''}" data-k="py" aria-label="Pinyin"></button></div>
+  <div class="set"><label>Color pinyin by tone<br><span class="small muted"><span style="color:var(--t1)">1</span> · <span style="color:var(--t2)">2</span> · <span style="color:var(--t3)">3</span> · <span style="color:var(--t4)">4</span></span></label><button class="tog ${s.color?'on':''}" data-k="color" aria-label="Color tones"></button></div>
+  <div class="set"><label>Show characters<br><span class="small muted">Off by default, since you’re learning to speak</span></label><button class="tog ${s.hz?'on':''}" data-k="hz" aria-label="Characters"></button></div>
+  <div class="set"><label>Wait for me at my turn<br><span class="small muted">Lessons pause until you tap ▶ or press play on your headphones</span></label><button class="tog ${s.wait?'on':''}" data-k="wait" aria-label="Wait for me"></button></div>
+  <h2>Audio</h2><div class="set"><label>Download all lessons for offline<br><span class="small muted" id="dlst">${S.dl?'Downloaded.':'About 25 MB. Otherwise each lesson saves the first time it plays.'}</span></label><button class="btn ghost" id="dla" style="width:auto;padding:10px 14px">${S.dl?'Refresh':'Download'}</button></div>
+  <h2>Progress</h2><p class="small muted">Saved on this phone, separate from your Korean progress. Copy it to move to another device.</p>
+  <div style="display:flex;gap:8px"><button class="btn ghost" id="cp">Copy progress</button><button class="btn ghost" id="ps">Paste progress</button></div>
+  <h2>Korean</h2><button class="btn ghost" id="sw">Switch to 세종 (Korean)</button>`;
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.set[b.dataset.k]=!S.set[b.dataset.k];save();render()});
+  $('#sw').onclick=goKorean;
+  $('#cp').onclick=()=>{const t=JSON.stringify({app:'shuo',v:1,les:S.les,pos:S.pos,coach:S.coach,set:S.set});(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied.'),()=>prompt('Copy this:',t))};
+  $('#ps').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){t=prompt('Paste your progress:')||''}
+    try{const o=JSON.parse(t);if(o.app!=='shuo')throw 0;for(const k in o.les||{})S.les[k]=S.les[k]||o.les[k];for(const k in o.coach||{})S.coach[k]=Math.max(S.coach[k]||0,o.coach[k]);Object.assign(S.pos,o.pos||{});save();toast('Progress merged.');render()}catch(e){toast('That doesn’t look like Shuō progress.')}};
+  $('#dla').onclick=async()=>{const st=$('#dlst');if(!('caches'in window))return toast('This browser can’t save audio offline.');
+    const urls=[...D.lessons.map(l=>'zh/'+l.id+'.m4a'),...new Set([...D.phrases,...D.coach.single,...D.coach.pairs].map(p=>'zh/p/'+p.a+'.m4a'))];
+    const c=await caches.open('sejong-audio-v1');let done=0,fail=0;const q=[...urls];
+    await Promise.all(Array.from({length:4},async()=>{while(q.length){const u=new URL(q.shift(),location.href).href;try{if(!(await c.match(u))){const r=await fetch(u);if(r.ok)await c.put(u,r);else fail++}}catch(e){fail++}done++;st.textContent=`Downloading… ${Math.round(100*done/urls.length)}%`}}));
+    S.dl=Date.now();save();st.textContent=fail?`Done, but ${fail} files didn’t download. Try again on Wi-Fi.`:'Downloaded. Everything plays offline now.'};
+}
+
+fetch('zh.json').then(r=>r.json()).then(j=>{D=j;render()}).catch(()=>{$('#view').innerHTML='<p class="muted">Couldn’t load the course. Connect to the internet once, then it works offline.</p>'});
+render();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // 세종 offline cache. Bump VERSION when the app or cards change.
-const VERSION = 'sejong-v15';
+const VERSION = 'sejong-v16';
 const AUDIO = 'sejong-audio-v1'; // kept across app updates
-const CORE = ['./', 'index.html', 'cards.json', 'stories.json', 'talk.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CORE = ['./', 'index.html', 'cards.json', 'stories.json', 'talk.json', 'zh.html', 'zh.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
@@ -14,7 +14,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (url.origin !== location.origin && !isFont) return;
-  if (/\/(audio|talk)\/[^/]+\.m4a$/.test(url.pathname)) { e.respondWith(media(req, url)); return; }
+  if (/\/(audio|talk|zh)\/(?:p\/)?[^/]+\.m4a$/.test(url.pathname)) { e.respondWith(media(req, url)); return; }
   e.respondWith(caches.open(VERSION).then(async cache => {
     const key = req.mode === 'navigate' ? 'index.html' : req;
     const cached = await cache.match(key, { ignoreSearch: req.mode === 'navigate' });
