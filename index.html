@@ -308,7 +308,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 6 · Mandarin app (说 Shuō)';
+const APP_VERSION='Dec 6 · button sounds, offline fix';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -369,7 +369,7 @@ function practiceToday(id){rollDay();const it=S.items[id]??={};let msg;
   if(it.k)delete it.k;
   if(it.r){if(it.r[2]>today())it.r[2]=today();msg='Added to today’s reviews.'}
   else{S.day.add=[...(S.day.add||[]).filter(x=>x!==id),id];markSettings();msg='Added to today’s cards.'}
-  markItem(id);toast(msg);setTimeout(()=>cheer('practice'),100)}
+  markItem(id);toast(msg);sfx('add');setTimeout(()=>cheer('practice'),100)}
 function buildOrder(){
   const by={};for(const c of CARDS)if(c.c!=='reading')(by[c.c]??=[]).push(c);
   const keys=S.set.focus.length?S.set.focus:Object.keys(by);
@@ -408,9 +408,9 @@ function playClip(text){return new Promise((res,rej)=>{if(!clipsOK)return rej();
   AUD.onplaying=()=>{if(tok===audTok)spkState(true)};AUD.onended=()=>tok===audTok&&end(true);AUD.onerror=()=>tok===audTok&&end(false);
   AUD.onpause=()=>{if(tok===audTok&&!AUD.ended)end(true)};
   AUD.src='audio/'+cyrb53(text)+'.m4a';AUD.playbackRate=clipRate();try{AUD.preservesPitch=true}catch(e){}
-  const p=AUD.play();if(p&&p.catch)p.catch(()=>tok===audTok&&end(false))})}
+  sessionType('playback');const p=AUD.play();if(p&&p.catch)p.catch(()=>tok===audTok&&end(false))})}
 function speak(text){try{talkPause()}catch(e){}playClip(text).catch(()=>speakDevice(text))}
-function speakDevice(text){
+function speakDevice(text){sessionType('playback');
   const ss=('speechSynthesis'in window)?window.speechSynthesis:null;
   if(!ss){if(!speakTTS(text))toast('Audio isn’t supported in this view.');return}
   if(!koVoice)loadVoices();
@@ -562,7 +562,7 @@ function openTalk(id){const sc=TALK.find(x=>x.id===id);if(!sc)return;stopAudio()
   renderTalkP()}
 const talkRate=()=>S.set.talkRate||0.9;
 function talkPlay(){if(!tk)return;stopAudio();if(tk.wait!=null){const sg=tk.sc.seg.find(s=>s[3]===tk.wait&&s[2]==='ans');tk.passed=tk.wait;tk.wait=null;if(sg)TA.currentTime=sg[0]}
-  TA.playbackRate=talkRate();TA.play().catch(()=>toast('Couldn’t play. Check your connection the first time.'));talkTick(true)}
+  TA.playbackRate=talkRate();sessionType('playback');TA.play().catch(()=>toast('Couldn’t play. Check your connection the first time.'));talkTick(true)}
 function talkSeek(d){if(tk){tk.wait=null;tk.passed=-1}TA.currentTime=Math.max(0,Math.min(TA.duration||1e9,TA.currentTime+d));talkTick()}
 function talkPause(){if(tk&&!TA.paused)TA.pause()}
 function closeTalk(){TA.pause();tk=null;$('#talk').classList.remove('open');if(tab==='talk')renderTalk()}
@@ -630,7 +630,43 @@ const MASCOT={
  해님:`<svg class="mascot" viewBox="0 0 120 120"><g stroke="#ffb020" stroke-width="6" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="60" y1="10" x2="60" y2="20" transform="rotate(${a} 60 64)"/>`).join('')}</g><circle cx="60" cy="64" r="34" fill="#ffd34d"/>${FACE(58,'#7a3b0a','#ff8a5c')}</svg>`};
 const SFX=['짝짝짝','두둥!','와아~','오오!','쾅!','뿅!','띠용','후훗'];
 let actx=null;
-function chime(){if(!S.set.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[[1318.5,0],[1760,.11],[2093,.22]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.5);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.55)})}catch(e){}}
+/* ---------- button sound effects (respect the ringer switch on iPhone) ---------- */
+let sfxCtx=null,tapT=0,sfxBusy=()=>false;
+function sfxOn(){return S.set.sfx!==false}
+function sessionType(t){try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
+function sfx(name){
+  if(name!=='tap')clearTimeout(tapT);
+  if(!sfxOn())return;
+  try{
+    if(!sfxBusy())sessionType('ambient');            // ambient = silent when the ringer is off
+    sfxCtx=sfxCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(sfxCtx.state==='suspended')sfxCtx.resume();
+    const t=sfxCtx.currentTime+.005,out=sfxCtx.createGain();out.gain.value=.55;out.connect(sfxCtx.destination);
+    const note=(f,d,len,vol,type='sine',bend=0)=>{const o=sfxCtx.createOscillator(),g=sfxCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,t+d);if(bend)o.frequency.exponentialRampToValueAtTime(f*bend,t+d+len);
+      g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(vol,t+d+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d+len);o.connect(g).connect(out);o.start(t+d);o.stop(t+d+len+.02)};
+    const noise=(d,len,vol,freq)=>{const n=Math.floor(sfxCtx.sampleRate*len),b=sfxCtx.createBuffer(1,n,sfxCtx.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);
+      const s=sfxCtx.createBufferSource(),f=sfxCtx.createBiquadFilter(),g=sfxCtx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.value=vol;s.connect(f).connect(g).connect(out);s.start(t+d)};
+    ({
+      tap:()=>note(1800,0,.035,.06,'triangle'),
+      flip:()=>{noise(0,.09,.35,2400);note(660,.02,.08,.08,'triangle',1.5)},
+      again:()=>{note(392,0,.12,.16,'triangle');note(294,.09,.18,.14,'triangle')},
+      hard:()=>note(523.3,0,.14,.13,'triangle'),
+      good:()=>{note(659.3,0,.1,.13,'triangle');note(880,.07,.16,.13,'triangle')},
+      easy:()=>{note(784,0,.09,.11,'triangle');note(1046.5,.06,.1,.11,'triangle');note(1568,.12,.2,.08,'sine')},
+      know:()=>{note(1318.5,0,.18,.1,'sine');note(1975.5,.08,.3,.08,'sine')},
+      right:()=>{note(880,0,.09,.12,'triangle');note(1318.5,.07,.22,.12,'triangle')},
+      wrong:()=>{note(220,0,.16,.14,'square',.85);note(207.7,.1,.2,.1,'square',.85)},
+      add:()=>{note(1046.5,0,.08,.1,'triangle');note(1396.9,.05,.14,.1,'triangle')},
+      done:()=>[523.3,659.3,784,1046.5].forEach((f,i)=>note(f,i*.08,.3,.1,'triangle')),
+      rec:()=>note(987.8,0,.08,.1,'sine'),
+    })[name]();
+  }catch(e){}
+}
+// a soft tick for any other button; specific sounds cancel it
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a,[role=button]');if(b&&!b.hasAttribute('data-nosfx')&&!b.hasAttribute('data-say')){clearTimeout(tapT);tapT=setTimeout(()=>sfx('tap'),0)}},true);
+
+sfxBusy=()=>!AUD.paused||(typeof TA!=='undefined'&&!TA.paused)||!!(typeof hf!=='undefined'&&hf&&hf.playing);
+function chime(){if(!sfxOn())return;sessionType('ambient');try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[[1318.5,0],[1760,.11],[2093,.22]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.12,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.5);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.55)})}catch(e){}}
 let cheerT=0,cheerLvl=0;
 const pickr=a=>a[Math.floor(Math.random()*a.length)];
 function cheer(kind,custom){
@@ -682,12 +718,12 @@ function renderStudy(){
   if($('#know'))$('#know').onclick=()=>markKnown(id);
   attachCard(sess.shown);
   if(sess.shown){el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>answer(+b.dataset.g));$('#ask').onclick=()=>openChat(cardContext(c,dir),c.ko,starters(c));if(S.set.autoplay)speak(c.ko)}
-  else{$('#show').onclick=()=>{sess.shown=true;renderStudy()};if($('#hint'))$('#hint').onclick=()=>{sess.hint=true;renderStudy()};if(S.set.autoplay&&dir==='r')speak(c.ko)}
+  else{$('#show').onclick=()=>{sfx('flip');sess.shown=true;renderStudy()};if($('#hint'))$('#hint').onclick=()=>{sess.hint=true;renderStudy()};if(S.set.autoplay&&dir==='r')speak(c.ko)}
   el.querySelector('.sbody').scrollTop=0;
 }
 function attachCard(shown){
   const fc=$('#fc');if(!fc)return;
-  if(!shown){fc.onclick=e=>{if(e.target.closest('button'))return;sess.shown=true;renderStudy()};return}
+  if(!shown){fc.onclick=e=>{if(e.target.closest('button'))return;sfx('flip');sess.shown=true;renderStudy()};return}
   fc.style.touchAction='pan-y';let st=null;
   const stamps=fc.querySelectorAll('.stamp');
   fc.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;st={x:e.clientX,y:e.clientY,id:e.pointerId,drag:false}});
@@ -699,7 +735,7 @@ function attachCard(shown){
     else{fc.style.transform='';stamps.forEach(s=>s.style.opacity=0)}};
   fc.addEventListener('pointerup',end);fc.addEventListener('pointercancel',e=>{st=null;fc.classList.remove('dragging');fc.style.transform='';stamps.forEach(s=>s.style.opacity=0)});
 }
-function answer(g){
+function answer(g){sfx(['again','hard','good','easy'][g-1]);
   const key=sess.q[sess.i],[id,dir]=key.split('|');const it=S.items[id]??={};const prev=it[dir]?[...it[dir]]:null;
   it[dir]=sched(prev,g,Date.now());
   sess.run=g>=3?(sess.run||0)+1:0;const nowS=it[dir][0];
@@ -715,7 +751,7 @@ function answer(g){
   sess.i++;sess.done++;sess.shown=false;sess.hint=false;
   markItem(id);markSettings();renderStudy();
 }
-function markKnown(id){sess.kn=(sess.kn||0)+1;setTimeout(()=>cheer(sess.kn%3===0?'knownRun':'known'),150);
+function markKnown(id){sfx('know');sess.kn=(sess.kn||0)+1;setTimeout(()=>cheer(sess.kn%3===0?'knownRun':'known'),150);
   const it=S.items[id]??={};it.k=1;sess.undo={id,dir:'r',prev:null,i:sess.i,ins:-1,known:true};
   sess.q.splice(sess.i,1);
   const extra=newCands().find(x=>!sess.q.includes(x+'|r'));
@@ -904,7 +940,7 @@ function renderOQ(){
   document.querySelectorAll('[data-self]').forEach(b=>b.onclick=()=>{const v=+b.dataset.self;answerOQ(v===2,{self:v,partial:v===1})});
   if($('#qnext'))$('#qnext').onclick=()=>{oq.i++;oq.state=null;renderOQ();window.scrollTo(0,0)};
 }
-function answerOQ(ok,extra){const q=oq.qs[oq.i];oq.run=ok?(oq.run||0)+1:0;if(oq.run&&oq.run%3===0&&extra.self==null)setTimeout(()=>cheer('combo'),150);oq.state={ok,...extra};oq.res[oq.i]={ok,partial:!!extra.partial,id:q.id};
+function answerOQ(ok,extra){sfx(ok?'right':'wrong');const q=oq.qs[oq.i];oq.run=ok?(oq.run||0)+1:0;if(oq.run&&oq.run%3===0&&extra.self==null)setTimeout(()=>cheer('combo'),150);oq.state={ok,...extra};oq.res[oq.i]={ok,partial:!!extra.partial,id:q.id};
   if(q.type==='trans'&&extra.self!=null){oq.i++;oq.state=null;renderOQ();window.scrollTo(0,0);return}renderOQ()}
 function renderOQDone(){
   if(!oq.saved){oq.saved=1;const score=oq.res.reduce((a,r)=>a+(r.ok?1:r.partial?.5:0),0);oq.score=score;const fr=score/oq.qs.length;setTimeout(()=>cheer(fr===1?'quizperfect':fr>=.8?'quizgreat':fr>=.5?'quizok':'quizlow'),250);
@@ -961,7 +997,7 @@ function renderSettings(){
    <div class="set"><label>New cards per day<br><span class="small muted">Recall-in-Korean cards follow the same limit</span></label><div class="step"><button id="nm" aria-label="Fewer">−</button><output id="nv">${s.newPerDay}</output><button id="np" aria-label="More">+</button></div></div>
    <div class="set"><label>Review strictness<br><span class="small muted">Higher means more frequent reviews</span></label><select id="ret" style="min-height:44px;border-radius:10px;padding:0 8px;background:var(--soft);border:0">${[[0.85,'Relaxed'],[0.9,'Balanced'],[0.95,'Strict']].map(([v,l])=>`<option value="${v}" ${s.ret==v?'selected':''}>${l}</option>`).join('')}</select></div>
    <div class="set"><label>Celebration pop-ups</label><button class="switch ${s.cheers!==false?'on':''}" id="chs" role="switch" aria-label="Celebration pop-ups"></button></div>
-   <div class="set"><label>Sound effects</label><button class="switch ${s.sound?'on':''}" id="snd" role="switch" aria-label="Sound effects"></button></div>
+   <div class="set"><label>Sound effects<br><span class="small muted">Little sounds on buttons. Silent when your ringer is off.</span></label><button class="switch ${s.sfx!==false?'on':''}" id="snd" role="switch" aria-label="Sound effects"></button></div>
    <div class="set"><label>Play audio automatically</label><button class="switch ${s.autoplay?'on':''}" id="ap" role="switch" aria-checked="${s.autoplay}" aria-label="Autoplay audio"></button></div>
    <div class="set"><label>Speech speed</label><div class="step"><button id="rm" aria-label="Slower">−</button><output>${clipRate().toFixed(1)}×</output><button id="rp" aria-label="Faster">+</button></div></div>
    <h2>Focus on themes</h2><p class="small muted" style="margin-top:-4px">New cards come from these themes. Leave all off to mix everything.</p>
@@ -973,7 +1009,7 @@ function renderSettings(){
   const up=()=>{markSettings();renderSettings()};
   $('#nm').onclick=()=>{s.newPerDay=Math.max(0,s.newPerDay-5);up()};$('#np').onclick=()=>{s.newPerDay=Math.min(60,s.newPerDay+5);up()};
   $('#ret').onchange=e=>{s.ret=+e.target.value;markSettings()};
-  $('#chs').onclick=()=>{s.cheers=s.cheers===false;up();if(s.cheers)cheer('streak')};$('#snd').onclick=()=>{s.sound=!s.sound;up();chime()};
+  $('#chs').onclick=()=>{s.cheers=s.cheers===false;up();if(s.cheers)cheer('streak')};$('#snd').onclick=()=>{s.sfx=s.sfx===false;up();sfx('good')};
   $('#ap').onclick=()=>{s.autoplay=!s.autoplay;up()};
   if($('#dla'))$('#dla').onclick=downloadAudio;
   $('#rm').onclick=()=>{s.rate=Math.max(0.5,+(s.rate-0.1).toFixed(2));up()};$('#rp').onclick=()=>{s.rate=Math.min(1.3,+(s.rate+0.1).toFixed(2));up();speak('천천히 말씀해 주세요.')};

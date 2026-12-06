@@ -118,12 +118,48 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2800)}
 const cyrb53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
 const KEY='shuo-v1';
-const S={set:{py:true,hz:false,color:true,wait:true,rate:0.9},les:{},pos:{},coach:{}};
-try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){Object.assign(S,j);S.set=Object.assign({py:true,hz:false,color:true,wait:true,rate:0.9},j.set||{})}}catch(e){}
+const S={set:{py:true,hz:false,color:true,wait:true,rate:0.9,sfx:true},les:{},pos:{},coach:{}};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){Object.assign(S,j);S.set=Object.assign({py:true,hz:false,color:true,wait:true,rate:0.9,sfx:true},j.set||{})}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let D=null,tab='lessons';
+setTimeout(()=>{sfxBusy=()=>!AUD.paused||!LA.paused},0);
 const playSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
 const micSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>';
+
+/* ---------- button sound effects (respect the ringer switch on iPhone) ---------- */
+let sfxCtx=null,tapT=0,sfxBusy=()=>false;
+function sfxOn(){return S.set.sfx!==false}
+function sessionType(t){try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
+function sfx(name){
+  if(name!=='tap')clearTimeout(tapT);
+  if(!sfxOn())return;
+  try{
+    if(!sfxBusy())sessionType('ambient');            // ambient = silent when the ringer is off
+    sfxCtx=sfxCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(sfxCtx.state==='suspended')sfxCtx.resume();
+    const t=sfxCtx.currentTime+.005,out=sfxCtx.createGain();out.gain.value=.55;out.connect(sfxCtx.destination);
+    const note=(f,d,len,vol,type='sine',bend=0)=>{const o=sfxCtx.createOscillator(),g=sfxCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,t+d);if(bend)o.frequency.exponentialRampToValueAtTime(f*bend,t+d+len);
+      g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(vol,t+d+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d+len);o.connect(g).connect(out);o.start(t+d);o.stop(t+d+len+.02)};
+    const noise=(d,len,vol,freq)=>{const n=Math.floor(sfxCtx.sampleRate*len),b=sfxCtx.createBuffer(1,n,sfxCtx.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);
+      const s=sfxCtx.createBufferSource(),f=sfxCtx.createBiquadFilter(),g=sfxCtx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.value=vol;s.connect(f).connect(g).connect(out);s.start(t+d)};
+    ({
+      tap:()=>note(1800,0,.035,.06,'triangle'),
+      flip:()=>{noise(0,.09,.35,2400);note(660,.02,.08,.08,'triangle',1.5)},
+      again:()=>{note(392,0,.12,.16,'triangle');note(294,.09,.18,.14,'triangle')},
+      hard:()=>note(523.3,0,.14,.13,'triangle'),
+      good:()=>{note(659.3,0,.1,.13,'triangle');note(880,.07,.16,.13,'triangle')},
+      easy:()=>{note(784,0,.09,.11,'triangle');note(1046.5,.06,.1,.11,'triangle');note(1568,.12,.2,.08,'sine')},
+      know:()=>{note(1318.5,0,.18,.1,'sine');note(1975.5,.08,.3,.08,'sine')},
+      right:()=>{note(880,0,.09,.12,'triangle');note(1318.5,.07,.22,.12,'triangle')},
+      wrong:()=>{note(220,0,.16,.14,'square',.85);note(207.7,.1,.2,.1,'square',.85)},
+      add:()=>{note(1046.5,0,.08,.1,'triangle');note(1396.9,.05,.14,.1,'triangle')},
+      done:()=>[523.3,659.3,784,1046.5].forEach((f,i)=>note(f,i*.08,.3,.1,'triangle')),
+      rec:()=>note(987.8,0,.08,.1,'sine'),
+    })[name]();
+  }catch(e){}
+}
+// a soft tick for any other button; specific sounds cancel it
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,a,[role=button]');if(b&&!b.hasAttribute('data-nosfx')&&!b.hasAttribute('data-clip')&&b.id!=='rec'){clearTimeout(tapT);tapT=setTimeout(()=>sfx('tap'),0)}},true);
 
 /* ---------- pinyin coloring ---------- */
 const TM={'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,'ǐ':3,'ì':4,'ō':1,'ó':2,'ǒ':3,'ò':4,'ū':1,'ú':2,'ǔ':3,'ù':4,'ǖ':1,'ǘ':2,'ǚ':3,'ǜ':4};
@@ -135,7 +171,7 @@ function phHTML(hz,py,cls=''){return`${S.set.py?`<div class="py ${cls}">${pyHTML
 /* ---------- audio ---------- */
 const AUD=new Audio();AUD.preload='auto';let audBtn=null;
 function playClip(hash,btn){if(lp&&!LA.paused)LA.pause();if(audBtn)audBtn.classList.remove('on');audBtn=btn||null;if(btn)btn.classList.add('on');
-  AUD.src='zh/p/'+hash+'.m4a';AUD.playbackRate=1;AUD.onended=AUD.onerror=()=>{if(audBtn)audBtn.classList.remove('on');audBtn=null};AUD.play().catch(()=>toast('Couldn’t play. Connect once so the audio can download.'))}
+  AUD.src='zh/p/'+hash+'.m4a';AUD.playbackRate=1;sessionType('playback');AUD.onended=AUD.onerror=()=>{if(audBtn)audBtn.classList.remove('on');audBtn=null};AUD.play().catch(()=>toast('Couldn’t play. Connect once so the audio can download.'))}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-clip]');if(b){e.stopPropagation();playClip(b.dataset.clip,b)}},true);
 
 /* ---------- tabs ---------- */
@@ -169,14 +205,14 @@ function openLesson(id){const L=D.lessons.find(x=>x.id===id);if(!L)return;AUD.pa
   const el=$('#player');el.classList.add('open');LA.src='zh/'+id+'.m4a';LA.playbackRate=S.set.rate;try{LA.preservesPitch=true}catch(e){}
   LA.onloadedmetadata=()=>{const p=S.pos[id]||0;if(p>5&&p<L.dur-5){LA.currentTime=Math.max(0,segStart(p))}};
   LA.ontimeupdate=lessonTick;LA.onplay=LA.onpause=()=>{ctlBtn();if(lp){S.pos[lp.L.id]=LA.currentTime;save()}};
-  LA.onended=()=>{const first=!S.les[id];S.les[id]=Date.now();delete S.pos[id];save();ctlBtn();pop(first?'太棒了！':'好极了！',first?'Lesson complete!':'Done again — nice.')};
+  LA.onended=()=>{sfx('done');const first=!S.les[id];S.les[id]=Date.now();delete S.pos[id];save();ctlBtn();pop(first?'太棒了！':'好极了！',first?'Lesson complete!':'Done again — nice.')};
   try{if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:L.title,artist:'Shuō · Mandarin',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
     navigator.mediaSession.setActionHandler('play',lessonPlay);navigator.mediaSession.setActionHandler('pause',()=>LA.pause());
     navigator.mediaSession.setActionHandler('seekbackward',()=>lseek(-10));navigator.mediaSession.setActionHandler('seekforward',()=>lseek(10))}}catch(e){}
   renderPlayer()}
 function segStart(t){const s=lp.L.seg;let st=0;for(const x of s){if(x[0]>t)break;if(x[2]==='n'||x[2]==='q')st=x[0]}return st}
 function lessonPlay(){if(!lp)return;AUD.pause();if(lp.wait!=null){const i=lp.L.seg.indexOf(lp.wait);const nx=lp.L.seg[i+1];lp.passed=i;lp.wait=null;if(nx)LA.currentTime=nx[0]}
-  LA.playbackRate=S.set.rate;LA.play().catch(()=>toast('Couldn’t play. Connect once so the lesson can download.'));lessonTick(true)}
+  LA.playbackRate=S.set.rate;sessionType('playback');LA.play().catch(()=>toast('Couldn’t play. Connect once so the lesson can download.'));lessonTick(true)}
 function lseek(d){if(!lp)return;lp.wait=null;lp.passed=-1;LA.currentTime=Math.max(0,Math.min(lp.L.dur,LA.currentTime+d));lessonTick(true)}
 function closeLesson(){if(lp){S.pos[lp.L.id]=LA.currentTime;save()}LA.pause();lp=null;$('#player').classList.remove('open');render()}
 function ctlBtn(){const b=$('#lpl');if(b){b.textContent=LA.paused?'▶':'❚❚';b.setAttribute('aria-label',LA.paused?'Play':'Pause')}}
@@ -260,11 +296,11 @@ async function startRec(){
   recNode.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);recBuf.push(new Float32Array(d));let r=0;for(let i=0;i<d.length;i+=4)r+=d[i]*d[i];r=Math.sqrt(r/(d.length/4));
     if(r>0.02){speech=true;quiet=0}else if(speech)quiet+=d.length/recSR;
     const el=(performance.now()-t0)/1000;if((speech&&quiet>0.8)||el>5)stopRec()};
-  recSrc.connect(recNode);recNode.connect(actx.destination);co.rec=true;renderCoach()}
+  recSrc.connect(recNode);recNode.connect(actx.destination);co.rec=true;sfx('rec');renderCoach()}
 function stopRec(cancel){if(!recNode)return;try{recNode.disconnect();recSrc.disconnect()}catch(e){}recNode=null;if(!co)return;co.rec=false;
   if(cancel)return;let n=0;for(const b of recBuf)n+=b.length;const x=new Float32Array(n);let o=0;for(const b of recBuf){x.set(b,o);o+=b.length}
   co.res=analyze(x,recSR,co.list[co.i]);renderCoach();
-  if(co.res&&co.res.ok!=null){const it=co.list[co.i];const sc=co.res.ok/co.res.n;S.coach[it.hz]=Math.max(S.coach[it.hz]||0,sc);save();if(sc===1)pop(['完美！','很好！','对了！'][Math.floor(Math.random()*3)],'All tones right')}}
+  if(co.res&&co.res.ok!=null){const it=co.list[co.i];const sc=co.res.ok/co.res.n;sfx(sc===1?'right':sc>=.5?'good':'again');S.coach[it.hz]=Math.max(S.coach[it.hz]||0,sc);save();if(sc===1)pop(['完美！','很好！','对了！'][Math.floor(Math.random()*3)],'All tones right')}}
 function playBuf(x){const b=actx.createBuffer(1,x.length,recSR);b.getChannelData(0).set(x);const s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start()}
 
 /* pitch: YIN at ~22 kHz, 10 ms hop, parabolic interpolation, octave-jump repair */
@@ -332,11 +368,15 @@ function renderSettings(){const s=S.set;
   <div class="set"><label>Show pinyin<br><span class="small muted">The romanization with tone marks</span></label><button class="tog ${s.py?'on':''}" data-k="py" aria-label="Pinyin"></button></div>
   <div class="set"><label>Color pinyin by tone<br><span class="small muted"><span style="color:var(--t1)">1</span> · <span style="color:var(--t2)">2</span> · <span style="color:var(--t3)">3</span> · <span style="color:var(--t4)">4</span></span></label><button class="tog ${s.color?'on':''}" data-k="color" aria-label="Color tones"></button></div>
   <div class="set"><label>Show characters<br><span class="small muted">Off by default, since you’re learning to speak</span></label><button class="tog ${s.hz?'on':''}" data-k="hz" aria-label="Characters"></button></div>
+  <div class="set"><label>Sound effects<br><span class="small muted">Little sounds on buttons. Silent when your ringer is off.</span></label><button class="tog ${s.sfx!==false?'on':''}" data-k="sfx" aria-label="Sound effects"></button></div>
   <div class="set"><label>Wait for me at my turn<br><span class="small muted">Lessons pause until you tap ▶ or press play on your headphones</span></label><button class="tog ${s.wait?'on':''}" data-k="wait" aria-label="Wait for me"></button></div>
   <h2>Audio</h2><div class="set"><label>Download all lessons for offline<br><span class="small muted" id="dlst">${S.dl?'Downloaded.':'About 13 MB. Otherwise each lesson saves the first time it plays.'}</span></label><button class="btn ghost" id="dla" style="width:auto;padding:10px 14px">${S.dl?'Refresh':'Download'}</button></div>
   <h2>Progress</h2><p class="small muted">Saved on this phone, separate from your Korean progress. Copy it to move to another device.</p>
   <div style="display:flex;gap:8px"><button class="btn ghost" id="cp">Copy progress</button><button class="btn ghost" id="ps">Paste progress</button></div>
-  <h2>Korean</h2><button class="btn ghost" id="sw">Switch to 세종 (Korean)</button>`;
+  <h2>App</h2><button class="btn ghost" id="upd">Check for updates</button><p class="small muted" id="updst" style="text-align:center"></p>
+  <button class="btn ghost" id="sw" style="margin-top:8px">Switch to 세종 (Korean)</button>`;
+  $('#upd').onclick=async()=>{const st=$('#updst');try{const r=await navigator.serviceWorker.getRegistration();if(!r){st.textContent='Updates aren’t available here.';return}st.textContent='Checking…';updating=true;await r.update();
+    setTimeout(()=>{if(!r.installing&&!r.waiting){st.textContent='You’re up to date.';updating=false}},2500)}catch(e){st.textContent='Couldn’t check. Are you online?'}};
   document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.set[b.dataset.k]=!S.set[b.dataset.k];save();render()});
   $('#sw').onclick=goKorean;
   $('#cp').onclick=()=>{const t=JSON.stringify({app:'shuo',v:1,les:S.les,pos:S.pos,coach:S.coach,set:S.set});(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied.'),()=>prompt('Copy this:',t))};
@@ -349,6 +389,8 @@ function renderSettings(){const s=S.set;
     S.dl=Date.now();save();st.textContent=fail?`Done, but ${fail} files didn’t download. Try again on Wi-Fi.`:'Downloaded. Everything plays offline now.'};
 }
 
+let updating=false;
+if('serviceWorker'in navigator&&/github\.io$|localhost$/.test(location.hostname)){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updating)location.reload()});navigator.serviceWorker.register('sw.js').catch(()=>{})}
 fetch('zh.json').then(r=>r.json()).then(j=>{D=j;render()}).catch(()=>{$('#view').innerHTML='<p class="muted">Couldn’t load the course. Connect to the internet once, then it works offline.</p>'});
 render();
 </script>

@@ -1,5 +1,5 @@
 // 세종 offline cache. Bump VERSION when the app or cards change.
-const VERSION = 'sejong-v16';
+const VERSION = 'sejong-v17';
 const AUDIO = 'sejong-audio-v1'; // kept across app updates
 const CORE = ['./', 'index.html', 'cards.json', 'stories.json', 'talk.json', 'zh.html', 'zh.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
@@ -16,7 +16,8 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin && !isFont) return;
   if (/\/(audio|talk|zh)\/(?:p\/)?[^/]+\.m4a$/.test(url.pathname)) { e.respondWith(media(req, url)); return; }
   e.respondWith(caches.open(VERSION).then(async cache => {
-    const key = req.mode === 'navigate' ? 'index.html' : req;
+    const page = /zh\.html$/.test(url.pathname) ? 'zh.html' : 'index.html';
+    const key = req.mode === 'navigate' ? page : req;
     const cached = await cache.match(key, { ignoreSearch: req.mode === 'navigate' });
     const fresh = fetch(req).then(res => {
       if (res && (res.ok || res.type === 'opaque')) cache.put(key, res.clone());
