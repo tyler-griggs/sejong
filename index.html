@@ -261,6 +261,8 @@ nav button.on{color:var(--red)}
 .tl.now{border-color:var(--red);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 25%,transparent)}
 .tl.think .tcue::after{content:" · your turn — say it out loud";color:var(--red);font-weight:700}
 .tko{font-size:18px}.tl small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.dots{letter-spacing:4px;color:var(--mut);font-size:12px}
+.twait{margin-top:8px;font-weight:700;color:var(--red);font-size:14px}
+.tl.think .tcue::after{content:none}
 .tcue{font-size:14px;color:var(--ink)}.tans{margin-top:6px;font-size:13px;color:var(--mut);text-decoration:underline dotted}.tans.on{text-decoration:none;color:var(--ink)}.tans.on .ko{font-size:18px;display:block}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;display:none;max-width:90vw}
 </style>
@@ -305,7 +307,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 6 · 원고지 colors fix';
+const APP_VERSION='Dec 6 · Talk waits for you';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -550,36 +552,44 @@ function renderTalk(){
   <h2>Word listening</h2><button class="act" id="toHF" style="width:100%;flex-direction:row;justify-content:space-between;align-items:center"><span style="display:flex;flex-direction:column;gap:2px;text-align:left"><b style="font-size:16px;color:var(--ink)">Review words by ear</b><span>Korean → English → example sentence, for words you’ve studied</span></span><span style="font-size:20px">▶</span></button>`;
   document.querySelectorAll('[data-ts]').forEach(b=>b.onclick=()=>openTalk(b.dataset.ts));$('#toHF').onclick=openHF;
 }
-function openTalk(id){const sc=TALK.find(x=>x.id===id);if(!sc)return;stopAudio();tk={sc,show:false,rev:{},cur:-2};
+function openTalk(id){const sc=TALK.find(x=>x.id===id);if(!sc)return;stopAudio();tk={sc,show:false,rev:{},cur:-2,wait:null,passed:-1};S.set.talkWait=S.set.talkWait!==false;
   let el=$('#talk');if(!el){el=document.createElement('section');el.id='talk';document.body.appendChild(el)}
-  el.classList.add('open');TA.src='talk/'+id+'.m4a';TA.playbackRate=clipRate();try{TA.preservesPitch=true}catch(e){}
+  el.classList.add('open');TA.src='talk/'+id+'.m4a';TA.playbackRate=talkRate();try{TA.preservesPitch=true}catch(e){}
   TA.ontimeupdate=talkTick;TA.onplay=TA.onpause=()=>talkBtn();TA.onended=()=>{S.talk=S.talk||{};const first=!S.talk[id];S.talk[id]=Date.now();markSettings();talkBtn();if(first)cheer('talk');else cheer('done',['끝까지 해냈다!','Finished the scene!'])};
   try{if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:sc.t+' · '+sc.te,artist:'세종 Talk',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
-    navigator.mediaSession.setActionHandler('seekbackward',()=>talkSeek(-10));navigator.mediaSession.setActionHandler('seekforward',()=>talkSeek(10))}}catch(e){}
+    navigator.mediaSession.setActionHandler('play',talkPlay);navigator.mediaSession.setActionHandler('pause',()=>TA.pause());navigator.mediaSession.setActionHandler('seekbackward',()=>talkSeek(-10));navigator.mediaSession.setActionHandler('seekforward',()=>talkSeek(10))}}catch(e){}
   renderTalkP()}
-function talkSeek(d){TA.currentTime=Math.max(0,Math.min(TA.duration||1e9,TA.currentTime+d));talkTick()}
+const talkRate=()=>S.set.talkRate||0.9;
+function talkPlay(){if(!tk)return;stopAudio();if(tk.wait!=null){const sg=tk.sc.seg.find(s=>s[3]===tk.wait&&s[2]==='ans');tk.passed=tk.wait;tk.wait=null;if(sg)TA.currentTime=sg[0]}
+  TA.playbackRate=talkRate();TA.play().catch(()=>toast('Couldn’t play. Check your connection the first time.'));talkTick(true)}
+function talkSeek(d){if(tk){tk.wait=null;tk.passed=-1}TA.currentTime=Math.max(0,Math.min(TA.duration||1e9,TA.currentTime+d));talkTick()}
 function talkPause(){if(tk&&!TA.paused)TA.pause()}
 function closeTalk(){TA.pause();tk=null;$('#talk').classList.remove('open');if(tab==='talk')renderTalk()}
 function talkBtn(){const b=$('#tpl');if(b){b.textContent=TA.paused?'▶':'❚❚';b.setAttribute('aria-label',TA.paused?'Play':'Pause')}}
 function renderTalkP(){const {sc}=tk,el=$('#talk');
   el.innerHTML=`<div class="stop"><button class="x" id="tx" aria-label="Close">×</button><div class="prog"><i id="tprog"></i></div><span class="small muted" id="ttime">0:00 / ${fmtT(sc.dur)}</span></div>
   <div class="tbody" id="tbody"><p class="eyebrow">${esc(sc.who)} · <span class="ko">${sc.reg}</span></p><h1 class="ko" style="margin:2px 0 4px">${esc(sc.t)}</h1><p class="small muted" style="margin:0 0 14px">${esc(sc.setup)}</p>
-   <div class="chips" style="margin-bottom:10px"><button class="chip ${tk.show?'on':''}" id="tshow">Show their Korean</button></div>
+   <div class="chips" style="margin-bottom:10px"><button class="chip ${tk.show?'on':''}" id="tshow">Show their Korean</button><button class="chip ${S.set.talkWait?'on':''}" id="twait">Wait for me</button>${[0.8,0.9,1].map(r=>`<button class="chip ${talkRate()===r?'on':''}" data-tr="${r}">${r}×</button>`).join('')}</div>
+   <p class="small muted" style="margin:0 0 10px">${S.set.talkWait?'At your turn it stops and waits. Answer out loud, then tap ▶ — or press play on your headphones — to hear one way to say it.':'It keeps going and leaves a pause for you to answer.'}</p>
    ${sc.lines.map((ln,i)=>ln[0]==='me'?`<div class="tl me" data-i="${i}"><div class="tcue">Your turn: ${esc(ln[1])}</div><div class="tans ${tk.rev[i]?'on':''}" data-rev="${i}">${tk.rev[i]?`<span class="ko">${esc(ln[2])}</span><small>${esc(ln[3])}</small>`:'Tap to see one way to say it'}</div></div>`
      :`<div class="tl o" data-i="${i}"><div class="tko ko">${tk.show?esc(ln[1]):'<span class="dots">● ● ●</span>'}</div><small>${tk.show?esc(ln[2]):''}</small></div>`).join('')}
    <p class="small muted" style="margin:18px 0 0">You can lock your phone — it keeps playing. Tap any line to jump to it.</p></div>
   <div class="hfctl"><button id="tb" aria-label="Back 10 seconds">↺10</button><button class="main" id="tpl" aria-label="Play">▶</button><button id="tf" aria-label="Forward 10 seconds">10↻</button></div>`;
-  $('#tx').onclick=closeTalk;$('#tpl').onclick=()=>{if(TA.paused){stopAudio();TA.playbackRate=clipRate();TA.play().catch(()=>toast('Couldn’t play. Check your connection the first time.'))}else TA.pause()};
-  $('#tb').onclick=()=>talkSeek(-10);$('#tf').onclick=()=>talkSeek(10);
+  $('#tx').onclick=closeTalk;$('#tpl').onclick=()=>{if(TA.paused)talkPlay();else TA.pause()};
+  $('#tb').onclick=()=>talkSeek(-10);
+  $('#twait').onclick=()=>{S.set.talkWait=!S.set.talkWait;markSettings();renderTalkP()};
+  el.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{S.set.talkRate=+b.dataset.tr;markSettings();TA.playbackRate=talkRate();renderTalkP()});$('#tf').onclick=()=>talkSeek(10);
   $('#tshow').onclick=()=>{tk.show=!tk.show;const t=TA.currentTime;renderTalkP();talkTick(true)};
   el.querySelectorAll('[data-rev]').forEach(b=>b.onclick=e=>{e.stopPropagation();tk.rev[b.dataset.rev]=1;renderTalkP();talkTick(true)});
-  el.querySelectorAll('.tl').forEach(d=>d.onclick=()=>{const i=+d.dataset.i,sg=sc.seg.find(s=>s[3]===i);if(sg){TA.currentTime=sg[0];if(TA.paused){stopAudio();TA.play().catch(()=>{})}talkTick(true)}});
+  el.querySelectorAll('.tl').forEach(d=>d.onclick=()=>{const i=+d.dataset.i,sg=sc.seg.find(s=>s[3]===i);if(sg){tk.wait=null;tk.passed=i-1;TA.currentTime=sg[0];if(TA.paused)talkPlay();else talkTick(true)}});
   talkBtn();talkTick(true)}
 function talkTick(force){if(!tk)return;const t=TA.currentTime,sc=tk.sc;let cur=-1,kind='';for(const s of sc.seg){if(t>=s[0]-.05){cur=s[3];kind=s[2]}else break}
   const p=$('#tprog');if(p)p.style.width=(100*t/sc.dur)+'%';const tt=$('#ttime');if(tt)tt.textContent=`${fmtT(t)} / ${fmtT(sc.dur)}`;
+  if(kind==='think'&&S.set.talkWait&&!TA.paused&&tk.wait==null&&cur>tk.passed){tk.wait=cur;TA.pause();try{chime()}catch(e){}force=true}
   if(kind==='ans'||kind==='rep'){if(!tk.rev[cur]){tk.rev[cur]=1;const a=document.querySelector(`[data-rev="${cur}"]`);const ln=sc.lines[cur];if(a){a.classList.add('on');a.innerHTML=`<span class="ko">${esc(ln[2])}</span><small>${esc(ln[3])}</small>`}}}
   const key=cur+kind;if(key===tk.cur&&force!==true)return;tk.cur=key;
   document.querySelectorAll('#talk .tl').forEach(d=>{const on=+d.dataset.i===cur;d.classList.toggle('now',on);d.classList.toggle('think',on&&kind==='think')});
+  const w=$('#twaitmsg');if(w)w.remove();if(tk.wait!=null){const d=document.querySelector(`#talk .tl[data-i="${tk.wait}"]`);if(d)d.insertAdjacentHTML('beforeend','<div id="twaitmsg" class="twait">Your turn — say it out loud, then tap ▶</div>')}
   const n=document.querySelector('#talk .tl.now');if(n&&!TA.paused)n.scrollIntoView({block:'center',behavior:'smooth'})}
 
 /* ---------- celebrations ---------- */
