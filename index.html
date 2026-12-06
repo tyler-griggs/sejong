@@ -225,7 +225,7 @@ nav button.on{color:var(--red)}
 .streak{background:var(--red);color:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;white-space:nowrap}
 .sheetwrap{background:var(--paper);border:1px solid var(--plaqb);border-radius:12px;padding:10px;margin-top:4px}
 .msheet{display:block;width:100%;height:auto}.msheet .sbg{fill:none}
-.msheet rect:not(.sbg){fill:var(--grid2)}.msheet .sl{fill:var(--red);opacity:.55}.msheet .sm{fill:var(--ink)}.msheet .sk{fill:var(--ok);opacity:.75}
+.msheet .sn{fill:var(--grid2)}.msheet .sl{fill:var(--red);opacity:.6}.msheet .sm{fill:var(--ink)}.msheet .sk{fill:var(--ok);opacity:.8}
 .lg{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.lg.sm{background:var(--ink)}.lg.sl{background:var(--red);opacity:.55}.lg.sk{background:var(--ok);opacity:.75}.lg.sn{background:var(--grid2)}
 .legend{margin-top:8px}
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
@@ -305,7 +305,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 4 · natural voice, Talk, new Today';
+const APP_VERSION='Dec 6 · 원고지 colors fix';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -956,7 +956,7 @@ function renderSettings(){
    <h2>Focus on themes</h2><p class="small muted" style="margin-top:-4px">New cards come from these themes. Leave all off to mix everything.</p>
    <div class="chips">${cats.map(k=>`<button class="chip ${s.focus.includes(k)?'on':''}" data-c="${k}">${esc(CATS[k])}</button>`).join('')}</div>
    <h2>Move progress between versions</h2><p class="small muted" style="margin-top:-4px">${IN_CLAUDE?'Use this to carry progress to and from the offline app.':'Use this to carry progress to and from the Claude version.'} Pasting merges: for each card the most recent review wins.</p><div class="row"><button class="btn ghost" id="cp">Copy progress</button><button class="btn ghost" id="pp">Paste progress</button></div>
-   ${IN_CLAUDE?'':`<h2>Audio</h2><div class="set"><label>Download all audio for offline<br><span class="small muted" id="dlst">${S.set.audioDl?'Downloaded. New audio downloads as you use it.':'About 35 MB. Otherwise each clip saves the first time it plays.'}</span></label><button class="btn ghost" id="dla" style="width:auto">${S.set.audioDl?'Refresh':'Download'}</button></div>`}
+   ${IN_CLAUDE?'':`<h2>Audio</h2><div class="set"><label>Download all audio for offline<br><span class="small muted" id="dlst">${S.set.audioDl?'Downloaded. New audio downloads as you use it.':'About 45 MB. Otherwise each clip saves the first time it plays.'}</span></label><button class="btn ghost" id="dla" style="width:auto">${S.set.audioDl?'Refresh':'Download'}</button></div>`}
    <h2>App version</h2><div class="set" style="border:0;padding-top:0"><label>${esc(APP_VERSION)}<br><span class="small muted" id="upst">${IN_CLAUDE?'The Claude version updates when you reload.':'Updates download when you open the app online.'}</span></label>${IN_CLAUDE?'':'<button class="btn ghost" id="upd" style="width:auto">Check for updates</button>'}</div>
    <div style="margin-top:28px"><button class="btn ghost" id="rs" style="color:var(--red)">Reset all progress</button></div>`;
   const up=()=>{markSettings();renderSettings()};
