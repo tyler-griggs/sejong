@@ -1102,7 +1102,7 @@
 {"id": "w:덕분", "t": "w", "c": "more", "ko": "덕분", "en": "thanks to", "b": "네 덕분이야.", "be": "It's thanks to you.", "j": "덕분에 잘 지내요.", "je": "I'm doing well, thanks to you.", "n": "덕분에요 is a gracious reply to \"How are you?\""},
 {"id": "w:때문", "t": "w", "c": "more", "ko": "때문", "en": "because of", "b": "비 때문에 못 갔어.", "be": "I couldn't go because of the rain.", "j": "저 때문에 늦으셨죠?", "je": "You were late because of me, right?"},
 {"id": "w:대신", "t": "w", "c": "more", "ko": "대신", "en": "instead", "b": "내가 대신 갈게.", "be": "I'll go instead.", "j": "커피 대신 차 주세요.", "je": "Tea instead of coffee, please."},
-{"id": "w:정도", "t": "w", "c": "more", "ko": "정도", "en": "degree; about", "b": "이 정도면 돼.", "be": "This much is enough.", "j": "한 시간 정도 걸려요.", "je": "It takes about an hour."},
+{"id": "w:정도", "t": "w", "c": "more", "ko": "정도", "en": "degree, extent; about; to the point that", "b": "너무 웃겨서 눈물 날 정도였어.", "be": "It was so funny I almost cried. (lit. to the point of tears)", "j": "한 시간 정도 걸려요.", "je": "It takes about an hour.", "n": "-(으)ㄹ 정도로 means “so much that / to the point that”: 배가 아플 정도로 웃었어요 (I laughed so hard my stomach hurt). After a number or amount, 정도 means “about.”"},
 {"id": "w:종류", "t": "w", "c": "more", "ko": "종류", "en": "type, kind", "b": "종류가 많다.", "be": "There are many kinds.", "j": "어떤 종류 좋아하세요?", "je": "What kind do you like?"},
 {"id": "w:방법", "t": "w", "c": "more", "ko": "방법", "en": "way, method", "b": "좋은 방법이 있어.", "be": "I have a good idea.", "j": "방법 좀 알려 주세요.", "je": "Please tell me how."},
 {"id": "w:생각", "t": "w", "c": "more", "ko": "생각", "en": "thought, idea", "b": "좋은 생각이다!", "be": "Good idea!", "j": "제 생각에는 괜찮은 것 같아요.", "je": "In my opinion, it seems fine."},
