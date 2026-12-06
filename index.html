@@ -265,6 +265,17 @@ nav button.on{color:var(--red)}
 .twait{margin-top:8px;font-weight:700;color:var(--red);font-size:14px}
 .tl.think .tcue::after{content:none}
 .tcue{font-size:14px;color:var(--ink)}.tans{margin-top:6px;font-size:13px;color:var(--mut);text-decoration:underline dotted}.tans.on{text-decoration:none;color:var(--ink)}.tans.on .ko{font-size:18px;display:block}
+#stats{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column;overflow:auto}#stats.open{display:flex}
+#stats .stop{position:sticky;top:0;background:var(--bg);z-index:1}
+.sbody2{padding:6px 18px 40px;max-width:620px;margin:0 auto;width:100%}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.tile{background:var(--paper);border:1px solid var(--plaqb);border-radius:14px;padding:12px 14px;box-shadow:0 3px 0 -1px var(--wood)}
+.tile b{display:block;font:700 28px/1.1 "Gowun Batang",serif}.tile b small{display:inline;font-size:14px;font-weight:400;color:var(--mut)}.tile span{display:block;font-size:13px;font-weight:600;margin-top:2px}.tile small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.chart{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--plaqb);border-radius:12px;padding:10px;box-sizing:border-box}
+.chart .hml{font-size:9px;fill:var(--mut)}.chart .hm0{fill:var(--grid2)}.chart .hm1{fill:var(--red)}.chart .bar1{fill:var(--red)}.chart .bar2{fill:var(--ink);opacity:.75}.chart .axis{stroke:var(--plaqb)}
+.crow{margin:8px 0}.cl{display:flex;justify-content:space-between;font-size:14px}.cl span{color:var(--mut);font-size:12px}
+.sbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--grid2);margin-top:4px}.sbar i{display:block;height:100%}.sbar .sm{background:var(--ink)}.sbar .sl{background:var(--red);opacity:.6}.sbar .sk{background:var(--ok);opacity:.8}
+.wl{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--plaqb)}.wl:last-child{border-bottom:0}.wl b{display:block;font-size:17px}.wl span{font-size:12px;color:var(--mut)}.wl em{font-style:normal;font-size:12px;color:var(--red);white-space:nowrap}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;display:none;max-width:90vw}
 </style>
 </head>
@@ -308,7 +319,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 6 · 정도 card update';
+const APP_VERSION='Dec 6 · stats page';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -472,9 +483,9 @@ function renderHome(){
     <p class="small muted" style="margin:14px 0 0">${tmr?`Tomorrow: about ${tmr} review${tmr>1?'s':''}. `:''}Reviews are words coming back just before you’d forget them — each time you get one right, it waits longer.</p>
   </div>
   <h2 style="display:flex;justify-content:space-between;align-items:baseline"><span>Your 원고지</span><span class="small muted" style="font-weight:400">${learned} of ${st.tot} words started</span></h2>
-  <div class="sheetwrap">${sheetSvg(st)}</div>
+  <button class="sheetwrap" id="toStats" aria-label="Open your stats" style="display:block;width:100%;text-align:left">${sheetSvg(st)}</button>
   <div class="legend"><span><i class="lg sm"></i>Solid ${st.m}</span><span><i class="lg sl"></i>Learning ${st.l}</span><span><i class="lg sk"></i>Already knew ${st.k}</span><span><i class="lg sn"></i>Not yet ${st.n}</span></div>
-  ${nm?`<p class="small muted" style="margin:6px 0 0">Each square is one card. Next milestone: <b>${nm} solid words</b> (${nm-st.m} to go).</p>`:''}
+  <p class="small muted" style="margin:6px 0 0">${nm?`Each square is one card. Next milestone: <b>${nm} solid words</b> (${nm-st.m} to go). `:''}<a href="#" id="toStats2" style="color:var(--red);font-weight:600;text-decoration:none">All your stats →</a></p>
   <div class="acts">
     <button class="act" id="toTalk"><b>Talk</b><span>Audio conversations</span></button>
     <button class="act" id="toQuiz"><b>Quiz</b><span>Mixed questions</span></button>
@@ -482,7 +493,7 @@ function renderHome(){
   </div>
   <p class="small muted" style="margin-top:16px;text-align:center">${db?(synced?'Synced to your Claude account':'Syncing…'):IN_CLAUDE?'Saved on this device':'Offline app · saved on this phone'}</p>`;
   if($('#go'))$('#go').onclick=startStudy;document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>learnMore(+b.dataset.more));
-  $('#toQuiz').onclick=()=>setTab('quiz');$('#toTalk').onclick=()=>setTab('talk');$('#toRead').onclick=()=>setTab('read');
+  $('#toStats').onclick=$('#toStats2').onclick=e=>{e.preventDefault();openStats()};$('#toQuiz').onclick=()=>setTab('quiz');$('#toTalk').onclick=()=>setTab('talk');$('#toRead').onclick=()=>setTab('read');
 }
 
 /* ---------- hands-free ---------- */
@@ -538,6 +549,71 @@ async function downloadAudio(){const b=$('#dla'),st=$('#dlst');if(!('caches'in w
   const one=async u=>{const key=new URL(u,location.href).href;try{if(!(await c.match(key))){const r=await fetch(key);if(r.ok)await c.put(key,r);else fail++}}catch(e){fail++}done++;if(st&&done%25===0)st.textContent=`Downloading… ${Math.round(100*done/urls.length)}%`};
   const q=[...urls];await Promise.all(Array.from({length:6},async()=>{while(q.length)await one(q.shift())}));
   b.disabled=false;S.set.audioDl=Date.now();markSettings();if(st)st.textContent=fail?`Done, but ${fail} clips didn’t download. Try again on Wi-Fi.`:'Downloaded. Everything plays offline now.';}
+
+/* ---------- stats ---------- */
+const dDate=d=>new Date(d*DAY+12*36e5);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function openStats(){let el=$('#stats');if(!el){el=document.createElement('section');el.id='stats';el.className='ovl';document.body.appendChild(el)}el.classList.add('open');renderStats();el.scrollTop=0}
+function renderStats(){
+  const t=today(),now=Date.now(),st=deckStats(),el=$('#stats');
+  const H=S.hist,days=Object.keys(H).filter(k=>H[k]>0).map(Number).sort((a,b)=>a-b);
+  const totalRev=days.reduce((a,d)=>a+H[d],0),sk=streakDays();let best=0,run=0,prev=null;for(const d of days){run=prev!=null&&d===prev+1?run+1:1;best=Math.max(best,run);prev=d}
+  // per-card
+  let reps=0,lapses=0,rN=0,pN=0,rSum=0,rCnt=0;const stabs=[],hard=[],strong=[],hours=new Array(24).fill(0),fc=new Array(14).fill(0);
+  const byCat={},byType={};
+  for(const c of CARDS){if(c.c==='reading'&&!S.items[c.id])continue;const s0=status(c.id)[0];
+    const bc=byCat[c.c]??={n:0,m:0,l:0,k:0},bt=byType[c.t]??={n:0,m:0,l:0,k:0};
+    for(const b of[bc,bt]){b.n++;if(s0==='mature')b.m++;else if(s0==='learning')b.l++;else if(s0==='known')b.k++}
+    const it=S.items[c.id];if(!it||it.k)continue;
+    for(const dir of['r','p']){const x=it[dir];if(!x)continue;reps+=x[4]||0;lapses+=x[5]||0;if(dir==='r')rN++;else pN++;
+      if(x[0]>0){stabs.push(x[0]);const el2=Math.max(0,(now-x[3])/DAY);rSum+=Rf(el2,x[0]);rCnt++}
+      if(x[3])hours[new Date(x[3]).getHours()]++;
+      const du=x[2]-t;if(du>=0&&du<14)fc[du]++;else if(du<0)fc[0]++}
+    const lp=(it.r?.[5]||0)+(it.p?.[5]||0);if(lp)hard.push([c,lp,Math.max(it.r?.[1]||0,it.p?.[1]||0)]);
+    const sMax=Math.max(it.r?.[0]||0,it.p?.[0]||0);if(sMax)strong.push([c,sMax])}
+  hard.sort((a,b)=>b[1]-a[1]||b[2]-a[2]);strong.sort((a,b)=>b[1]-a[1]);stabs.sort((a,b)=>a-b);
+  const medS=stabs.length?stabs[Math.floor(stabs.length/2)]:0,recall=reps?Math.round(100*(1-lapses/Math.max(reps,1))):null,memNow=rCnt?Math.round(100*rSum/rCnt):null;
+  const started=st.l+st.m,readN=STORIES.filter(s=>S.read[s.id]).length,talkN=Object.keys(S.talk||{}).length,saved=CARDS.filter(c=>c.id.startsWith('c:')).length;
+  // heatmap: 20 weeks ending this week
+  const W=20,endD=t,dow=d=>(dDate(d).getUTCDay()+6)%7,start=endD-dow(endD)-7*(W-1);let mx=1;for(let d=start;d<=endD;d++)mx=Math.max(mx,H[d]||0);
+  let hm='',ml='';for(let w=0;w<W;w++){const d0=start+w*7,dt=dDate(d0);if(dt.getUTCDate()<=7)ml+=`<text x="${18+w*15}" y="9" class="hml">${MON[dt.getUTCMonth()]}</text>`;
+    for(let r=0;r<7;r++){const d=d0+r;if(d>endD)continue;const v=H[d]||0,a=v?0.25+0.75*Math.min(1,v/mx):0;hm+=`<rect x="${18+w*15}" y="${14+r*15}" width="12" height="12" rx="2.5" class="${v?'hm1':'hm0'}" style="${v?`opacity:${a.toFixed(2)}`:''}"><title>${MON[dDate(d).getUTCMonth()]} ${dDate(d).getUTCDate()}: ${v} cards</title></rect>`}}
+  const heat=`<svg viewBox="0 0 ${18+W*15} ${14+7*15}" class="chart">${ml}${['M','','W','','F','',''].map((x,i)=>x?`<text x="0" y="${24+i*15}" class="hml">${x}</text>`:'').join('')}${hm}</svg>`;
+  // last 30 days bars
+  let b30='',m30=1;for(let i=29;i>=0;i--)m30=Math.max(m30,H[t-i]||0);
+  for(let i=29;i>=0;i--){const v=H[t-i]||0,hgt=v?Math.max(3,90*v/m30):0;b30+=`<rect x="${(29-i)*11}" y="${96-hgt}" width="8" height="${hgt}" rx="2" class="bar1"><title>${v}</title></rect>`}
+  const bars=`<svg viewBox="0 0 330 112" class="chart"><line x1="0" x2="330" y1="96.5" y2="96.5" class="axis"/>${b30}<text x="0" y="110" class="hml">30 days ago</text><text x="330" y="110" text-anchor="end" class="hml">today</text><text x="0" y="10" class="hml">max ${m30}</text></svg>`;
+  // forecast
+  const fm=Math.max(1,...fc);const fcs=`<svg viewBox="0 0 330 112" class="chart"><line x1="0" x2="330" y1="96.5" y2="96.5" class="axis"/>${fc.map((v,i)=>{const hgt=v?Math.max(3,80*v/fm):0;return`<rect x="${i*23.5+2}" y="${96-hgt}" width="18" height="${hgt}" rx="3" class="${i?'bar2':'bar1'}"/>${v?`<text x="${i*23.5+11}" y="${92-hgt}" text-anchor="middle" class="hml">${v}</text>`:''}`}).join('')}<text x="0" y="110" class="hml">today</text><text x="330" y="110" text-anchor="end" class="hml">in 2 weeks</text></svg>`;
+  // hours
+  const hmx=Math.max(1,...hours),pk=hours.indexOf(Math.max(...hours)),fmtH=x=>x===0?'midnight':x<12?x+'am':x===12?'noon':(x-12)+'pm';
+  const hrs=`<svg viewBox="0 0 330 70" class="chart">${hours.map((v,i)=>{const hgt=v?Math.max(2,50*v/hmx):0;return`<rect x="${i*13.75+1}" y="${54-hgt}" width="11" height="${hgt}" rx="2" class="bar2"/>`}).join('')}<line x1="0" x2="330" y1="54.5" y2="54.5" class="axis"/>${[0,6,12,18].map(x=>`<text x="${x*13.75+1}" y="67" class="hml">${fmtH(x)}</text>`).join('')}</svg>`;
+  const bar=(b)=>{const w=x=>(100*x/b.n).toFixed(1);return`<div class="sbar"><i class="sm" style="width:${w(b.m)}%"></i><i class="sl" style="width:${w(b.l)}%"></i><i class="sk" style="width:${w(b.k)}%"></i></div>`};
+  const catRows=Object.entries(byCat).filter(([k])=>k!=='grammar'&&k!=='phrase').sort((a,b)=>(b[1].m+b[1].l+b[1].k)/b[1].n-(a[1].m+a[1].l+a[1].k)/a[1].n).map(([k,b])=>`<div class="crow"><div class="cl"><b>${esc(CATS[k]||k)}</b><span>${b.m+b.l+b.k} / ${b.n}</span></div>${bar(b)}</div>`).join('');
+  const tile=(v,l,s)=>`<div class="tile"><b>${v}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
+  const wl=(arr,f)=>arr.map(x=>`<div class="wl"><button class="spk" data-say="${esc(x[0].ko)}" aria-label="Play">${spkSvg}</button><div style="flex:1;min-width:0"><b class="ko">${esc(x[0].ko)}</b><span>${esc(x[0].en)}</span></div><em>${f(x)}</em></div>`).join('');
+  el.innerHTML=`<div class="stop"><button class="x" id="sx" aria-label="Close">×</button><b style="flex:1;text-align:center">Your progress</b><span style="width:36px"></span></div>
+  <div class="sbody2">
+   <div class="tiles">${tile(started,'words started',`${st.m} solid · ${st.l} learning`)}${tile(sk?sk+'<small> days</small>':'—','current streak',`best ${best} day${best===1?'':'s'}`)}${tile(totalRev.toLocaleString(),'cards studied',`over ${days.length} day${days.length===1?'':'s'}`)}${tile(recall!=null?recall+'%':'—','remembered',`on ${reps.toLocaleString()} reviews`)}</div>
+   <h2>Your 원고지</h2><div class="sheetwrap">${sheetSvg(st)}</div>
+   <div class="legend"><span><i class="lg sm"></i>Solid ${st.m}</span><span><i class="lg sl"></i>Learning ${st.l}</span><span><i class="lg sk"></i>Already knew ${st.k}</span><span><i class="lg sn"></i>Not yet ${st.n}</span></div>
+   <p class="small muted">Solid means you’ll likely still remember it three weeks from now. ${MS.filter(x=>x<=st.m).length?`Milestones reached: ${MS.filter(x=>x<=st.m).map(x=>x+' solid').join(', ')}.`:`First milestone: 10 solid words.`}</p>
+   <h2>Study calendar</h2>${heat}<p class="small muted">Darker squares mean more cards that day.</p>
+   <h2>Last 30 days</h2>${bars}
+   <h2>Your memory right now</h2>
+   <div class="tiles">${tile(memNow!=null?memNow+'%':'—','recall today','if quizzed on every studied word right now')}${tile(medS?fmtD(medS):'—','typical memory','how long a word stays with you before it needs a review')}</div>
+   <p class="small muted">Both numbers grow as words come back and you get them right. That’s what spaced repetition is doing for you.</p>
+   <h2>Coming back to you</h2>${fcs}<p class="small muted">Reviews due over the next two weeks${fc[0]?`, including ${fc[0]} today`:''}. These are scheduled for just before you’d forget them.</p>
+   <h2>Understand vs. say</h2><div class="tiles">${tile(rN,'words you understand','Korean → English cards')}${tile(pN,'words you can say','English → Korean cards')}</div>
+   <h2>By type</h2>${['w','g','p'].filter(k=>byType[k]).map(k=>`<div class="crow"><div class="cl"><b>${{w:'Words',g:'Grammar patterns',p:'Set phrases'}[k]}</b><span>${byType[k].m+byType[k].l+byType[k].k} / ${byType[k].n}</span></div>${bar(byType[k])}</div>`).join('')}
+   <h2>By topic</h2>${catRows}
+   ${hard.length?`<h2>Tricky ones</h2><p class="small muted" style="margin-top:-4px">The words you’ve forgotten most. They’ll keep coming back until they stick.</p><div class="card" style="padding:4px 14px">${wl(hard.slice(0,8),x=>`forgot ${x[1]}×`)}</div>`:''}
+   ${strong.length?`<h2>Rock solid</h2><div class="card" style="padding:4px 14px">${wl(strong.slice(0,5),x=>`lasts ${fmtD(x[1])}`)}</div>`:''}
+   ${reps?`<h2>When you study</h2>${hrs}<p class="small muted">Based on your most recent review of each card. You study most around <b>${fmtH(pk)}</b>.</p>`:''}
+   <h2>Beyond flashcards</h2><div class="tiles">${tile(`${readN}<small> / ${STORIES.length}</small>`,'stories read')}${tile(saved,'words saved','from your reading')}${tile(`${talkN}<small> / ${TALK?TALK.length:16}</small>`,'Talk scenes done')}${tile(days.length?`${MON[dDate(days[0]).getUTCMonth()]} ${dDate(days[0]).getUTCDate()}`:'—','studying since',days.length?`${t-days[0]+1} days ago`:'')}</div>
+  </div>`;
+  $('#sx').onclick=()=>$('#stats').classList.remove('open');
+}
 
 /* ---------- talk ---------- */
 let TALK=null,tk=null;const TA=new Audio();TA.preload='auto';
