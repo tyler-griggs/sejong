@@ -42,6 +42,15 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--go
 .lt{flex:1;min-width:0}.lt b{display:block;font-weight:600}.lt span{font-size:13px;color:var(--mut)}
 .bar{height:3px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
 .py{font-family:Inter,sans-serif;font-weight:500}
+.syl{display:inline-flex;flex-direction:column;align-items:center;margin:0 .06em;vertical-align:top}.syl .tg{margin-top:2px;opacity:.9}
+.tchart{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:0 0 14px}
+.tcol{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border:1px solid var(--line);border-radius:12px;transition:.25s}
+.tcol b{font:700 18px "Josefin Sans";margin-top:4px}.tcol span{font-size:12px;font-weight:600;color:var(--cream)}.tcol small{font-size:11px;color:var(--mut);text-align:center;line-height:1.25;margin-top:2px}
+.tcol.dim{opacity:.3}.tcol.hl{border-color:currentColor;box-shadow:0 0 0 2px currentColor;transform:scale(1.04)}
+.tcol.s1{color:var(--t1)}.tcol.s2{color:var(--t2)}.tcol.s3{color:var(--t3)}.tcol.s4{color:var(--t4)}
+.tstrip{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;margin:6px 0}.tstrip span{display:inline-flex;align-items:center;gap:3px}.tstrip b{font-family:"Josefin Sans"}
+.tstrip .s1{color:var(--t1)}.tstrip .s2{color:var(--t2)}.tstrip .s3{color:var(--t3)}.tstrip .s4{color:var(--t4)}
+.ear{font-size:40px;margin:6px 0}
 .py .s1{color:var(--t1)}.py .s2{color:var(--t2)}.py .s3{color:var(--t3)}.py .s4{color:var(--t4)}.py .s0{color:var(--t0)}
 .nocolor .py span{color:inherit!important}
 .ph{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -120,6 +129,7 @@ const cyrb53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=
 const KEY='shuo-v1';
 const S={set:{py:true,hz:false,color:true,wait:true,rate:0.9,sfx:true},les:{},pos:{},coach:{}};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){Object.assign(S,j);S.set=Object.assign({py:true,hz:false,color:true,wait:true,rate:0.9,sfx:true},j.set||{})}}catch(e){}
+if(S.posV!==2){S.pos={};S.posV=2}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let D=null,tab='lessons';
 setTimeout(()=>{sfxBusy=()=>!AUD.paused||!LA.paused},0);
@@ -166,6 +176,12 @@ const TM={'ā':1,'á':2,'ǎ':3,'à':4,'ē':1,'é':2,'ě':3,'è':4,'ī':1,'í':2,
 const V='aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ';
 const SYL=new RegExp(`(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[${V}]+(?:ng(?![${V}])|n(?![${V}])|r(?![${V}]))?`,'gi');
 function pyHTML(py){return esc(py).replace(/[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙ]+/g,w=>w.replace(SYL,s=>{let t=0;for(const c of s.toLowerCase())if(TM[c])t=TM[c];return`<span class="s${t}">${s}</span>`}))}
+const TGP={1:'M3 5 L27 5',2:'M3 17 L27 4',3:'M3 9 Q12 21 27 13',4:'M3 3 L27 19',0:''};
+function tg(t,w=30){return t?`<svg class="tg" viewBox="0 0 30 22" width="${w}" height="${w*22/30}" aria-hidden="true"><path d="${TGP[t]}" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>`:`<svg class="tg" viewBox="0 0 30 22" width="${w}" height="${w*22/30}" aria-hidden="true"><circle cx="15" cy="11" r="3" fill="currentColor"/></svg>`}
+function pyGlyph(py){return esc(py).replace(/[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙ]+/g,w=>w.replace(SYL,s=>{let t=0;for(const c of s.toLowerCase())if(TM[c])t=TM[c];return`<span class="syl s${t}"><span>${s}</span>${tg(t,26)}</span>`}))}
+const TONES=[[1,'High & flat','like holding a note'],[2,'Rising','like asking “what?”'],[3,'Low','sink down low'],[4,'Falling','like a firm “No!”']];
+function toneChart(hl){return`<div class="tchart">${TONES.map(([n,a,b])=>`<div class="tcol s${n} ${hl&&hl!==n?'dim':''} ${hl===n?'hl':''}">${tg(n,54)}<b>${n}</b><span>${a}</span><small>${b}</small></div>`).join('')}</div>`}
+function toneStrip(){return`<div class="tstrip">${TONES.map(([n,a])=>`<span class="s${n}">${tg(n,22)}<b>${n}</b> ${a.split(' ')[0]}</span>`).join('')}</div>`}
 function phHTML(hz,py,cls=''){return`${S.set.py?`<div class="py ${cls}">${pyHTML(py)}</div>`:''}${S.set.hz||!S.set.py?`<div class="hz hzs">${esc(hz)}</div>`:''}`}
 
 /* ---------- audio ---------- */
@@ -226,9 +242,9 @@ function renderPlayer(){const {L}=lp,el=$('#player');
     <button class="chip ${S.set.hz?'on':''}" data-t="hz">Characters</button>
     ${[0.8,0.9,1].map(r=>`<button class="chip ${S.set.rate===r?'on':''}" data-r="${r}">${r}×</button>`).join('')}
    </div>
-   ${S.set.py&&S.set.color?`<div class="legend"><span style="color:var(--t1)">1 high</span><span style="color:var(--t2)">2 rising</span><span style="color:var(--t3)">3 low</span><span style="color:var(--t4)">4 falling</span></div>`:''}
-   <h2>In this lesson</h2>
-   <div class="card" style="padding:4px 14px">${L.items.map(([hz,py,en])=>{const p=D.phrases.find(x=>x.hz===hz);return`<div class="ph"><div class="t">${phHTML(hz,py)}<div class="en">${esc(en)}</div></div>${p?`<button class="ib play" data-clip="${p.a}" aria-label="Play">${playSvg}</button><button class="ib" data-coach="${esc(hz)}" aria-label="Practice tones">${micSvg}</button>`:''}</div>`}).join('')}</div>
+   ${toneStrip()}
+   ${L.items.length?`<h2>In this lesson</h2>`:''}
+   <div class="card" style="padding:4px 14px;${L.items.length?'':'display:none'}">${L.items.map(([hz,py,en])=>{const p=D.phrases.find(x=>x.hz===hz);return`<div class="ph"><div class="t">${phHTML(hz,py)}<div class="en">${esc(en)}</div></div>${p?`<button class="ib play" data-clip="${p.a}" aria-label="Play">${playSvg}</button><button class="ib" data-coach="${esc(hz)}" aria-label="Practice tones">${micSvg}</button>`:''}</div>`}).join('')}</div>
   </div>
   <div class="ctl"><button id="lb" aria-label="Back 10 seconds">↺10</button><button class="main" id="lpl">▶</button><button id="lf" aria-label="Forward 10 seconds">10↻</button></div>`;
   $('#lx').onclick=closeLesson;$('#lpl').onclick=()=>{if(LA.paused)lessonPlay();else LA.pause()};$('#lb').onclick=()=>lseek(-10);$('#lf').onclick=()=>lseek(10);
@@ -245,11 +261,15 @@ function lessonTick(force){if(!lp)return;const t=LA.currentTime,L=lp.L;let si=-1
   if(!sg){st.innerHTML=`<div class="narr">Tap ▶ to begin.</div>`;return}
   // find the most recent narration/prompt for context
   let lastN=null;for(let i=si;i>=0&&i>si-4;i--){if(L.seg[i][2]==='n'||L.seg[i][2]==='q'){lastN=L.seg[i];break}}
-  const ph=sg[3]!=null?L.ph[sg[3]]:null,k=sg[2];
-  if(k==='n')st.innerHTML=`<div class="narr">${esc(sg[4])}</div>`;
-  else if(k==='q')st.innerHTML=`<div class="cue">${esc(sg[4])}</div>`;
-  else if(k==='think')st.innerHTML=`<div class="cue">${esc(lastN&&lastN[2]==='q'?lastN[4]:'')}</div><div class="turn">${lp.wait?'Your turn — say it, then tap ▶':'Your turn — say it out loud'}</div>`;
-  else if(ph){const showAns=k==='z'||k==='rep'||k==='ans';st.innerHTML=`${S.set.py?`<div class="bigpy py">${pyHTML(ph[1])}</div>`:''}${S.set.hz||!S.set.py?`<div class="bighz hz">${esc(ph[0])}</div>`:''}${ph[2]?`<div class="en">${esc(ph[2])}</div>`:''}${k==='rep'?'<div class="rep">Repeat</div>':''}`}
+  const ph=sg[3]!=null?L.ph[sg[3]]:null,k=sg[2],tv=sg[5],chart=tv!=null&&tv!==undefined?toneChart(tv):'';
+  const big=ph=>`${S.set.py?`<div class="bigpy py">${pyGlyph(ph[1])}</div>`:''}${S.set.hz||!S.set.py?`<div class="bighz hz">${esc(ph[0])}</div>`:''}`;
+  const prevK=si>0?L.seg[si-1][2]:'',inTQ=k==='tqz'||(k==='think'&&(prevK==='tqz'))||(k==='q'&&sg[4]==='Which tone is this?');
+  if(inTQ)st.innerHTML=`${chart}<div class="cue">Which tone is this?</div><div class="ear">👂</div>${k==='think'?`<div class="turn">${lp.wait?'Say the number, then tap ▶':'Say the number out loud'}</div>`:''}`;
+  else if(k==='tqa'&&ph)st.innerHTML=`${toneChart(toneOf(ph[1],0))}${big(ph)}<div class="cue" style="margin-top:6px">${esc(sg[4])}</div>`;
+  else if(k==='n')st.innerHTML=`${chart}<div class="narr">${esc(sg[4])}</div>`;
+  else if(k==='q')st.innerHTML=`${chart}<div class="cue">${esc(sg[4])}</div>`;
+  else if(k==='think')st.innerHTML=`${chart}<div class="cue">${esc(lastN&&lastN[2]==='q'?lastN[4]:'')}</div><div class="turn">${lp.wait?'Your turn — say it, then tap ▶':'Your turn — say it out loud'}</div>`;
+  else if(ph)st.innerHTML=`${chart}${big(ph)}${ph[2]?`<div class="en">${esc(ph[2])}</div>`:''}${k==='rep'?'<div class="rep">Your turn — repeat</div>':''}`;
 }
 
 /* ---------- tone coach ---------- */
@@ -267,7 +287,7 @@ function closeCoach(){stopRec(true);co=null;$('#coach').classList.remove('open')
 function renderCoach(){const x=co.list[co.i],el=$('#coach');
   el.innerHTML=`<div class="otop"><button class="x" id="cx" aria-label="Close">×</button><div class="deco" style="flex:1;text-align:center">Tone coach ${co.list.length>1?`· ${co.i+1} / ${co.list.length}`:''}</div><span style="width:36px"></span></div>
   <div class="obody" style="text-align:center">
-   <div class="bigpy py" style="font-size:clamp(30px,10vw,46px);margin-top:10px">${pyHTML(x.py)}</div>
+   <div class="bigpy py" style="font-size:clamp(30px,10vw,46px);margin-top:10px">${pyGlyph(x.py)}</div>
    ${S.set.hz?`<div class="bighz hz" style="font-size:24px">${esc(x.hz)}</div>`:''}
    <div class="muted">${esc(x.en)} · tones ${x.t.map(t=>t||'·').join('-')}</div>
    ${x.t.some((t,j)=>t!==toneOf(x.py,j))?`<div class="note">Tone change: two tone threes in a row, so the first one rises.</div>`:''}
@@ -286,10 +306,15 @@ function renderCoach(){const x=co.list[co.i],el=$('#coach');
 }
 function toneOf(py,j){const t=[];py.replace(/[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+/g,w=>{(w.match(SYL)||[]).forEach(s=>{let k=0;for(const c of s.toLowerCase())if(TM[c])k=TM[c];t.push(k)});return w});return t[j]}
 
+function micHelp(err){const el=$('#cres');const msg=!navigator.mediaDevices?'This view can’t use the microphone.':err==='NotAllowedError'?'The microphone was blocked.':'The microphone didn’t start ('+err+').';
+  if(el)el.innerHTML=`<div class="card" style="text-align:left"><b>${esc(msg)}</b><ol class="small" style="padding-left:18px;margin:8px 0 0;line-height:1.6">
+   <li>Open the iPhone Settings app → <b>Apps → Safari → Microphone</b>, and choose <b>Ask</b> or <b>Allow</b>.</li>
+   <li>Close Shuō completely (swipe it away), reopen it, and tap <b>Record</b> again. Tap <b>Allow</b> when iPhone asks.</li>
+   <li>Still stuck? Open the same page in Safari, which handles the microphone more reliably: <a href="${location.href.split('#')[0]}" target="_blank" style="color:var(--gold2)">open in Safari</a>.</li></ol></div>`;else toast(msg)}
 let recBuf=[],recNode=null,recSrc=null,recT=0,recSR=48000;
 async function startRec(){
   try{if(!micStream)micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}
-  catch(e){toast('Microphone access is needed for the tone coach. Allow it in Settings → Safari (or for this app).');return}
+  catch(e){micHelp(e&&e.name||String(e));return}
   AUD.pause();actx=actx||new (window.AudioContext||window.webkitAudioContext)();await actx.resume();recSR=actx.sampleRate;
   recBuf=[];recSrc=actx.createMediaStreamSource(micStream);recNode=actx.createScriptProcessor(2048,1,1);
   let speech=false,quiet=0;const t0=performance.now();
@@ -370,7 +395,7 @@ function renderSettings(){const s=S.set;
   <div class="set"><label>Show characters<br><span class="small muted">Off by default, since you’re learning to speak</span></label><button class="tog ${s.hz?'on':''}" data-k="hz" aria-label="Characters"></button></div>
   <div class="set"><label>Sound effects<br><span class="small muted">Little sounds on buttons. Silent when your ringer is off.</span></label><button class="tog ${s.sfx!==false?'on':''}" data-k="sfx" aria-label="Sound effects"></button></div>
   <div class="set"><label>Wait for me at my turn<br><span class="small muted">Lessons pause until you tap ▶ or press play on your headphones</span></label><button class="tog ${s.wait?'on':''}" data-k="wait" aria-label="Wait for me"></button></div>
-  <h2>Audio</h2><div class="set"><label>Download all lessons for offline<br><span class="small muted" id="dlst">${S.dl?'Downloaded.':'About 13 MB. Otherwise each lesson saves the first time it plays.'}</span></label><button class="btn ghost" id="dla" style="width:auto;padding:10px 14px">${S.dl?'Refresh':'Download'}</button></div>
+  <h2>Audio</h2><div class="set"><label>Download all lessons for offline<br><span class="small muted" id="dlst">${S.dl?'Downloaded.':'About 25 MB. Otherwise each lesson saves the first time it plays.'}</span></label><button class="btn ghost" id="dla" style="width:auto;padding:10px 14px">${S.dl?'Refresh':'Download'}</button></div>
   <h2>Progress</h2><p class="small muted">Saved on this phone, separate from your Korean progress. Copy it to move to another device.</p>
   <div style="display:flex;gap:8px"><button class="btn ghost" id="cp">Copy progress</button><button class="btn ghost" id="ps">Paste progress</button></div>
   <h2>App</h2><button class="btn ghost" id="upd">Check for updates</button><p class="small muted" id="updst" style="text-align:center"></p>
