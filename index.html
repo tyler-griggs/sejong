@@ -276,6 +276,7 @@ nav button.on{color:var(--red)}
 .crow{margin:8px 0}.cl{display:flex;justify-content:space-between;font-size:14px}.cl span{color:var(--mut);font-size:12px}
 .sbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--grid2);margin-top:4px}.sbar i{display:block;height:100%}.sbar .sm{background:var(--ink)}.sbar .sl{background:var(--red);opacity:.6}.sbar .sk{background:var(--ok);opacity:.8}
 .wl{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--plaqb)}.wl:last-child{border-bottom:0}.wl b{display:block;font-size:17px}.wl span{font-size:12px;color:var(--mut)}.wl em{font-style:normal;font-size:12px;color:var(--red);white-space:nowrap}
+.more{margin-top:10px}.more summary{cursor:pointer;color:var(--red);font-weight:600;font-size:14px;padding:6px 0}
 .toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;display:none;max-width:90vw}
 </style>
 </head>
@@ -319,7 +320,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 6 · stats page';
+const APP_VERSION='Dec 7 · more 사이 examples';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -449,6 +450,7 @@ function tagsHtml(c,dir,isNew){return`<div class="tags">${isNew?'<span class="ne
 function examples(c){return`
   <div class="ex"><div class="lv b">${c.c==='reading'?'From the story':'반말'}</div><div class="k ko">${mark(c.b,c)}</div>${say(c.b)}<div class="e">${esc(c.be)}</div></div>
   ${c.j?`<div class="ex"><div class="lv j">존댓말</div><div class="k ko">${mark(c.j,c)}</div>${say(c.j)}<div class="e">${esc(c.je)}</div></div>`:''}
+  ${c.x&&c.x.length?`<details class="more"><summary>${c.x.length} more examples</summary>${c.x.map(([lv,k,e])=>`<div class="ex"><div class="lv ${lv}">${lv==='b'?'반말':'존댓말'}</div><div class="k ko">${mark(k,c)}</div>${say(k)}<div class="e">${esc(e)}</div></div>`).join('')}</details>`:''}
   ${c.n?`<div class="note">${esc(c.n)}</div>`:''}`}
 function backHtml(c){return`<div class="word ko">${esc(c.ko)} ${say(c.ko)}</div><p class="gloss">${esc(c.en)}</p>${examples(c)}`}
 
@@ -879,7 +881,7 @@ function sheet(html){$('#panel').innerHTML=html;$('#sheet').classList.add('open'
 function closeSheet(){$('#sheet').classList.remove('open');if(chat.ctl)chat.ctl.abort();chat.ctl=null}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 const LEARNER='You are a warm, concise Korean tutor inside a phone flashcard app. The learner is a native English speaker at an intermediate level: comfortable with present, past and future tense, now building everyday vocabulary. He speaks 반말 with his Korean wife and 존댓말 (해요체 with honorifics) with her parents and family. He reads Hangul easily, so never use romanization. Any 반말 you write as if to his wife must be warm and kind — soft requests like -아/어 줄래?, -자, -(으)ㄹ까?, never curt or bossy commands. Keep answers short enough for a phone screen: a few short paragraphs or a short list, Korean examples with English translations, and nuance explained plainly. Use **bold** sparingly and no headings or tables.';
-function cardContext(c,dir){return`${LEARNER}\n\nHe is looking at this ${TYPE[c.t].toLowerCase()} card${dir?` (${dir==='r'?'Korean → English':'English → Korean'})`:''}:\nKorean: ${c.ko}\nMeaning: ${c.en}\n반말 example: ${c.b} (${c.be})\n존댓말 example: ${c.j} (${c.je})${c.n?`\nNote: ${c.n}`:''}`}
+function cardContext(c,dir){return`${LEARNER}\n\nHe is looking at this ${TYPE[c.t].toLowerCase()} card${dir?` (${dir==='r'?'Korean → English':'English → Korean'})`:''}:\nKorean: ${c.ko}\nMeaning: ${c.en}\n반말 example: ${c.b} (${c.be})\n존댓말 example: ${c.j} (${c.je})${c.x?c.x.map(([lv,k,e])=>`\nMore (${lv==='b'?'반말':'존댓말'}): ${k} (${e})`).join(''):''}${c.n?`\nNote: ${c.n}`:''}`}
 function starters(c){return c.t==='g'?['Explain how to attach this','Give me 3 more examples','When would I NOT use this?']:c.t==='p'?['When exactly do people say this?','How should I reply?','Are there other ways to say it?']:['What nuance do these sentences carry?','Give me 3 more everyday examples','Similar words and how they differ']}
 const chat={ctx:'',msgs:[],ctl:null};
 const claudeURL=q=>'https://claude.ai/new?q='+encodeURIComponent((chat.ctx+'\n\nHis question: '+q).slice(0,6000));
