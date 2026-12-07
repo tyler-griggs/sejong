@@ -320,7 +320,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 7 · 긴장되다 examples';
+const APP_VERSION='Dec 8 · clearer word count';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -484,7 +484,7 @@ function renderHome(){
       <div class="row"><button class="btn red" data-more="5">5 new words</button><button class="btn ghost" data-more="10">10 more</button></div>`}
     <p class="small muted" style="margin:14px 0 0">${tmr?`Tomorrow: about ${tmr} review${tmr>1?'s':''}. `:''}Reviews are words coming back just before you’d forget them — each time you get one right, it waits longer.</p>
   </div>
-  <h2 style="display:flex;justify-content:space-between;align-items:baseline"><span>Your 원고지</span><span class="small muted" style="font-weight:400">${learned} of ${st.tot} words started</span></h2>
+  <h2 style="display:flex;justify-content:space-between;align-items:baseline"><span>Your 원고지</span><span class="small muted" style="font-weight:400">${learned+st.k} of ${st.tot} in your deck</span></h2>
   <button class="sheetwrap" id="toStats" aria-label="Open your stats" style="display:block;width:100%;text-align:left">${sheetSvg(st)}</button>
   <div class="legend"><span><i class="lg sm"></i>Solid ${st.m}</span><span><i class="lg sl"></i>Learning ${st.l}</span><span><i class="lg sk"></i>Already knew ${st.k}</span><span><i class="lg sn"></i>Not yet ${st.n}</span></div>
   <p class="small muted" style="margin:6px 0 0">${nm?`Each square is one card. Next milestone: <b>${nm} solid words</b> (${nm-st.m} to go). `:''}<a href="#" id="toStats2" style="color:var(--red);font-weight:600;text-decoration:none">All your stats →</a></p>
@@ -596,7 +596,7 @@ function renderStats(){
   const wl=(arr,f)=>arr.map(x=>`<div class="wl"><button class="spk" data-say="${esc(x[0].ko)}" aria-label="Play">${spkSvg}</button><div style="flex:1;min-width:0"><b class="ko">${esc(x[0].ko)}</b><span>${esc(x[0].en)}</span></div><em>${f(x)}</em></div>`).join('');
   el.innerHTML=`<div class="stop"><button class="x" id="sx" aria-label="Close">×</button><b style="flex:1;text-align:center">Your progress</b><span style="width:36px"></span></div>
   <div class="sbody2">
-   <div class="tiles">${tile(started,'words started',`${st.m} solid · ${st.l} learning`)}${tile(sk?sk+'<small> days</small>':'—','current streak',`best ${best} day${best===1?'':'s'}`)}${tile(totalRev.toLocaleString(),'cards studied',`over ${days.length} day${days.length===1?'':'s'}`)}${tile(recall!=null?recall+'%':'—','remembered',`on ${reps.toLocaleString()} reviews`)}</div>
+   <div class="tiles">${tile(started+st.k,'words in your deck',`${st.m} solid · ${st.l} learning · ${st.k} already knew`)}${tile(sk?sk+'<small> days</small>':'—','current streak',`best ${best} day${best===1?'':'s'}`)}${tile(totalRev.toLocaleString(),'cards studied',`over ${days.length} day${days.length===1?'':'s'}`)}${tile(recall!=null?recall+'%':'—','remembered',`on ${reps.toLocaleString()} reviews`)}</div>
    <h2>Your 원고지</h2><div class="sheetwrap">${sheetSvg(st)}</div>
    <div class="legend"><span><i class="lg sm"></i>Solid ${st.m}</span><span><i class="lg sl"></i>Learning ${st.l}</span><span><i class="lg sk"></i>Already knew ${st.k}</span><span><i class="lg sn"></i>Not yet ${st.n}</span></div>
    <p class="small muted">Solid means you’ll likely still remember it three weeks from now. ${MS.filter(x=>x<=st.m).length?`Milestones reached: ${MS.filter(x=>x<=st.m).map(x=>x+' solid').join(', ')}.`:`First milestone: 10 solid words.`}</p>
