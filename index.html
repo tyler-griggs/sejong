@@ -320,7 +320,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 8 · -거든요 examples';
+const APP_VERSION='Dec 8 · audio reliability fix';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -412,16 +412,25 @@ let curU=null,spkBtn=null,spkWarned=false;
 function spkState(on){if(spkBtn)spkBtn.classList.toggle('talking',on);if(!on)spkBtn=null}
 function speakTTS(text){if(!tts)return false;spkState(true);tts.speak(text,{language:'ko',rate:S.set.rate}).catch(()=>{}).finally(()=>spkState(false));return true}
 const cyrb53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
-const AUD=new Audio();AUD.preload='auto';let audTok=0,seqTok=0,clipsOK=!IN_CLAUDE;
+let AUD=new Audio();AUD.preload='auto';let audTok=0,seqTok=0,clipsOK=!IN_CLAUDE,lastClipAt=0;
+const ALOG=[];function alog(m){ALOG.push(new Date().toTimeString().slice(0,8)+' '+m);if(ALOG.length>40)ALOG.shift();try{localStorage.setItem('sejong-alog',JSON.stringify(ALOG))}catch(e){}}
+try{ALOG.push(...JSON.parse(localStorage.getItem('sejong-alog')||'[]').slice(-20))}catch(e){}
+function freshAud(why){try{AUD.pause();AUD.removeAttribute('src');AUD.load()}catch(e){}AUD=new Audio();AUD.preload='auto';alog('new player ('+why+')')}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){freshAud('back to app');try{sfxCtx&&sfxCtx.state!=='running'&&sfxCtx.resume()}catch(e){}}});
+window.addEventListener('pageshow',e=>{if(e.persisted)freshAud('page restored')});
 const clipRate=()=>Math.max(.6,Math.min(1.4,(S.set.rate||.85)/.85));
 function stopAudio(){audTok++;seqTok++;try{AUD.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}}
-function playClip(text){return new Promise((res,rej)=>{if(!clipsOK)return rej();const tok=++audTok;let fin=false;
-  const end=ok=>{if(fin)return;fin=true;spkState(false);ok?res():rej()};
-  AUD.onplaying=()=>{if(tok===audTok)spkState(true)};AUD.onended=()=>tok===audTok&&end(true);AUD.onerror=()=>tok===audTok&&end(false);
-  AUD.onpause=()=>{if(tok===audTok&&!AUD.ended)end(true)};
-  AUD.src='audio/'+cyrb53(text)+'.m4a';AUD.playbackRate=clipRate();try{AUD.preservesPitch=true}catch(e){}
-  sessionType('playback');const p=AUD.play();if(p&&p.catch)p.catch(()=>tok===audTok&&end(false))})}
-function speak(text){try{talkPause()}catch(e){}playClip(text).catch(()=>speakDevice(text))}
+function playClip(text,retry){return new Promise((res,rej)=>{if(!clipsOK)return rej('off');const tok=++audTok;let fin=false,started=false;const A=AUD;
+  const end=(ok,why)=>{if(fin)return;fin=true;clearTimeout(wd);spkState(false);if(!ok)alog('clip failed: '+why+' · '+text.slice(0,12));ok?res():rej(why)};
+  A.onplaying=()=>{if(tok===audTok){started=true;spkState(true)}};A.onended=()=>tok===audTok&&end(true);
+  A.onerror=()=>tok===audTok&&end(false,'missing file '+(A.error&&A.error.code));
+  A.onpause=()=>{if(tok===audTok&&started&&!A.ended)end(true)};
+  A.src='audio/'+cyrb53(text)+'.m4a';A.playbackRate=clipRate();try{A.preservesPitch=true}catch(e){}
+  sessionType('playback');lastClipAt=Date.now();
+  // watchdog: iPhone sometimes leaves the player stuck after the app was in the background
+  const wd=setTimeout(()=>{if(tok===audTok&&!started&&!fin){alog('stuck, retrying');freshAud('stuck');if(!retry)playClip(text,true).then(()=>end(true),w=>end(false,w));else end(false,'stuck')}},2200);
+  const p=A.play();if(p&&p.catch)p.catch(e=>{if(tok!==audTok)return;if(e&&e.name==='AbortError')return;end(false,e&&e.name||'play blocked')})})}
+function speak(text){try{talkPause()}catch(e){}playClip(text).catch(w=>{w=String(w);if(/missing|off/.test(w))speakDevice(text);else if(w!=='NotAllowedError')toast('Audio hiccup — tap the speaker again.')})}
 function speakDevice(text){sessionType('playback');
   const ss=('speechSynthesis'in window)?window.speechSynthesis:null;
   if(!ss){if(!speakTTS(text))toast('Audio isn’t supported in this view.');return}
@@ -709,14 +718,14 @@ const MASCOT={
 const SFX=['짝짝짝','두둥!','와아~','오오!','쾅!','뿅!','띠용','후훗'];
 let actx=null;
 /* ---------- button sound effects (respect the ringer switch on iPhone) ---------- */
-let sfxCtx=null,tapT=0,sfxBusy=()=>false;
+let sfxCtx=null,tapT=0,sfxBusy=()=>false,sfxBusy0=false;
 function sfxOn(){return S.set.sfx!==false}
 function sessionType(t){try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch(e){}}
-function sfx(name){
+function sfx(name){if(Date.now()-lastClipAt<60000)sfxBusy0=true;else sfxBusy0=false;
   if(name!=='tap')clearTimeout(tapT);
   if(!sfxOn())return;
   try{
-    if(!sfxBusy())sessionType('ambient');            // ambient = silent when the ringer is off
+    if(!sfxBusy()&&!sfxBusy0)sessionType('ambient');            // ambient = silent when the ringer is off
     sfxCtx=sfxCtx||new (window.AudioContext||window.webkitAudioContext)();
     if(sfxCtx.state==='suspended')sfxCtx.resume();
     const t=sfxCtx.currentTime+.005,out=sfxCtx.createGain();out.gain.value=.55;out.connect(sfxCtx.destination);
@@ -1082,6 +1091,7 @@ function renderSettings(){
    <div class="chips">${cats.map(k=>`<button class="chip ${s.focus.includes(k)?'on':''}" data-c="${k}">${esc(CATS[k])}</button>`).join('')}</div>
    <h2>Move progress between versions</h2><p class="small muted" style="margin-top:-4px">${IN_CLAUDE?'Use this to carry progress to and from the offline app.':'Use this to carry progress to and from the Claude version.'} Pasting merges: for each card the most recent review wins.</p><div class="row"><button class="btn ghost" id="cp">Copy progress</button><button class="btn ghost" id="pp">Paste progress</button></div>
    ${IN_CLAUDE?'':`<h2>Audio</h2><div class="set"><label>Download all audio for offline<br><span class="small muted" id="dlst">${S.set.audioDl?'Downloaded. New audio downloads as you use it.':'About 45 MB. Otherwise each clip saves the first time it plays.'}</span></label><button class="btn ghost" id="dla" style="width:auto">${S.set.audioDl?'Refresh':'Download'}</button></div>`}
+   <h2>Audio troubleshooting</h2><p class="small muted">If audio stops working, copy this log and send it to Claude.</p><button class="btn ghost" id="alog" style="width:auto">Copy audio log</button>
    <h2>App version</h2><div class="set" style="border:0;padding-top:0"><label>${esc(APP_VERSION)}<br><span class="small muted" id="upst">${IN_CLAUDE?'The Claude version updates when you reload.':'Updates download when you open the app online.'}</span></label>${IN_CLAUDE?'':'<button class="btn ghost" id="upd" style="width:auto">Check for updates</button>'}</div>
    <div style="margin-top:28px"><button class="btn ghost" id="rs" style="color:var(--red)">Reset all progress</button></div>`;
   const up=()=>{markSettings();renderSettings()};
@@ -1090,6 +1100,7 @@ function renderSettings(){
   $('#chs').onclick=()=>{s.cheers=s.cheers===false;up();if(s.cheers)cheer('streak')};$('#snd').onclick=()=>{s.sfx=s.sfx===false;up();sfx('good')};
   $('#ap').onclick=()=>{s.autoplay=!s.autoplay;up()};
   if($('#dla'))$('#dla').onclick=downloadAudio;
+  $('#alog').onclick=()=>{const t=['ua: '+navigator.userAgent,'standalone: '+(navigator.standalone||matchMedia('(display-mode: standalone)').matches),'session: '+(navigator.audioSession?navigator.audioSession.type:'n/a'),...ALOG].join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied. Paste it to Claude.'),()=>prompt('Copy this:',t))};
   $('#rm').onclick=()=>{s.rate=Math.max(0.5,+(s.rate-0.1).toFixed(2));up()};$('#rp').onclick=()=>{s.rate=Math.min(1.3,+(s.rate+0.1).toFixed(2));up();speak('천천히 말씀해 주세요.')};
   document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;s.focus=s.focus.includes(k)?s.focus.filter(x=>x!==k):[...s.focus,k];buildOrder();up()});
   if($('#upd'))$('#upd').onclick=checkUpdate;

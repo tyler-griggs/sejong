@@ -185,7 +185,8 @@ function toneStrip(){return`<div class="tstrip">${TONES.map(([n,a])=>`<span clas
 function phHTML(hz,py,cls=''){return`${S.set.py?`<div class="py ${cls}">${pyHTML(py)}</div>`:''}${S.set.hz||!S.set.py?`<div class="hz hzs">${esc(hz)}</div>`:''}`}
 
 /* ---------- audio ---------- */
-const AUD=new Audio();AUD.preload='auto';let audBtn=null;
+let AUD=new Audio();AUD.preload='auto';let audBtn=null;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AUD.paused){AUD=new Audio();AUD.preload='auto';try{sfxCtx&&sfxCtx.state!=='running'&&sfxCtx.resume()}catch(e){}}});
 function playClip(hash,btn){if(lp&&!LA.paused)LA.pause();if(audBtn)audBtn.classList.remove('on');audBtn=btn||null;if(btn)btn.classList.add('on');
   AUD.src='zh/p/'+hash+'.m4a';AUD.playbackRate=1;sessionType('playback');AUD.onended=AUD.onerror=()=>{if(audBtn)audBtn.classList.remove('on');audBtn=null};AUD.play().catch(()=>toast('Couldn’t play. Connect once so the audio can download.'))}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-clip]');if(b){e.stopPropagation();playClip(b.dataset.clip,b)}},true);
