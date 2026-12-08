@@ -553,7 +553,7 @@ async function runHF(){const tok=++hf.tok;const ok=()=>hf&&hf.tok===tok&&hf.play
     await wait(1500);if(!ok())return;hf.i++;hf.step=0}
   if(ok()){hf.playing=false;hf.i=Math.max(0,hf.list.length-1);renderHF();cheer('listen')}}
 
-function audioUrls(){const T=new Set();for(const c of CARDS){if(c.id.startsWith('c:'))continue;for(const k of['ko','b','j'])if(c[k])T.add(c[k])}for(const s of STORIES||[])for(const x of s.s)T.add(x.ko);
+function audioUrls(){const T=new Set();for(const c of CARDS){if(c.id.startsWith('c:'))continue;for(const k of['ko','b','j'])if(c[k])T.add(c[k]);for(const e of c.x||[])T.add(e[1])}for(const s of STORIES||[])for(const x of s.s)T.add(x.ko);
   return[...[...T].map(t=>'audio/'+cyrb53(t)+'.m4a'),...(TALK||[]).map(x=>'talk/'+x.id+'.m4a')]}
 async function downloadAudio(){const b=$('#dla'),st=$('#dlst');if(!('caches'in window)){toast('This browser can’t save audio offline.');return}
   await loadTalk();const urls=audioUrls();let done=0,fail=0;b.disabled=true;const c=await caches.open('sejong-audio-v1');
@@ -1090,7 +1090,7 @@ function renderSettings(){
    <h2>Focus on themes</h2><p class="small muted" style="margin-top:-4px">New cards come from these themes. Leave all off to mix everything.</p>
    <div class="chips">${cats.map(k=>`<button class="chip ${s.focus.includes(k)?'on':''}" data-c="${k}">${esc(CATS[k])}</button>`).join('')}</div>
    <h2>Move progress between versions</h2><p class="small muted" style="margin-top:-4px">${IN_CLAUDE?'Use this to carry progress to and from the offline app.':'Use this to carry progress to and from the Claude version.'} Pasting merges: for each card the most recent review wins.</p><div class="row"><button class="btn ghost" id="cp">Copy progress</button><button class="btn ghost" id="pp">Paste progress</button></div>
-   ${IN_CLAUDE?'':`<h2>Audio</h2><div class="set"><label>Download all audio for offline<br><span class="small muted" id="dlst">${S.set.audioDl?'Downloaded. New audio downloads as you use it.':'About 45 MB. Otherwise each clip saves the first time it plays.'}</span></label><button class="btn ghost" id="dla" style="width:auto">${S.set.audioDl?'Refresh':'Download'}</button></div>`}
+   ${IN_CLAUDE?'':`<h2>Audio</h2><div class="set"><label>Download all audio for offline<br><span class="small muted" id="dlst">${S.set.audioDl?'Downloaded. New audio downloads as you use it.':'About 90 MB. Otherwise each clip saves the first time it plays.'}</span></label><button class="btn ghost" id="dla" style="width:auto">${S.set.audioDl?'Refresh':'Download'}</button></div>`}
    <h2>Audio troubleshooting</h2><p class="small muted">If audio stops working, copy this log and send it to Claude.</p><button class="btn ghost" id="alog" style="width:auto">Copy audio log</button>
    <h2>App version</h2><div class="set" style="border:0;padding-top:0"><label>${esc(APP_VERSION)}<br><span class="small muted" id="upst">${IN_CLAUDE?'The Claude version updates when you reload.':'Updates download when you open the app online.'}</span></label>${IN_CLAUDE?'':'<button class="btn ghost" id="upd" style="width:auto">Check for updates</button>'}</div>
    <div style="margin-top:28px"><button class="btn ghost" id="rs" style="color:var(--red)">Reset all progress</button></div>`;
