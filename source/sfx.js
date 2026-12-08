@@ -16,7 +16,7 @@ function sfx(name){
       const s=sfxCtx.createBufferSource(),f=sfxCtx.createBiquadFilter(),g=sfxCtx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.value=vol;s.connect(f).connect(g).connect(out);s.start(t+d)};
     ({
       tap:()=>note(1800,0,.035,.06,'triangle'),
-      flip:()=>{noise(0,.09,.35,2400);note(660,.02,.08,.08,'triangle',1.5)},
+      flip:()=>{note(587.3,0,.16,.11,'sine',1.06);note(880,.05,.2,.07,'sine')},
       again:()=>{note(392,0,.12,.16,'triangle');note(294,.09,.18,.14,'triangle')},
       hard:()=>note(523.3,0,.14,.13,'triangle'),
       good:()=>{note(659.3,0,.1,.13,'triangle');note(880,.07,.16,.13,'triangle')},
