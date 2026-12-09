@@ -320,7 +320,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 9 · 전부 vs 모두 vs 모든';
+const APP_VERSION='Dec 9 · 시도하다 vs -아/어 보다';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
