@@ -27,7 +27,8 @@
 --grid:light-dark(rgba(200,55,45,.10),rgba(239,106,95,.10));--grid2:light-dark(#efe2cf,#352b22);--ok:light-dark(#2f6b4f,#7cc7a2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0;overscroll-behavior:none}
+*{scrollbar-width:none;overscroll-behavior-y:none}*::-webkit-scrollbar{display:none;width:0;height:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .seal{width:58px;height:58px;flex:none;border-radius:14px}
 .ko{font-family:"Gowun Batang","Apple SD Gothic Neo",serif;word-break:keep-all}
@@ -94,6 +95,36 @@ nav button.on{color:var(--red)}
 .ex .k{font-size:20px;line-height:1.45}
 .ex .k mark{background:none;color:inherit;border-bottom:2px solid var(--red)}
 .ex .e{grid-column:1/2;color:var(--mut);font-size:15px}
+.nrich,.roots,.note{word-break:keep-all;overflow-wrap:anywhere}
+.nrich{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.nrich b,.note b{font-weight:600}
+.nh{font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 8px}.nrich>.nh:first-child{margin-top:0}
+.np{margin:0 0 10px}
+.nli{display:flex;gap:10px;margin:0 0 12px;align-items:flex-start}
+.nn{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.nb{flex:none;width:6px;height:6px;border-radius:50%;background:var(--red);margin:9px 8px 0 8px}
+.nli>div{min-width:0;flex:1}
+.nx{margin-top:5px;padding-left:10px;border-left:2px solid var(--line);font-size:14px;line-height:1.45}
+.nx .ko{display:block;font-size:16px}.nxe{display:block;color:var(--mut);font-size:13px}
+.nxs{margin:0 0 10px}
+.nvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}.nvs.odd>:last-child{grid-column:1/-1}
+.nvc{background:var(--soft);border-radius:12px;padding:10px 12px;min-width:0}
+.nvc b{display:block;font-size:17px;font-weight:600}.nvc p{margin:4px 0 0;font-size:13.5px;line-height:1.45}.nvc .nvx{color:var(--mut);font-size:14px}
+.ntip{margin:4px 0 4px;padding:9px 12px;border-radius:12px;background:light-dark(#f7e7c4,#3a2f1c);color:light-dark(#6b4a12,#f0d9a6);font-size:14px}
+.roots{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.rts{display:flex;align-items:stretch;gap:5px}
+.rt{flex:1 1 0;min-width:0;border:1px solid var(--plaqb);background:var(--paper);border-radius:12px;padding:8px 4px 7px;text-align:center}
+.rt.rdash{border-style:dashed}
+.rt b{display:block;font-size:24px;font-weight:500;line-height:1.15}
+.rt i{display:block;font-style:normal;font-size:12px;color:var(--mut);line-height:1.2}
+.rt span{display:block;font-size:13px;line-height:1.3;margin-top:3px}
+.rplus{align-self:center;color:var(--mut);font-size:13px;flex:none}
+.rts.r4 .rt b{font-size:21px}.rts.r4 .rt span{font-size:12px}.rts.r4{gap:3px}
+.rlit{margin-top:10px;font-size:14px;color:var(--mut)}.rlit b{color:var(--ink);font-weight:600}
+.rch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px}
+.rl{font-size:13px;color:var(--mut);margin-right:2px}
+.rc{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--soft)}.rc small{color:var(--mut);font-size:12px}
+.rc.no{background:light-dark(#f6dcd5,#3d2420);color:var(--red)}.rc.no small{color:inherit;opacity:.85}
 .note{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:15px}
 .hint{margin-top:16px}
 .grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto;border-top:1px solid var(--line)}
@@ -320,7 +351,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 16 · 정하다 vs 결정하다';
+const APP_VERSION='Dec 16 · word roots + cleaner notes';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -460,7 +491,37 @@ function examples(c){return`
   <div class="ex"><div class="lv b">${c.c==='reading'?'From the story':'반말'}</div><div class="k ko">${mark(c.b,c)}</div>${say(c.b)}<div class="e">${esc(c.be)}</div></div>
   ${c.j?`<div class="ex"><div class="lv j">존댓말</div><div class="k ko">${mark(c.j,c)}</div>${say(c.j)}<div class="e">${esc(c.je)}</div></div>`:''}
   ${c.x&&c.x.length?`<details class="more"><summary>${c.x.length} more examples</summary>${c.x.map(([lv,k,e])=>`<div class="ex"><div class="lv ${lv}">${lv==='b'?'반말':'존댓말'}</div><div class="k ko">${mark(k,c)}</div>${say(k)}<div class="e">${esc(e)}</div></div>`).join('')}</details>`:''}
-  ${c.n?`<div class="note">${esc(c.n)}</div>`:''}`}
+  ${noteHtml(c.n)}${rootsHtml(c.r)}`}
+function inl(t){return esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>')}
+function exl(t){const i=t.lastIndexOf(' · '),r=i<0?'':t.slice(i+3);if(i>=0&&(/[가-힣]/.test(r)||!/[A-Za-z]/.test(r)))return`<div class="nx"><span class="ko">${inl(t)}</span></div>`;return i<0?`<div class="nx"><span class="ko">${inl(t)}</span></div>`:`<div class="nx"><span class="ko">${inl(t.slice(0,i))}</span><span class="nxe">${inl(t.slice(i+3))}</span></div>`}
+function noteHtml(n){
+  if(!n)return'';
+  if(!n.includes('\n'))return`<div class="note">${inl(n)}</div>`;
+  let h='',vs=[],li=null;
+  const flushVs=()=>{if(vs.length){h+=`<div class="nvs${vs.length%2?' odd':''}">${vs.join('')}</div>`;vs=[]}};
+  const closeLi=()=>{if(li){h+=li+'</div></div>';li=null}};
+  for(const raw of n.split('\n')){const l=raw.trim();if(!l)continue;
+    if(l.startsWith('VS ')){closeLi();const[w,m,x]=l.slice(3).split(' | ');vs.push(`<div class="nvc"><b class="ko">${inl(w)}</b><p>${inl(m||'')}</p>${x?`<p class="ko nvx">${inl(x)}</p>`:''}</div>`);continue}
+    flushVs();
+    if(l.startsWith('> ')){const e=exl(l.slice(2));if(li)li+=e;else h+=`<div class="nxs">${e}</div>`;continue}
+    closeLi();
+    let m;
+    if(l.startsWith('## '))h+=`<div class="nh">${inl(l.slice(3))}</div>`;
+    else if(l.startsWith('TIP '))h+=`<div class="ntip">${inl(l.slice(4))}</div>`;
+    else if(m=l.match(/^(\d+)\. (.*)/))li=`<div class="nli"><span class="nn">${m[1]}</span><div><div>${inl(m[2])}</div>`;
+    else if(l.startsWith('- '))li=`<div class="nli"><span class="nb"></span><div><div>${inl(l.slice(2))}</div>`;
+    else h+=`<p class="np">${inl(l)}</p>`;
+  }
+  flushVs();closeLi();
+  return`<div class="nrich">${h}</div>`;
+}
+function rootsHtml(r){
+  if(!r)return'';
+  const tiles=r.p.map(([k,z,e],i)=>`${i?'<span class="rplus">+</span>':''}<div class="rt${!z&&(k==='하다'||k==='되다')&&i===r.p.length-1?' rdash':''}"><b class="ko">${esc(k)}</b><i>${esc(z)||'&nbsp;'}</i><span>${esc(e)}</span></div>`).join('');
+  const chips=(r.s||[]).map(([k,ws])=>`<div class="rch"><span class="rl">Same ${esc(k)}</span>${ws.map(([w,g])=>`<span class="rc"><span class="ko">${esc(w)}</span>${g?` <small>${esc(g)}</small>`:''}</span>`).join('')}</div>`).join('');
+  const al=r.a&&r.a.length?`<div class="rch"><span class="rl">Sounds alike</span>${r.a.map(([w,g])=>`<span class="rc no"><span class="ko">${esc(w)}</span>${g?` <small>${esc(g)}</small>`:''}</span>`).join('')}</div>`:'';
+  return`<div class="roots"><div class="nh">Roots</div><div class="rts${r.p.length>3?' r4':''}">${tiles}</div>${r.l?`<div class="rlit">Literally <b>“${esc(r.l)}”</b></div>`:''}${chips}${al}</div>`;
+}
 function backHtml(c){return`<div class="word ko">${esc(c.ko)} ${say(c.ko)}</div><p class="gloss">${esc(c.en)}</p>${examples(c)}`}
 
 /* ---------- views ---------- */
@@ -890,7 +951,7 @@ function sheet(html){$('#panel').innerHTML=html;$('#sheet').classList.add('open'
 function closeSheet(){$('#sheet').classList.remove('open');if(chat.ctl)chat.ctl.abort();chat.ctl=null}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 const LEARNER='You are a warm, concise Korean tutor inside a phone flashcard app. The learner is a native English speaker at an intermediate level: comfortable with present, past and future tense, now building everyday vocabulary. He speaks 반말 with his Korean wife and 존댓말 (해요체 with honorifics) with her parents and family. He reads Hangul easily, so never use romanization. Any 반말 you write as if to his wife must be warm and kind — soft requests like -아/어 줄래?, -자, -(으)ㄹ까?, never curt or bossy commands. Keep answers short enough for a phone screen: a few short paragraphs or a short list, Korean examples with English translations, and nuance explained plainly. Use **bold** sparingly and no headings or tables.';
-function cardContext(c,dir){return`${LEARNER}\n\nHe is looking at this ${TYPE[c.t].toLowerCase()} card${dir?` (${dir==='r'?'Korean → English':'English → Korean'})`:''}:\nKorean: ${c.ko}\nMeaning: ${c.en}\n반말 example: ${c.b} (${c.be})\n존댓말 example: ${c.j} (${c.je})${c.x?c.x.map(([lv,k,e])=>`\nMore (${lv==='b'?'반말':'존댓말'}): ${k} (${e})`).join(''):''}${c.n?`\nNote: ${c.n}`:''}`}
+function cardContext(c,dir){return`${LEARNER}\n\nHe is looking at this ${TYPE[c.t].toLowerCase()} card${dir?` (${dir==='r'?'Korean → English':'English → Korean'})`:''}:\nKorean: ${c.ko}\nMeaning: ${c.en}\n반말 example: ${c.b} (${c.be})\n존댓말 example: ${c.j} (${c.je})${c.x?c.x.map(([lv,k,e])=>`\nMore (${lv==='b'?'반말':'존댓말'}): ${k} (${e})`).join(''):''}${c.n?`\nNote: ${c.n}`:''}${c.r?`\nWord roots: ${c.r.p.map(([k,z,e])=>`${k}${z?` (${z})`:''} = ${e}`).join(' + ')}`:''}`}
 function starters(c){return c.t==='g'?['Explain how to attach this','Give me 3 more examples','When would I NOT use this?']:c.t==='p'?['When exactly do people say this?','How should I reply?','Are there other ways to say it?']:['What nuance do these sentences carry?','Give me 3 more everyday examples','Similar words and how they differ']}
 const chat={ctx:'',msgs:[],ctl:null};
 const claudeURL=q=>'https://claude.ai/new?q='+encodeURIComponent((chat.ctx+'\n\nHis question: '+q).slice(0,6000));

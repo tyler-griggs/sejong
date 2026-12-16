@@ -15,7 +15,8 @@
 :root{--bg:#101c33;--bg2:#16264a;--card:#1b2d55;--line:#2c4170;--gold:#d9a441;--gold2:#f3d48a;--cream:#f6efe3;--mut:#9fb0cf;--ver:#e4574a;--jade:#2fb889;
  --t1:#f2c14e;--t2:#3ccf91;--t3:#6aa9ff;--t4:#ff6f61;--t0:#8d9bb8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 Inter,system-ui,-apple-system,"PingFang SC",sans-serif}
+*{scrollbar-width:none;overscroll-behavior-y:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+html,body{margin:0;overscroll-behavior:none;background:var(--bg);color:var(--cream);font:16px/1.5 Inter,system-ui,-apple-system,"PingFang SC",sans-serif}
 body{background:radial-gradient(1200px 500px at 50% -200px,#21386a 0,transparent 70%),var(--bg);min-height:100vh}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #view{max-width:620px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 110px}
