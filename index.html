@@ -104,6 +104,10 @@ nav button.on{color:var(--red)}
 .idh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .idt{gap:6px}.idt .rt b{font-family:"Gowun Batang",serif;font-size:26px}
 .idm{margin:12px 0 2px;font-size:16px;font-weight:600}.idl{margin:0;font-size:13.5px;color:var(--mut)}
+.joke{margin:22px 0 0;padding:16px;border-radius:16px;background:var(--paper);border:1px dashed var(--plaqb);word-break:keep-all}
+.jrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.jq{margin:0;font-size:20px;line-height:1.4}.jen{margin:2px 0 6px;font-size:14px;color:var(--mut)}
+.ja{margin:0;font:700 26px/1.3 "Gowun Batang",serif;color:var(--red)}.jw{margin:4px 0 0;font-size:14px;color:var(--mut)}
 .idf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .idtog{color:var(--red);font-weight:600;font-size:14px;padding:6px 0;background:none}
 .idadd{font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--bg)}
@@ -374,7 +378,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 16 · add idioms to deck; Talk and Quiz removed';
+const APP_VERSION='Dec 16 · dad joke of the day';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -560,6 +564,12 @@ function idiomHtml(x){if(!x)return'';
   <p class="idl">Literally “${esc(x.l)}” · ≈ ${esc(x.q)}</p>
   <div class="idf"><button class="idtog" id="idEx" aria-expanded="false">▸ Example</button>${idInDeck(x)?'<span class="idin">✓ In your deck</span>':'<button class="idadd" id="idAdd">+ Add to deck</button>'}</div>
   <div class="idxw" hidden><div class="ex"><div class="lv b">반말</div><div class="k ko">${esc(x.x[0])}</div>${say(x.x[0])}<div class="e">${esc(x.x[1])}</div></div></div></div>`}
+let JOKES=[];
+function jokeToday(){if(!JOKES.length)return null;const ord=[...JOKES].sort((a,b)=>hash('j'+a.q)-hash('j'+b.q));return ord[today()%ord.length]}
+function jokeHtml(j){if(!j)return'';return`<div class="joke"><p class="eyebrow">Dad joke of the day · <span class="ko">오늘의 아재개그</span></p>
+  <div class="jrow"><p class="jq ko">${esc(j.q)}</p>${say(j.q)}</div><p class="jen">${esc(j.e)}</p>
+  <button class="idtog" id="jkShow">▸ Show the punchline</button>
+  <div class="jka" hidden><div class="jrow"><p class="ja ko">${esc(j.a)}</p>${say(j.a)}</div><p class="jw">${esc(j.w)}</p></div></div>`}
 const idId=x=>'c:idiom:'+x.ko;
 function idInDeck(x){const id=idId(x),it=S.items[id];return!!(BYID[id]&&(it?.r||it?.k||(S.day.add||[]).includes(id)))}
 function addIdiom(x){const id=idId(x);
@@ -633,9 +643,10 @@ function renderHome(){
   <button class="sheetwrap" id="toStats" aria-label="Open your stats" style="display:block;width:100%;text-align:left">${sheetSvg(st)}</button>
   <div class="legend"><span><i class="lg sm"></i>Solid ${st.m}</span><span><i class="lg sl"></i>Learning ${st.l}</span><span><i class="lg sk"></i>Already knew ${st.k}</span><span><i class="lg sn"></i>Not yet ${st.n}</span></div>
   <p class="small muted" style="margin:6px 0 0">${nm?`Each square is one card. Next milestone: <b>${nm} solid words</b> (${nm-st.m} to go). `:''}<a href="#" id="toStats2" style="color:var(--red);font-weight:600;text-decoration:none">All your stats →</a></p>
+  ${jokeHtml(jokeToday())}
   <p class="small muted" style="margin-top:16px;text-align:center">${db?(synced?'Synced to your Claude account':'Syncing…'):IN_CLAUDE?'Saved on this device':'Offline app · saved on this phone'}</p>`;
   if($('#go'))$('#go').onclick=startStudy;document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>learnMore(+b.dataset.more));
-  $('#toStats').onclick=$('#toStats2').onclick=e=>{e.preventDefault();openStats()};if($('#toTr'))$('#toTr').onclick=startTrouble;wireIdiom(idi);
+  $('#toStats').onclick=$('#toStats2').onclick=e=>{e.preventDefault();openStats()};if($('#toTr'))$('#toTr').onclick=startTrouble;wireIdiom(idi);if($('#jkShow'))$('#jkShow').onclick=e=>{e.currentTarget.remove();document.querySelector('.jka').hidden=false;sfx('flip')};
 }
 
 /* ---------- hands-free ---------- */
@@ -684,7 +695,7 @@ async function runHF(){const tok=++hf.tok;const ok=()=>hf&&hf.tok===tok&&hf.play
     await wait(1500);if(!ok())return;hf.i++;hf.step=0}
   if(ok()){hf.playing=false;hf.i=Math.max(0,hf.list.length-1);renderHF();cheer('listen')}}
 
-function audioUrls(){const T=new Set();for(const c of CARDS){if(c.id.startsWith('c:'))continue;for(const k of['ko','b','j'])if(c[k])T.add(c[k]);for(const e of c.x||[])T.add(e[1])}for(const s of STORIES||[])for(const x of s.s)T.add(x.ko);for(const x of IDIOMS)T.add(x.ko),T.add(x.x[0]);
+function audioUrls(){const T=new Set();for(const c of CARDS){if(c.id.startsWith('c:'))continue;for(const k of['ko','b','j'])if(c[k])T.add(c[k]);for(const e of c.x||[])T.add(e[1])}for(const s of STORIES||[])for(const x of s.s)T.add(x.ko);for(const x of IDIOMS)T.add(x.ko),T.add(x.x[0]);for(const x of JOKES)T.add(x.q),T.add(x.a);
   return[...T].map(t=>'audio/'+cyrb53(t)+'.m4a')}
 async function downloadAudio(){const b=$('#dla'),st=$('#dlst');if(!('caches'in window)){toast('This browser can’t save audio offline.');return}
   const urls=audioUrls();let done=0,fail=0;b.disabled=true;const c=await caches.open('sejong-audio-v1');
@@ -1367,6 +1378,7 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];edge=(e.touches.
 document.addEventListener('touchend',e=>{if(!edge)return;const t=e.changedTouches[0],dx=t.clientX-edge.x,dy=Math.abs(t.clientY-edge.y);edge=null;if(dx>70&&dy<dx/2&&$('#bk'))$('#bk').click()},{passive:true});
 document.addEventListener('touchcancel',()=>{edge=null},{passive:true});
 fetch('stories.json').then(r=>r.json()).then(x=>{STORIES=x;if(tab==='read')render()}).catch(()=>{});
+fetch('jokes.json').then(r=>r.json()).then(j=>{JOKES=j;if(tab==='home'&&CARDS.length&&!$('#study').classList.contains('open'))render()}).catch(()=>{});
 fetch('idioms.json').then(r=>r.json()).then(j=>{IDIOMS=j;if(tab==='home'&&CARDS.length&&!$('#study').classList.contains('open'))render()}).catch(()=>{});
 fetch('cards.json').then(r=>r.json()).then(list=>{CARDS=list;BYID=Object.fromEntries(list.map(c=>[c.id,c]));mergeCustom();buildOrder();render()})
  .catch(()=>{$('#view').innerHTML='<p>Couldn’t load the cards. Reload the page to try again.</p>'});

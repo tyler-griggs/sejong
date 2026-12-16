@@ -1,0 +1,242 @@
+[
+{
+"q": "세상에서 가장 가난한 왕은?",
+"a": "최저임금",
+"e": "Who’s the poorest king in the world?",
+"w": "임금 means both “king” and “wages.” 최저임금 = minimum wage, or “the lowest king.”"
+},
+{
+"q": "왕이 넘어지면?",
+"a": "킹콩",
+"e": "What happens when a king falls over?",
+"w": "킹 (king) + 콩, the sound of something hitting the floor: King Kong."
+},
+{
+"q": "소가 웃으면?",
+"a": "우하하",
+"e": "What does a cow’s laugh sound like?",
+"w": "우 (牛) means cow, so a cow laughing is 우하하."
+},
+{
+"q": "오리가 얼면?",
+"a": "언덕",
+"e": "What do you call a frozen duck?",
+"w": "언 = frozen, 덕 = duck. 언덕 is also a hill."
+},
+{
+"q": "깨가 죽으면?",
+"a": "주근깨",
+"e": "What happens when sesame dies?",
+"w": "죽은 깨 (dead sesame) sounds like 주근깨, freckles."
+},
+{
+"q": "세상에서 가장 뜨거운 과일은?",
+"a": "천도복숭아",
+"e": "What’s the hottest fruit in the world?",
+"w": "천도 sounds like 1,000 degrees (천 도). 천도복숭아 is a nectarine."
+},
+{
+"q": "세상에서 가장 지루한 중학교는?",
+"a": "로딩중",
+"e": "What’s the most boring middle school?",
+"w": "중 is both “middle school” and “in progress.” 로딩중 = loading…"
+},
+{
+"q": "자동차를 톡 치면?",
+"a": "카톡",
+"e": "What happens if you tap a car?",
+"w": "카 (car) + 톡 (a light tap) = KakaoTalk."
+},
+{
+"q": "아몬드가 죽으면?",
+"a": "다이아몬드",
+"e": "What happens when an almond dies?",
+"w": "Die + 아몬드 = diamond."
+},
+{
+"q": "반성문을 영어로 하면?",
+"a": "글로벌",
+"e": "What’s a written apology called in English?",
+"w": "글로 벌 = punishment done in writing. It sounds like “global.”"
+},
+{
+"q": "미국에서 비가 오면?",
+"a": "유에스비",
+"e": "What happens when it rains in America?",
+"w": "US + 비 (rain) = USB."
+},
+{
+"q": "개가 사람을 가르치면?",
+"a": "개인지도",
+"e": "What do you call a dog teaching a person?",
+"w": "개인지도 means private tutoring, but it starts with 개 (dog)."
+},
+{
+"q": "세상에서 가장 빠른 닭은?",
+"a": "후다닥",
+"e": "What’s the fastest chicken in the world?",
+"w": "후다닥 means “in a flash,” and it ends in 닥, like 닭."
+},
+{
+"q": "고기 먹을 때마다 따라오는 개는?",
+"a": "이쑤시개",
+"e": "Which dog shows up every time you eat meat?",
+"w": "이쑤시개 (toothpick) ends with 개 (dog)."
+},
+{
+"q": "문이 뒤집어지면?",
+"a": "곰",
+"e": "What happens when a 문 (door) flips upside down?",
+"w": "Turn the letters 문 upside down and you get 곰 (bear)."
+},
+{
+"q": "딸기가 직장을 잃으면?",
+"a": "딸기시럽",
+"e": "What happens when a strawberry loses its job?",
+"w": "실업 (unemployment) sounds like 시럽 (syrup)."
+},
+{
+"q": "사과가 웃으면?",
+"a": "풋사과",
+"e": "What happens when an apple laughs?",
+"w": "풋 is a little laugh. 풋사과 means an unripe green apple."
+},
+{
+"q": "물고기의 반대말은?",
+"a": "불고기",
+"e": "What’s the opposite of 물고기 (fish)?",
+"w": "물 (water) vs 불 (fire): 불고기!"
+},
+{
+"q": "차가 놀라면?",
+"a": "카놀라유",
+"e": "What happens when a car gets startled?",
+"w": "카 (car) + 놀라 (startled) = canola oil."
+},
+{
+"q": "소금의 유통기한은?",
+"a": "천일염",
+"e": "What’s the expiration date on salt?",
+"w": "천일 = 1,000 days. 천일염 is sea salt."
+},
+{
+"q": "할아버지가 가장 좋아하는 돈은?",
+"a": "할머니",
+"e": "What money does Grandpa like best?",
+"w": "할머니 (grandma) ends with “money.”"
+},
+{
+"q": "칼이 정색하면?",
+"a": "검정색",
+"e": "What happens when a knife keeps a straight face?",
+"w": "검 = sword, 정색 = a serious face. Together: 검정색, black."
+},
+{
+"q": "다리미가 좋아하는 음식은?",
+"a": "피자",
+"e": "What’s an iron’s favorite food?",
+"w": "피자 sounds like 펴자, “let’s flatten it out.”"
+},
+{
+"q": "세상에서 가장 착한 사자는?",
+"a": "자원봉사자",
+"e": "What’s the kindest lion in the world?",
+"w": "자원봉사자 (volunteer) ends with 사자 (lion)."
+},
+{
+"q": "세상에서 제일 큰 코는?",
+"a": "멕시코",
+"e": "What’s the biggest nose in the world?",
+"w": "코 = nose. 멕시코 = Mexico."
+},
+{
+"q": "왕이 헤어질 때 하는 말은?",
+"a": "바이킹",
+"e": "What does a king say when he leaves?",
+"w": "“Bye, king!” = 바이킹, Viking."
+},
+{
+"q": "세상에서 가장 추운 바다는?",
+"a": "썰렁해",
+"e": "What’s the coldest sea in the world?",
+"w": "썰렁해 means “that joke fell flat,” and 해 is also “sea.” Also, a perfect reply to this joke."
+},
+{
+"q": "진짜 새의 이름은?",
+"a": "참새",
+"e": "What’s the name of a real bird?",
+"w": "참 = true, real. 참새 = sparrow."
+},
+{
+"q": "소가 노래하면?",
+"a": "소송",
+"e": "What happens when a cow sings?",
+"w": "소 (cow) + song = 소송, a lawsuit."
+},
+{
+"q": "개 중에 가장 아름다운 개는?",
+"a": "무지개",
+"e": "Which dog is the most beautiful?",
+"w": "무지개 (rainbow) ends with 개 (dog)."
+},
+{
+"q": "눈이 녹으면?",
+"a": "눈물",
+"e": "What happens when 눈 melts?",
+"w": "눈 is both snow and eye. Melted 눈 = 눈물, tears."
+},
+{
+"q": "귀가 불에 타면?",
+"a": "타이어",
+"e": "What happens when an ear catches fire?",
+"w": "타 (burns) + 이어 (ear) = tire."
+},
+{
+"q": "세상에서 가장 무서운 비는?",
+"a": "사이비",
+"e": "What’s the scariest rain?",
+"w": "사이비 (a fake, a cult) ends with 비 (rain)."
+},
+{
+"q": "먹을 수 없는 떡은?",
+"a": "그림의 떡",
+"e": "What rice cake can’t you eat?",
+"w": "그림의 떡, a rice cake in a picture: the Korean way to say “pie in the sky.”"
+},
+{
+"q": "서울이 추우면?",
+"a": "서울시립대",
+"e": "What happens when Seoul gets cold?",
+"w": "시려 (it’s freezing) sounds like 시립. 서울시립대 is the University of Seoul."
+},
+{
+"q": "가장 쉽게 만드는 술은?",
+"a": "입술",
+"e": "What’s the easiest drink to make?",
+"w": "술 = alcohol, and 입술 = lips. You already have some."
+},
+{
+"q": "왕이 궁에 가기 싫을 때 하는 말은?",
+"a": "궁시렁궁시렁",
+"e": "What does a king say when he doesn’t want to go to the palace?",
+"w": "궁 = palace. 궁시렁 = grumbling under your breath."
+},
+{
+"q": "바나나가 웃으면?",
+"a": "바나나킥",
+"e": "What happens when a banana laughs?",
+"w": "킥킥 is a giggle. 바나나킥 is a classic Korean snack."
+},
+{
+"q": "시험지가 하는 말은?",
+"a": "문제 있어?",
+"e": "What does a test paper say?",
+"w": "문제 = both “a question” and “a problem.” “Got a problem?”"
+},
+{
+"q": "세상에서 가장 빠른 개는?",
+"a": "번개",
+"e": "What’s the fastest dog in the world?",
+"w": "번개 (lightning) ends with 개 (dog)."
+}
+]
