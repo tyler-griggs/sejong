@@ -1,0 +1,954 @@
+[
+{
+"ko": "일석이조",
+"hz": "一石二鳥",
+"g": [
+"one",
+"stone",
+"two",
+"bird"
+],
+"l": "one stone, two birds",
+"m": "Getting two results from one action",
+"q": "Kill two birds with one stone",
+"x": [
+"걸어서 출근하면 운동도 되고 돈도 아끼니까 일석이조야.",
+"Walking to work is exercise and saves money. Two birds, one stone."
+]
+},
+{
+"ko": "일거양득",
+"hz": "一擧兩得",
+"g": [
+"one",
+"act",
+"both",
+"gain"
+],
+"l": "one act, two gains",
+"m": "Two benefits from a single effort",
+"q": "Two for the price of one",
+"x": [
+"한국 드라마 보면서 공부하면 일거양득이지.",
+"Studying with Korean dramas is fun and useful at once."
+]
+},
+{
+"ko": "작심삼일",
+"hz": "作心三日",
+"g": [
+"make",
+"mind",
+"three",
+"day"
+],
+"l": "a resolution lasts three days",
+"m": "A plan you give up on almost right away",
+"q": "New Year’s resolutions don’t last",
+"x": [
+"운동 시작했는데 또 작심삼일이야.",
+"I started working out, and gave up after three days again."
+]
+},
+{
+"ko": "자업자득",
+"hz": "自業自得",
+"g": [
+"self",
+"deed",
+"self",
+"get"
+],
+"l": "you get what you did",
+"m": "You brought it on yourself",
+"q": "You reap what you sow",
+"x": [
+"밤새 게임했으니까 피곤한 건 자업자득이지.",
+"You gamed all night, so being tired is on you."
+]
+},
+{
+"ko": "대기만성",
+"hz": "大器晩成",
+"g": [
+"big",
+"vessel",
+"late",
+"complete"
+],
+"l": "a big vessel takes long to finish",
+"m": "Great people often succeed late",
+"q": "Late bloomer",
+"x": [
+"걱정 마. 너는 대기만성형이야.",
+"Don’t worry. You’re a late bloomer."
+]
+},
+{
+"ko": "동문서답",
+"hz": "東問西答",
+"g": [
+"east",
+"ask",
+"west",
+"answer"
+],
+"l": "asked east, answered west",
+"m": "An answer that has nothing to do with the question",
+"q": "Answering a different question",
+"x": [
+"왜 자꾸 동문서답해?",
+"Why do you keep answering something I didn’t ask?"
+]
+},
+{
+"ko": "이심전심",
+"hz": "以心傳心",
+"g": [
+"by",
+"heart",
+"pass",
+"heart"
+],
+"l": "heart passed to heart",
+"m": "Understanding each other without words",
+"q": "On the same wavelength",
+"x": [
+"말 안 해도 알지? 이심전심이야.",
+"You know without me saying it, right? We’re in sync."
+]
+},
+{
+"ko": "우왕좌왕",
+"hz": "右往左往",
+"g": [
+"right",
+"go",
+"left",
+"go"
+],
+"l": "going right, going left",
+"m": "Running around confused, not knowing what to do",
+"q": "Running around like a headless chicken",
+"x": [
+"처음에는 다들 우왕좌왕했어.",
+"At first everyone was running around confused."
+]
+},
+{
+"ko": "고진감래",
+"hz": "苦盡甘來",
+"g": [
+"bitter",
+"end",
+"sweet",
+"come"
+],
+"l": "bitterness ends, sweetness comes",
+"m": "Good times come after hard ones",
+"q": "No pain, no gain",
+"x": [
+"고진감래라고, 조금만 더 참자.",
+"Good things come after hard times. Let’s hang in a bit longer."
+]
+},
+{
+"ko": "금시초문",
+"hz": "今始初聞",
+"g": [
+"now",
+"begin",
+"first",
+"hear"
+],
+"l": "first time hearing it, just now",
+"m": "News to me",
+"q": "That’s the first I’ve heard of it",
+"x": [
+"그 얘기는 금시초문인데?",
+"That’s the first I’ve heard of it."
+]
+},
+{
+"ko": "십중팔구",
+"hz": "十中八九",
+"g": [
+"ten",
+"among",
+"eight",
+"nine"
+],
+"l": "eight or nine out of ten",
+"m": "Almost certainly",
+"q": "Nine times out of ten",
+"x": [
+"십중팔구 또 늦을 거야.",
+"He’s almost certainly going to be late again."
+]
+},
+{
+"ko": "감지덕지",
+"hz": "感之德之",
+"g": [
+"feel",
+"it",
+"grace",
+"it"
+],
+"l": "feeling grateful for it",
+"m": "Grateful for even that much",
+"q": "Beggars can’t be choosers",
+"x": [
+"이 정도면 감지덕지지.",
+"This much is more than I could ask for."
+]
+},
+{
+"ko": "유비무환",
+"hz": "有備無患",
+"g": [
+"have",
+"prepare",
+"no",
+"worry"
+],
+"l": "prepared means no worries",
+"m": "Prepare ahead and you won’t have trouble",
+"q": "Better safe than sorry",
+"x": [
+"유비무환이니까 우산 챙겨.",
+"Better safe than sorry. Take an umbrella."
+]
+},
+{
+"ko": "일편단심",
+"hz": "一片丹心",
+"g": [
+"one",
+"piece",
+"red",
+"heart"
+],
+"l": "one piece of a true red heart",
+"m": "Devotion that never changes",
+"q": "Faithful to the end",
+"x": [
+"나는 너한테 일편단심이야.",
+"My heart has only ever been yours."
+]
+},
+{
+"ko": "천생연분",
+"hz": "天生緣分",
+"g": [
+"heaven",
+"born",
+"fate",
+"bond"
+],
+"l": "a bond born in heaven",
+"m": "A couple who are perfect for each other",
+"q": "A match made in heaven",
+"x": [
+"우리 진짜 천생연분인가 봐.",
+"I think we really are a match made in heaven."
+]
+},
+{
+"ko": "백년해로",
+"hz": "百年偕老",
+"g": [
+"hundred",
+"year",
+"together",
+"old"
+],
+"l": "growing old together for a hundred years",
+"m": "A long, happy marriage (a wedding wish)",
+"q": "Happily ever after",
+"x": [
+"두 분 백년해로하세요.",
+"May you two grow old together."
+]
+},
+{
+"ko": "칠전팔기",
+"hz": "七顚八起",
+"g": [
+"seven",
+"fall",
+"eight",
+"rise"
+],
+"l": "fall seven times, rise eight",
+"m": "Never giving up",
+"q": "Fall down seven times, get up eight",
+"x": [
+"칠전팔기 정신으로 다시 해 보자.",
+"Let’s try again, never-give-up style."
+]
+},
+{
+"ko": "과유불급",
+"hz": "過猶不及",
+"g": [
+"too much",
+"same as",
+"not",
+"reach"
+],
+"l": "too much is like not enough",
+"m": "Overdoing it is as bad as not doing enough",
+"q": "Too much of a good thing",
+"x": [
+"운동도 과유불급이야. 좀 쉬어.",
+"You can overdo exercise too. Take a rest."
+]
+},
+{
+"ko": "이열치열",
+"hz": "以熱治熱",
+"g": [
+"with",
+"heat",
+"treat",
+"heat"
+],
+"l": "treat heat with heat",
+"m": "Fight the heat with something hot",
+"q": "Fight fire with fire",
+"x": [
+"이열치열이라고 여름엔 삼계탕이지.",
+"Beat the heat with heat: summer means 삼계탕."
+]
+},
+{
+"ko": "금상첨화",
+"hz": "錦上添花",
+"g": [
+"silk",
+"on top",
+"add",
+"flower"
+],
+"l": "adding flowers on silk",
+"m": "Something good made even better",
+"q": "Icing on the cake",
+"x": [
+"맛있는데 싸기까지 하면 금상첨화지.",
+"Tasty and cheap too? That’s the icing on the cake."
+]
+},
+{
+"ko": "설상가상",
+"hz": "雪上加霜",
+"g": [
+"snow",
+"on top",
+"add",
+"frost"
+],
+"l": "frost on top of snow",
+"m": "One bad thing after another",
+"q": "To make matters worse",
+"x": [
+"비가 오는데 설상가상으로 우산도 없어.",
+"It’s raining, and to make it worse, I have no umbrella."
+]
+},
+{
+"ko": "마이동풍",
+"hz": "馬耳東風",
+"g": [
+"horse",
+"ear",
+"east",
+"wind"
+],
+"l": "east wind in a horse’s ear",
+"m": "Ignoring what people tell you",
+"q": "In one ear and out the other",
+"x": [
+"내가 몇 번 말했는데 마이동풍이야.",
+"I’ve told him so many times. In one ear, out the other."
+]
+},
+{
+"ko": "다다익선",
+"hz": "多多益善",
+"g": [
+"many",
+"many",
+"more",
+"good"
+],
+"l": "the more, the better",
+"m": "More is always welcome",
+"q": "The more the merrier",
+"x": [
+"반찬은 다다익선이지.",
+"When it comes to side dishes, the more the better."
+]
+},
+{
+"ko": "노심초사",
+"hz": "勞心焦思",
+"g": [
+"tire",
+"heart",
+"burn",
+"thought"
+],
+"l": "a tired heart and burning thoughts",
+"m": "Worrying anxiously",
+"q": "Worried sick",
+"x": [
+"엄마가 연락 기다리면서 노심초사하셨어.",
+"Mom was worried sick waiting to hear from you."
+]
+},
+{
+"ko": "막상막하",
+"hz": "莫上莫下",
+"g": [
+"none",
+"above",
+"none",
+"below"
+],
+"l": "none above, none below",
+"m": "Too close to call",
+"q": "Neck and neck",
+"x": [
+"두 팀 실력이 막상막하야.",
+"The two teams are neck and neck."
+]
+},
+{
+"ko": "시행착오",
+"hz": "試行錯誤",
+"g": [
+"try",
+"do",
+"wrong",
+"mistake"
+],
+"l": "trying, doing, getting it wrong",
+"m": "Learning by making mistakes",
+"q": "Trial and error",
+"x": [
+"시행착오 끝에 드디어 성공했어.",
+"After a lot of trial and error, it finally worked."
+]
+},
+{
+"ko": "애지중지",
+"hz": "愛之重之",
+"g": [
+"love",
+"it",
+"treasure",
+"it"
+],
+"l": "loving it, treasuring it",
+"m": "Treating someone or something as very precious",
+"q": "The apple of your eye",
+"x": [
+"아기를 애지중지 키우고 있어.",
+"They’re raising the baby like a treasure."
+]
+},
+{
+"ko": "전화위복",
+"hz": "轉禍爲福",
+"g": [
+"turn",
+"misfortune",
+"become",
+"blessing"
+],
+"l": "misfortune turned into a blessing",
+"m": "Something bad that ends up being good",
+"q": "A blessing in disguise",
+"x": [
+"그때 떨어진 게 전화위복이 됐어.",
+"Failing that time turned out to be a blessing in disguise."
+]
+},
+{
+"ko": "새옹지마",
+"hz": "塞翁之馬",
+"g": [
+"frontier",
+"old man",
+"’s",
+"horse"
+],
+"l": "the old frontier man’s horse",
+"m": "You can’t tell yet whether luck is good or bad",
+"q": "Every cloud has a silver lining",
+"x": [
+"인생은 새옹지마야. 너무 실망하지 마.",
+"Life’s ups and downs are unpredictable. Don’t be too disappointed."
+]
+},
+{
+"ko": "함흥차사",
+"hz": "咸興差使",
+"g": [
+"Ham-",
+"-heung (a city)",
+"send",
+"messenger"
+],
+"l": "the envoy sent to Hamheung",
+"m": "Someone who goes off and never comes back or replies",
+"q": "Gone without a trace",
+"x": [
+"심부름 보냈더니 함흥차사네.",
+"I sent him on an errand and he never came back."
+]
+},
+{
+"ko": "이구동성",
+"hz": "異口同聲",
+"g": [
+"different",
+"mouth",
+"same",
+"voice"
+],
+"l": "different mouths, one voice",
+"m": "Everyone saying the same thing",
+"q": "In unison",
+"x": [
+"다들 이구동성으로 맛있다고 했어.",
+"Everyone said in unison that it was delicious."
+]
+},
+{
+"ko": "자화자찬",
+"hz": "自畫自讚",
+"g": [
+"self",
+"paint",
+"self",
+"praise"
+],
+"l": "praising the picture you painted",
+"m": "Praising your own work",
+"q": "Tooting your own horn",
+"x": [
+"자화자찬 같지만 오늘 요리 진짜 잘했어.",
+"Not to brag, but I cooked really well today."
+]
+},
+{
+"ko": "일취월장",
+"hz": "日就月將",
+"g": [
+"day",
+"advance",
+"month",
+"progress"
+],
+"l": "better every day, every month",
+"m": "Improving fast",
+"q": "By leaps and bounds",
+"x": [
+"한국어 실력이 일취월장이네!",
+"Your Korean is improving by leaps and bounds!"
+]
+},
+{
+"ko": "청천벽력",
+"hz": "靑天霹靂",
+"g": [
+"blue",
+"sky",
+"thunder",
+"lightning"
+],
+"l": "thunder from a blue sky",
+"m": "Shocking, unexpected news",
+"q": "A bolt from the blue",
+"x": [
+"그 소식은 정말 청천벽력이었어.",
+"That news was a real bolt from the blue."
+]
+},
+{
+"ko": "진퇴양난",
+"hz": "進退兩難",
+"g": [
+"advance",
+"retreat",
+"both",
+"hard"
+],
+"l": "going forward or back, both hard",
+"m": "Stuck with no good option",
+"q": "Between a rock and a hard place",
+"x": [
+"이러지도 저러지도 못하고 진퇴양난이야.",
+"I can’t go either way. I’m stuck."
+]
+},
+{
+"ko": "비몽사몽",
+"hz": "非夢似夢",
+"g": [
+"not",
+"dream",
+"like",
+"dream"
+],
+"l": "not a dream, but like a dream",
+"m": "Half asleep, groggy",
+"q": "Half awake",
+"x": [
+"아침에 비몽사몽이라 무슨 말 했는지 몰라.",
+"I was half asleep this morning, so I don’t know what I said."
+]
+},
+{
+"ko": "우유부단",
+"hz": "優柔不斷",
+"g": [
+"gentle",
+"soft",
+"not",
+"cut"
+],
+"l": "too soft to cut",
+"m": "Indecisive",
+"q": "Wishy-washy",
+"x": [
+"나 너무 우유부단해서 메뉴를 못 고르겠어.",
+"I’m so indecisive I can’t pick from the menu."
+]
+},
+{
+"ko": "역지사지",
+"hz": "易地思之",
+"g": [
+"swap",
+"place",
+"think",
+"it"
+],
+"l": "swap places and think about it",
+"m": "Seeing it from the other person’s side",
+"q": "Put yourself in their shoes",
+"x": [
+"역지사지로 생각해 봐.",
+"Try putting yourself in their shoes."
+]
+},
+{
+"ko": "학수고대",
+"hz": "鶴首苦待",
+"g": [
+"crane",
+"neck",
+"hard",
+"wait"
+],
+"l": "waiting with a crane’s neck",
+"m": "Waiting very eagerly",
+"q": "On the edge of your seat",
+"x": [
+"방학만 학수고대하고 있어.",
+"I’m counting the days until vacation."
+]
+},
+{
+"ko": "횡설수설",
+"hz": "橫說竪說",
+"g": [
+"sideways",
+"talk",
+"upright",
+"talk"
+],
+"l": "talking sideways and upright",
+"m": "Rambling, talking nonsense",
+"q": "Babbling",
+"x": [
+"술 마시고 횡설수설하더라.",
+"He was babbling after he drank."
+]
+},
+{
+"ko": "대동소이",
+"hz": "大同小異",
+"g": [
+"big",
+"same",
+"small",
+"different"
+],
+"l": "largely the same, slightly different",
+"m": "Basically the same",
+"q": "Six of one, half a dozen of the other",
+"x": [
+"두 개 가격이 대동소이해.",
+"The two are about the same price."
+]
+},
+{
+"ko": "각양각색",
+"hz": "各樣各色",
+"g": [
+"each",
+"shape",
+"each",
+"color"
+],
+"l": "every shape, every color",
+"m": "All kinds, all different",
+"q": "All shapes and sizes",
+"x": [
+"사람들 취향은 각양각색이야.",
+"Everyone’s taste is different."
+]
+},
+{
+"ko": "기진맥진",
+"hz": "氣盡脈盡",
+"g": [
+"energy",
+"used up",
+"pulse",
+"used up"
+],
+"l": "energy gone, pulse gone",
+"m": "Completely exhausted",
+"q": "Dead tired",
+"x": [
+"이사하고 나니까 기진맥진이야.",
+"After the move I’m completely wiped out."
+]
+},
+{
+"ko": "무용지물",
+"hz": "無用之物",
+"g": [
+"no",
+"use",
+"’s",
+"thing"
+],
+"l": "a thing with no use",
+"m": "Useless",
+"q": "Useless as a chocolate teapot",
+"x": [
+"배터리 없으면 휴대폰도 무용지물이야.",
+"A phone with no battery is useless."
+]
+},
+{
+"ko": "산전수전",
+"hz": "山戰水戰",
+"g": [
+"mountain",
+"battle",
+"water",
+"battle"
+],
+"l": "battles on mountains and water",
+"m": "Having been through everything",
+"q": "Been through the wars",
+"x": [
+"우리 할머니는 산전수전 다 겪으셨어.",
+"My grandmother has been through it all."
+]
+},
+{
+"ko": "동고동락",
+"hz": "同苦同樂",
+"g": [
+"same",
+"hardship",
+"same",
+"joy"
+],
+"l": "sharing hardship and joy",
+"m": "Going through good and bad times together",
+"q": "Through thick and thin",
+"x": [
+"우리는 십 년 동안 동고동락했어.",
+"We’ve been through thick and thin together for ten years."
+]
+},
+{
+"ko": "다사다난",
+"hz": "多事多難",
+"g": [
+"many",
+"events",
+"many",
+"troubles"
+],
+"l": "many events, many troubles",
+"m": "An eventful year (said at year’s end)",
+"q": "What a year",
+"x": [
+"올해 정말 다사다난했다.",
+"What an eventful year it’s been."
+]
+},
+{
+"ko": "송구영신",
+"hz": "送舊迎新",
+"g": [
+"send off",
+"old",
+"welcome",
+"new"
+],
+"l": "send off the old, welcome the new",
+"m": "Seeing out the old year (year-end greeting)",
+"q": "Out with the old, in with the new",
+"x": [
+"송구영신! 내년에도 잘 부탁해.",
+"Out with the old, in with the new! Let’s have another good year."
+]
+},
+{
+"ko": "만사형통",
+"hz": "萬事亨通",
+"g": [
+"ten thousand",
+"matters",
+"go well",
+"through"
+],
+"l": "ten thousand things go smoothly",
+"m": "Everything going well (a New Year wish)",
+"q": "May all go well",
+"x": [
+"새해에는 만사형통하세요!",
+"May everything go well for you in the new year!"
+]
+},
+{
+"ko": "무병장수",
+"hz": "無病長壽",
+"g": [
+"no",
+"illness",
+"long",
+"life"
+],
+"l": "no illness, long life",
+"m": "Health and a long life (a wish for elders)",
+"q": "Long life and good health",
+"x": [
+"아버님, 무병장수하세요.",
+"Father, I wish you health and a long life."
+]
+},
+{
+"ko": "소탐대실",
+"hz": "小貪大失",
+"g": [
+"small",
+"greed",
+"big",
+"lose"
+],
+"l": "small greed, big loss",
+"m": "Losing big by chasing something small",
+"q": "Penny wise, pound foolish",
+"x": [
+"싸다고 샀다가 소탐대실했어.",
+"I bought it because it was cheap, and it cost me more in the end."
+]
+},
+{
+"ko": "결자해지",
+"hz": "結者解之",
+"g": [
+"tie",
+"one who",
+"untie",
+"it"
+],
+"l": "whoever tied it unties it",
+"m": "Whoever caused a problem should fix it",
+"q": "You made the mess, you clean it up",
+"x": [
+"결자해지야. 네가 해결해.",
+"You started it, you fix it."
+]
+},
+{
+"ko": "인과응보",
+"hz": "因果應報",
+"g": [
+"cause",
+"result",
+"respond",
+"repay"
+],
+"l": "cause and effect pay you back",
+"m": "What you do comes back to you",
+"q": "Karma",
+"x": [
+"그건 인과응보야.",
+"That’s karma."
+]
+},
+{
+"ko": "안하무인",
+"hz": "眼下無人",
+"g": [
+"eye",
+"below",
+"no",
+"person"
+],
+"l": "no one below your eyes",
+"m": "Arrogant, treating others as nothing",
+"q": "Looking down on everyone",
+"x": [
+"그 사람 완전 안하무인이야.",
+"That guy acts like nobody else matters."
+]
+},
+{
+"ko": "오매불망",
+"hz": "寤寐不忘",
+"g": [
+"awake",
+"asleep",
+"not",
+"forget"
+],
+"l": "not forgetting, awake or asleep",
+"m": "Thinking about someone or something constantly",
+"q": "Can’t stop thinking about it",
+"x": [
+"오매불망 기다리던 휴가야.",
+"It’s the vacation I’ve been dreaming about."
+]
+},
+{
+"ko": "어부지리",
+"hz": "漁夫之利",
+"g": [
+"fisher",
+"man",
+"’s",
+"profit"
+],
+"l": "the fisherman’s profit",
+"m": "A third person wins while two others fight",
+"q": "While two dogs fight, a third takes the bone",
+"x": [
+"둘이 싸우는 동안 내가 어부지리로 이겼어.",
+"While those two fought, I won by default."
+]
+}
+]
