@@ -593,8 +593,11 @@ function wireInbox(){document.querySelectorAll('[data-ib]').forEach(b=>b.onclick
   document.querySelectorAll('[data-ibx]').forEach(b=>b.onclick=()=>{S.inbox.splice(+b.dataset.ibx,1);markSettings();render()});
   document.querySelectorAll('[data-ibm]').forEach(b=>b.onclick=async()=>{const x=S.inbox[+b.dataset.ibm];b.disabled=true;b.textContent='Writing…';
     try{const o=await askJSON(heardPrompt(x.t,x.cx));if(!o||!o.en)throw 0;heardSave(x.t,x.cx,o);render()}catch(e){b.disabled=false;b.textContent='Try again'}})}
-function heardFromHash(){const h=location.hash;if(!h.startsWith('#heard'))return;const t=decodeURIComponent(h.slice(7).replace(/\+/g,' '));
-  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}openHeard(t)}
+function heardFromHash(){const h=location.hash;if(!h.startsWith('#heard'))return;
+  const q=new URLSearchParams(h.slice(1)),t=(q.get('heard')||'').trim(),auto=q.has('auto');
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  openHeard(t);if(!auto||!t)return;
+  let n=0;const go=()=>{if(sample||n>=8){if($('#hdGo')&&$('#hdT')&&$('#hdT').value.trim()===t)$('#hdGo').click();return}n++;setTimeout(go,400)};go()}
 addEventListener('hashchange',heardFromHash);
 
 /* ---------- trouble words ---------- */
