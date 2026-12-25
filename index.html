@@ -35,7 +35,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",sys
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.wrap{max-width:560px;margin:0 auto;padding:18px 18px 96px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 110px}
 h1{font:700 32px/1.05 "Gowun Batang",serif;margin:6px 0 2px;text-wrap:balance}
 h2{font-size:17px;margin:26px 0 10px;font-weight:600}
 .sub{color:var(--mut);font-size:14px;margin:0}
@@ -67,7 +67,7 @@ h2{font-size:17px;margin:26px 0 10px;font-weight:600}
 .tile{padding:16px;border-radius:14px;background:var(--paper);border:1px solid var(--plaqb);margin-top:12px}
 /* nav */
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:3px solid var(--wood);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:560px}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:560px}
 nav button{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 0 6px;font-size:12px;color:var(--mut);border-radius:0}
 nav button b{font:700 17px/1.2 "Gowun Batang",serif}
 nav button.on{color:var(--red)}
@@ -95,6 +95,15 @@ nav button.on{color:var(--red)}
 .ex .k{font-size:20px;line-height:1.45}
 .ex .k mark{background:none;color:inherit;border-bottom:2px solid var(--red)}
 .ex .e{grid-column:1/2;color:var(--mut);font-size:15px}
+.navfab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12px;color:var(--red);font-weight:600;padding:0 0 6px}
+.navfab a{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin-top:-22px;margin-bottom:2px;border-radius:50%;background:var(--red);color:#fff;text-decoration:none;border:3px solid var(--paper);box-shadow:0 4px 10px -4px rgba(80,30,20,.6)}
+.navfab i{font-style:normal;font-size:30px;line-height:1;font-weight:400;margin-top:-2px}
+.hd textarea,.hd input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--plaqb);background:var(--paper);color:var(--ink);margin:0 0 10px}
+.hd textarea{font-size:19px;resize:none}.hd .btn{width:100%}.hderr{color:var(--red);font-size:14px;margin:-4px 0 10px}
+.inbox{margin:0 0 16px;padding:14px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--plaqb)}
+.ibr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.inbox .eyebrow+.ibr{border-top:0}
+.ibt{flex:1;min-width:0;text-align:left;font-size:17px;background:none;padding:2px 0;word-break:keep-all}.ibt small{display:block;font-size:13px;color:var(--mut);font-family:inherit}
+.ibr .chip{flex:none;text-decoration:none;color:var(--ink)}.ibx{flex:none}
 .trbl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--plaqb);box-shadow:0 4px 0 -1px var(--red)}
 .trn{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .trt{flex:1;min-width:0;display:flex;flex-direction:column}.trt b{font-weight:600}.trt>span{font-size:13px;color:var(--mut);line-height:1.4}.tra{color:var(--red);font-weight:700}
@@ -345,6 +354,7 @@ nav button.on{color:var(--red)}
 <nav><div>
   <button data-tab="home" class="on"><b>오늘</b>Today</button>
   <button data-tab="words"><b>단어</b>Words</button>
+  <span class="navfab"><a href="#" id="fab" role="button" aria-label="Heard it today: save something you heard"><i aria-hidden="true">+</i></a>들은 말</span>
   <button data-tab="read"><b>읽기</b>Read</button>
   <button data-tab="settings"><b>설정</b>Settings</button>
 </div></nav>
@@ -378,7 +388,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 16 · dad joke of the day';
+const APP_VERSION='Dec 25 · heard it today';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -389,7 +399,7 @@ function touch(doc){S.u[doc]=Date.now();dirty.add(doc);saveLocal();clearTimeout(
 function markItem(id){touch(shardOf(id))}
 function markSettings(){touch('settings')}
 function docBody(doc){
-  if(doc==='settings')return{u:S.u.settings||0,set:S.set,day:S.day,hist:S.hist,quiz:S.quiz.slice(-30),pri:S.pri,read:S.read,custom:S.custom,talk:S.talk||{},ms:S.ms||{}};
+  if(doc==='settings')return{u:S.u.settings||0,set:S.set,day:S.day,hist:S.hist,quiz:S.quiz.slice(-30),pri:S.pri,read:S.read,custom:S.custom,inbox:S.inbox||[],talk:S.talk||{},ms:S.ms||{}};
   const m={};for(const id in S.items)if(shardOf(id)===doc)m[id]=S.items[id];return{u:S.u[doc]||0,m};
 }
 async function flush(){
@@ -410,7 +420,7 @@ async function pull(){
   for(const d of snap.docs){
     const b=d.data()||{};seen.add(d.id);const ru=b.u||0,lu=S.u[d.id]||0;
     if(ru>lu){
-      if(d.id==='settings'){if(b.set)S.set=Object.assign(S.set,b.set);if(b.day)S.day=b.day;if(b.hist)S.hist=b.hist;if(b.quiz)S.quiz=b.quiz;if(b.pri)S.pri=b.pri;if(b.read)S.read=b.read;if(b.custom){S.custom=b.custom;mergeCustom()}if(b.talk)S.talk=b.talk;if(b.ms)S.ms=b.ms}
+      if(d.id==='settings'){if(b.set)S.set=Object.assign(S.set,b.set);if(b.day)S.day=b.day;if(b.hist)S.hist=b.hist;if(b.quiz)S.quiz=b.quiz;if(b.pri)S.pri=b.pri;if(b.read)S.read=b.read;if(b.custom){S.custom=b.custom;mergeCustom()}if(b.inbox)S.inbox=b.inbox;if(b.talk)S.talk=b.talk;if(b.ms)S.ms=b.ms}
       else if(/^s\d+$/.test(d.id)){for(const id in S.items)if(shardOf(id)===d.id)delete S.items[id];Object.assign(S.items,b.m||{})}
       S.u[d.id]=ru;
     }else if(lu>ru)dirty.add(d.id);
@@ -542,6 +552,51 @@ function noteHtml(n){
   flushVs();closeLi();
   return`<div class="nrich">${h}</div>`;
 }
+/* ---------- heard it today ---------- */
+const heardPrompt=(t,cx)=>`Tyler is an intermediate Korean learner. He speaks 반말 with his Korean wife and 존댓말 with her family. He just heard this in real life and wants a flashcard for it:
+"${t}"${cx?`\nWhere or who: ${cx}`:''}
+Return a JSON object with these keys:
+ko: the Korean to study. Keep it as heard if it is a natural word, phrase or sentence; fix only spelling and spacing.
+en: a short, natural English meaning (under 12 words).
+b, be: one natural 반말 example using it, said kindly to a spouse, and its English.
+j, je: one natural 존댓말 example, said to parents-in-law, and its English.
+n: a short note (under 60 words) on the key word or grammar, its nuance, or when people say it. You may use lines starting "- " for points and "> 한국어 · English" for examples.
+No romanization.`;
+function heardSave(t,cx,o){const id='c:heard:'+cyrb53(t);
+  const c={id,t:/\s/.test(o.ko||t)?'p':'w',c:'reading',cat:'Heard it',ko:(o.ko||t).trim(),en:(o.en||'').trim(),b:o.b||'',be:o.be||'',j:o.j||'',je:o.je||'',n:[o.n,cx?`Heard: ${cx}`:''].filter(Boolean).join('\n')};
+  S.custom[id]=c;if(BYID[id])Object.assign(BYID[id],c);else{CARDS.push(c);BYID[id]=c}
+  S.inbox=(S.inbox||[]).filter(x=>x.t!==t);markSettings();practiceToday(id)}
+function openHeard(pre='',cx=''){
+  sheet(`<div class="phead"><b>Heard it today · <span class="ko">오늘 들은 말</span></b><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="pbody hd"><textarea id="hdT" class="ko" lang="ko" rows="3" placeholder="들은 말을 적어 보세요">${esc(pre)}</textarea>
+  <input id="hdC" placeholder="Who said it, or where (optional)" value="${esc(cx)}">
+  ${sample?'':'<input id="hdE" placeholder="What you think it means (optional)">'}
+  <p class="hderr" id="hdErr" hidden></p>
+  <button class="btn red" id="hdGo">${sample?'Make a card':'Save'}</button>
+  <p class="small muted" id="hdS">${sample?'Claude writes the meaning, examples and a note, then adds it to today’s cards.':'With a meaning it becomes a card now. Without one, it waits in your inbox on Today.'}</p></div>`);
+  const T=$('#hdT');setTimeout(()=>{T.focus();T.setSelectionRange(T.value.length,T.value.length)},250);
+  T.oninput=()=>{$('#hdErr').hidden=true};
+  $('#hdGo').onclick=async()=>{const t=T.value.trim(),c=$('#hdC').value.trim();
+    if(!t){const e=$('#hdErr');e.textContent='Type what you heard first.';e.hidden=false;T.focus();return}
+    if(sample){const b=$('#hdGo');b.disabled=true;b.textContent='Writing your card…';
+      try{const o=await askJSON(heardPrompt(t,c));if(!o||!o.en)throw new Error('empty');heardSave(t,c,o);closeSheet();render()}
+      catch(e){heardInbox(t,c);$('#hdS').textContent='Couldn’t reach Claude, so it’s saved in your inbox on Today. Try again from there.';b.disabled=false;b.textContent='Close';b.onclick=closeSheet}
+      return}
+    const m=$('#hdE').value.trim();
+    if(m){heardSave(t,c,{en:m})}else{heardInbox(t,c);toast('Saved to your inbox.');sfx('add')}
+    closeSheet();render()};
+}
+function heardInbox(t,cx){S.inbox=[...(S.inbox||[]).filter(x=>x.t!==t),{t,cx,at:Date.now()}];markSettings()}
+function inboxHtml(){const I=S.inbox||[];if(!I.length)return'';
+  return`<div class="inbox"><p class="eyebrow">Heard it · inbox</p>${I.map((x,i)=>`<div class="ibr"><button class="ibt ko" data-ib="${i}">${esc(x.t)}${x.cx?`<small>${esc(x.cx)}</small>`:''}</button>${sample?`<button class="chip" data-ibm="${i}">Make card</button>`:`<a class="chip" target="_blank" rel="noopener" href="https://claude.ai/new?q=${encodeURIComponent('What does this Korean mean, and how is it used? '+x.t)}">Ask ↗</a>`}<button class="x ibx" data-ibx="${i}" aria-label="Remove">×</button></div>`).join('')}</div>`}
+function wireInbox(){document.querySelectorAll('[data-ib]').forEach(b=>b.onclick=()=>{const x=S.inbox[+b.dataset.ib];openHeard(x.t,x.cx)});
+  document.querySelectorAll('[data-ibx]').forEach(b=>b.onclick=()=>{S.inbox.splice(+b.dataset.ibx,1);markSettings();render()});
+  document.querySelectorAll('[data-ibm]').forEach(b=>b.onclick=async()=>{const x=S.inbox[+b.dataset.ibm];b.disabled=true;b.textContent='Writing…';
+    try{const o=await askJSON(heardPrompt(x.t,x.cx));if(!o||!o.en)throw 0;heardSave(x.t,x.cx,o);render()}catch(e){b.disabled=false;b.textContent='Try again'}})}
+function heardFromHash(){const h=location.hash;if(!h.startsWith('#heard'))return;const t=decodeURIComponent(h.slice(7).replace(/\+/g,' '));
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}openHeard(t)}
+addEventListener('hashchange',heardFromHash);
+
 /* ---------- trouble words ---------- */
 const lapsesOf=it=>Math.max(it?.r?.[5]||0,it?.p?.[5]||0);
 function isTrouble(id){const it=S.items[id];if(!it||it.k||!BYID[id])return false;const st=Math.max(it.r?.[0]||0,it.p?.[0]||0);if(st>=21)return false;const reps=(it.r?.[4]||0)+(it.p?.[4]||0);return lapsesOf(it)>=2||(reps>=8&&st<4)}
@@ -638,7 +693,7 @@ function renderHome(){
     ${tmr?`<p class="small muted" style="margin:14px 0 0">Tomorrow: about ${tmr} review${tmr>1?'s':''}</p>`:''}
   </div>
   ${tr?`<button class="trbl" id="toTr"><span class="trn">${tr}</span><span class="trt"><b>Trouble word${tr>1?'s':''}</b><span>${tr>1?'These keep':'This keeps'} slipping. Practice without changing your schedule.</span></span><span class="tra" aria-hidden="true">→</span></button>`:''}
-  ${idiomHtml(idi)}
+  ${inboxHtml()}${idiomHtml(idi)}
   <h2 style="display:flex;justify-content:space-between;align-items:baseline"><span>Your 원고지</span><span class="small muted" style="font-weight:400">${learned+st.k} of ${st.tot} in your deck</span></h2>
   <button class="sheetwrap" id="toStats" aria-label="Open your stats" style="display:block;width:100%;text-align:left">${sheetSvg(st)}</button>
   <div class="legend"><span><i class="lg sm"></i>Solid ${st.m}</span><span><i class="lg sl"></i>Learning ${st.l}</span><span><i class="lg sk"></i>Already knew ${st.k}</span><span><i class="lg sn"></i>Not yet ${st.n}</span></div>
@@ -646,7 +701,7 @@ function renderHome(){
   ${jokeHtml(jokeToday())}
   <p class="small muted" style="margin-top:16px;text-align:center">${db?(synced?'Synced to your Claude account':'Syncing…'):IN_CLAUDE?'Saved on this device':'Offline app · saved on this phone'}</p>`;
   if($('#go'))$('#go').onclick=startStudy;document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>learnMore(+b.dataset.more));
-  $('#toStats').onclick=$('#toStats2').onclick=e=>{e.preventDefault();openStats()};if($('#toTr'))$('#toTr').onclick=startTrouble;wireIdiom(idi);if($('#jkShow'))$('#jkShow').onclick=e=>{e.currentTarget.remove();document.querySelector('.jka').hidden=false;sfx('flip')};
+  $('#toStats').onclick=$('#toStats2').onclick=e=>{e.preventDefault();openStats()};if($('#toTr'))$('#toTr').onclick=startTrouble;wireInbox();wireIdiom(idi);if($('#jkShow'))$('#jkShow').onclick=e=>{e.currentTarget.remove();document.querySelector('.jka').hidden=false;sfx('flip')};
 }
 
 /* ---------- hands-free ---------- */
@@ -1341,7 +1396,7 @@ function openWord(s,si,ti){
 }
 
 /* ---------- move progress ---------- */
-function exportText(){return JSON.stringify({app:'sejong',v:1,at:Date.now(),items:S.items,hist:S.hist,day:S.day,set:S.set,read:S.read,custom:S.custom,talk:S.talk||{},ms:S.ms||{}})}
+function exportText(){return JSON.stringify({app:'sejong',v:1,at:Date.now(),items:S.items,hist:S.hist,day:S.day,set:S.set,read:S.read,custom:S.custom,inbox:S.inbox||[],talk:S.talk||{},ms:S.ms||{}})}
 async function copyProgress(){
   const t=exportText();
   try{await navigator.clipboard.writeText(t);toast('Progress copied. Paste it in the other version.');return}catch(e){}
@@ -1360,7 +1415,7 @@ function mergeProgress(o){
     for(const d of['r','p']){if(Array.isArray(b[d])&&b[d].length===7&&(!a[d]||b[d][3]>a[d][3])){m[d]=b[d];ch=true}}
     if(b.k&&!a.k){m.k=1;ch=true}
     if(ch){S.items[id]=m;markItem(id);n++}}
-  for(const k in o.custom||{})if(!S.custom[k])S.custom[k]=o.custom[k];mergeCustom();
+  for(const k in o.custom||{})if(!S.custom[k])S.custom[k]=o.custom[k];mergeCustom();for(const x of o.inbox||[])if(!(S.inbox||[]).some(y=>y.t===x.t))(S.inbox=S.inbox||[]).push(x);
   for(const k in o.read||{})if(!S.read[k])S.read[k]=o.read[k];
   S.talk=S.talk||{};for(const k in o.talk||{})if(!S.talk[k])S.talk[k]=o.talk[k];
   if(o.ms){S.ms=S.ms||{l:0,m:0};S.ms.l=Math.max(S.ms.l||0,o.ms.l||0);S.ms.m=Math.max(S.ms.m||0,o.ms.m||0)}
@@ -1372,6 +1427,7 @@ function mergeProgress(o){
 /* ---------- boot ---------- */
 try{if(!IN_CLAUDE&&localStorage.getItem('sejong-last')==='zh'&&!/stay=1/.test(location.search))location.replace('zh.html')}catch(e){}
 loadLocal();
+$('#fab').onclick=e=>{e.preventDefault();openHeard()};
 /* Swipe right from the left edge inside a story → back to all stories */
 let edge=null;
 document.addEventListener('touchstart',e=>{const t=e.touches[0];edge=(e.touches.length===1&&t.clientX<50&&tab==='read'&&story&&!$('#sheet').classList.contains('open'))?{x:t.clientX,y:t.clientY}:null},{passive:true});
@@ -1380,7 +1436,7 @@ document.addEventListener('touchcancel',()=>{edge=null},{passive:true});
 fetch('stories.json').then(r=>r.json()).then(x=>{STORIES=x;if(tab==='read')render()}).catch(()=>{});
 fetch('jokes.json').then(r=>r.json()).then(j=>{JOKES=j;if(tab==='home'&&CARDS.length&&!$('#study').classList.contains('open'))render()}).catch(()=>{});
 fetch('idioms.json').then(r=>r.json()).then(j=>{IDIOMS=j;if(tab==='home'&&CARDS.length&&!$('#study').classList.contains('open'))render()}).catch(()=>{});
-fetch('cards.json').then(r=>r.json()).then(list=>{CARDS=list;BYID=Object.fromEntries(list.map(c=>[c.id,c]));mergeCustom();buildOrder();render()})
+fetch('cards.json').then(r=>r.json()).then(list=>{CARDS=list;BYID=Object.fromEntries(list.map(c=>[c.id,c]));mergeCustom();buildOrder();render();heardFromHash()})
  .catch(()=>{$('#view').innerHTML='<p>Couldn’t load the cards. Reload the page to try again.</p>'});
 (async()=>{
   if(typeof claude==='undefined'||!claude.use)return;
