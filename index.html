@@ -105,10 +105,10 @@ nav button.on{color:var(--red)}
 .ibt{flex:1;min-width:0;text-align:left;font-size:17px;background:none;padding:2px 0;word-break:keep-all}.ibt small{display:block;font-size:13px;color:var(--mut);font-family:inherit}
 .ibr .chip{flex:none;text-decoration:none;color:var(--ink)}.ibx{flex:none}
 .sbody.front{display:flex;flex-direction:column}
-.pad{position:relative;flex:1;min-height:200px;margin:10px 0 2px;border-radius:18px;background:var(--paper);border:1px solid var(--plaqb);box-shadow:inset 0 1px 3px rgba(60,35,15,.08);overflow:hidden}
+.pad{position:relative;flex:1;min-height:200px;margin:6px -16px 0;overflow:hidden}
 .pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .22s,transform .22s}
 .pad .flk{pointer-events:none}.pad canvas.wipe{opacity:0;transform:translateY(6px)}
-.padclr{position:absolute;top:8px;right:8px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600;animation:padin .2s ease-out}
+.padclr{position:absolute;top:8px;right:16px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600;animation:padin .2s ease-out}
 @keyframes padin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 .trbl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--plaqb);box-shadow:0 4px 0 -1px var(--red)}
 .trn{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -1003,7 +1003,7 @@ function renderStudy(){
   const body=sess.shown?backHtml(c):front+hint;
   el.innerHTML=`
    <div class="stop"><button class="x" id="sx" aria-label="End session">×</button><div class="prog"><i style="width:${p}%"></i></div><span class="small muted">${left} left</span>${sess.undo&&!sess.practice?'<button class="chip" id="un">Undo</button>':''}${sess.practice?'<span class="trtag">Practice</span>':''}</div>
-   <div class="sbody${sess.shown?'':' front'}"><div class="card ${sess.shown?'flipin':''}" id="fc">${sess.shown?'<span class="stamp again">다시</span><span class="stamp good">좋음</span>':''}${tagsHtml(c,dir,isNew)}${body}</div>${sess.shown?'<p class="swipehint">Swipe ← again · good →</p>':'<p class="swipehint">Tap the card to flip · write below to practice</p><div class="pad" id="pad"><canvas aria-label="Writing practice area"></canvas><canvas class="flk" aria-hidden="true"></canvas><button class="padclr" id="padclr" hidden>↺ Clear</button></div>'}
+   <div class="sbody${sess.shown?'':' front'}"><div class="card ${sess.shown?'flipin':''}" id="fc">${sess.shown?'<span class="stamp again">다시</span><span class="stamp good">좋음</span>':''}${tagsHtml(c,dir,isNew)}${body}</div>${sess.shown?'<p class="swipehint">Swipe ← again · good →</p>':'<p class="swipehint">Tap the card to flip</p><div class="pad" id="pad"><canvas aria-label="Writing practice area"></canvas><canvas class="flk" aria-hidden="true"></canvas><button class="padclr" id="padclr" hidden>↺ Clear</button></div>'}
    ${sess.shown?`<div class="row ask"><button class="btn ghost" id="ask">Ask Claude</button>${isNew&&dir==='r'?'<button class="btn ghost" id="know">Already know</button>':''}</div>`:''}</div>
    ${sess.shown&&sess.practice?`<div class="grades two"><button class="g1" data-g="1">Again<small>see it again</small></button><button class="g3" data-g="3">Got it<small>practice only</small></button></div>`:sess.shown?`<div class="grades">${[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([g,l])=>{const n=sched(cur,g,Date.now());return`<button class="g${g}" data-g="${g}">${l}<small>${g===1?'soon':fmtD(n[2]-today())}</small></button>`}).join('')}</div>`
    :`<div class="foot"><button class="btn" id="show">Show answer</button><div class="row">${sess.hint?'':`<button class="btn ghost" id="hint">${dir==='r'?'Examples':'Hint'}</button>`}${isNew&&dir==='r'?'<button class="btn ghost" id="know">Already know</button>':''}</div></div>`}`;
@@ -1023,7 +1023,7 @@ function mountPad(key){
   const css=getComputedStyle(document.documentElement),dark=matchMedia('(prefers-color-scheme: dark)').matches;
   const C={rim:dark?'#140d09':'#d8c2a6',lip:dark?'#54453a':'#ffffff',cut:dark?'#d0614b':'#c0473a',deep:dark?'#8a3424':'#8c2a1f',grid:dark?'rgba(232,117,95,.18)':'rgba(185,65,47,.16)',fleck:dark?'#d9c7ae':'#fffaf2'};
   function size(){const r=pad.getBoundingClientRect();dpr=Math.min(3,devicePixelRatio||1);W=r.width;H=r.height;cv.width=fk.width=W*dpr;cv.height=fk.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);fx.setTransform(dpr,0,0,dpr,0,0);redraw()}
-  function guide(){const sq=Math.min(W,H)-36;if(sq<60)return;const gx=(W-sq)/2,gy=(H-sq)/2;x.save();x.strokeStyle=C.grid;x.lineWidth=1;x.strokeRect(gx+.5,gy+.5,sq,sq);x.setLineDash([5,6]);x.beginPath();x.moveTo(gx+sq/2,gy);x.lineTo(gx+sq/2,gy+sq);x.moveTo(gx,gy+sq/2);x.lineTo(gx+sq,gy+sq/2);x.stroke();x.restore()}
+  function guide(){return;const sq=Math.min(W,H)-36;if(sq<60)return;const gx=(W-sq)/2,gy=(H-sq)/2;x.save();x.strokeStyle=C.grid;x.lineWidth=1;x.strokeRect(gx+.5,gy+.5,sq,sq);x.setLineDash([5,6]);x.beginPath();x.moveTo(gx+sq/2,gy);x.lineTo(gx+sq/2,gy+sq);x.moveTo(gx,gy+sq/2);x.lineTo(gx+sq,gy+sq/2);x.stroke();x.restore()}
   /* a cut in three layers, each drawn along the whole stroke: lit lower lip, red floor, shadowed upper wall */
   const LAY=[[0,-.9,w=>w+1.8,'rim'],[0,1.1,w=>w+1.1,'lip'],[0,0,w=>w,'cut'],[0,-.3,w=>Math.max(1,w*.28),'deep']];
   function drawStroke(p,g=x){g.lineCap='round';g.lineJoin='round';
