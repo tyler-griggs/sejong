@@ -104,6 +104,12 @@ nav button.on{color:var(--red)}
 .ibr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.inbox .eyebrow+.ibr{border-top:0}
 .ibt{flex:1;min-width:0;text-align:left;font-size:17px;background:none;padding:2px 0;word-break:keep-all}.ibt small{display:block;font-size:13px;color:var(--mut);font-family:inherit}
 .ibr .chip{flex:none;text-decoration:none;color:var(--ink)}.ibx{flex:none}
+.sbody.front{display:flex;flex-direction:column}
+.pad{position:relative;flex:1;min-height:200px;margin:10px 0 2px;border-radius:18px;background:var(--paper);border:1px solid var(--plaqb);box-shadow:inset 0 1px 3px rgba(60,35,15,.08);overflow:hidden}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .22s,transform .22s}
+.pad .flk{pointer-events:none}.pad canvas.wipe{opacity:0;transform:translateY(6px)}
+.padclr{position:absolute;top:8px;right:8px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600;animation:padin .2s ease-out}
+@keyframes padin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 .trbl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--plaqb);box-shadow:0 4px 0 -1px var(--red)}
 .trn{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .trt{flex:1;min-width:0;display:flex;flex-direction:column}.trt b{font-weight:600}.trt>span{font-size:13px;color:var(--mut);line-height:1.4}.tra{color:var(--red);font-weight:700}
@@ -388,7 +394,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 25 · heard it today';
+const APP_VERSION='Dec 30 · writing pad';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -997,7 +1003,7 @@ function renderStudy(){
   const body=sess.shown?backHtml(c):front+hint;
   el.innerHTML=`
    <div class="stop"><button class="x" id="sx" aria-label="End session">×</button><div class="prog"><i style="width:${p}%"></i></div><span class="small muted">${left} left</span>${sess.undo&&!sess.practice?'<button class="chip" id="un">Undo</button>':''}${sess.practice?'<span class="trtag">Practice</span>':''}</div>
-   <div class="sbody"><div class="card ${sess.shown?'flipin':''}" id="fc">${sess.shown?'<span class="stamp again">다시</span><span class="stamp good">좋음</span>':''}${tagsHtml(c,dir,isNew)}${body}</div>${sess.shown?'<p class="swipehint">Swipe ← again · good →</p>':'<p class="swipehint">Tap the card to flip</p>'}
+   <div class="sbody${sess.shown?'':' front'}"><div class="card ${sess.shown?'flipin':''}" id="fc">${sess.shown?'<span class="stamp again">다시</span><span class="stamp good">좋음</span>':''}${tagsHtml(c,dir,isNew)}${body}</div>${sess.shown?'<p class="swipehint">Swipe ← again · good →</p>':'<p class="swipehint">Tap the card to flip · write below to practice</p><div class="pad" id="pad"><canvas aria-label="Writing practice area"></canvas><canvas class="flk" aria-hidden="true"></canvas><button class="padclr" id="padclr" hidden>↺ Clear</button></div>'}
    ${sess.shown?`<div class="row ask"><button class="btn ghost" id="ask">Ask Claude</button>${isNew&&dir==='r'?'<button class="btn ghost" id="know">Already know</button>':''}</div>`:''}</div>
    ${sess.shown&&sess.practice?`<div class="grades two"><button class="g1" data-g="1">Again<small>see it again</small></button><button class="g3" data-g="3">Got it<small>practice only</small></button></div>`:sess.shown?`<div class="grades">${[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([g,l])=>{const n=sched(cur,g,Date.now());return`<button class="g${g}" data-g="${g}">${l}<small>${g===1?'soon':fmtD(n[2]-today())}</small></button>`}).join('')}</div>`
    :`<div class="foot"><button class="btn" id="show">Show answer</button><div class="row">${sess.hint?'':`<button class="btn ghost" id="hint">${dir==='r'?'Examples':'Hint'}</button>`}${isNew&&dir==='r'?'<button class="btn ghost" id="know">Already know</button>':''}</div></div>`}`;
@@ -1007,6 +1013,41 @@ function renderStudy(){
   if(sess.shown){el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>answer(+b.dataset.g));$('#ask').onclick=()=>openChat(cardContext(c,dir),c.ko,isTrouble(c.id)?['Give me a memory trick for this',...starters(c).slice(0,2)]:starters(c));if(S.set.autoplay)speak(c.ko)}
   else{$('#show').onclick=()=>{sfx('flip');sess.shown=true;renderStudy()};if($('#hint'))$('#hint').onclick=()=>{sess.hint=true;renderStudy()};if(S.set.autoplay&&dir==='r')speak(c.ko)}
   el.querySelector('.sbody').scrollTop=0;
+  if(!sess.shown)mountPad(key);
+}
+/* ---------- writing pad: strokes cut through the paper to the red sheet below ---------- */
+function mountPad(key){
+  const pad=$('#pad');if(!pad)return;const cv=pad.querySelector('canvas'),fk=pad.querySelector('.flk'),fx=fk.getContext('2d'),clr=$('#padclr'),x=cv.getContext('2d');
+  if(!sess.pad||sess.pad.key!==key)sess.pad={key,strokes:[]};const P=sess.pad;
+  let W=0,H=0,dpr=1,cur=null,fl=[],raf=0;
+  const css=getComputedStyle(document.documentElement),dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  const C={rim:dark?'#140d09':'#d8c2a6',lip:dark?'#54453a':'#ffffff',cut:dark?'#d0614b':'#c0473a',deep:dark?'#8a3424':'#8c2a1f',grid:dark?'rgba(232,117,95,.18)':'rgba(185,65,47,.16)',fleck:dark?'#d9c7ae':'#fffaf2'};
+  function size(){const r=pad.getBoundingClientRect();dpr=Math.min(3,devicePixelRatio||1);W=r.width;H=r.height;cv.width=fk.width=W*dpr;cv.height=fk.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);fx.setTransform(dpr,0,0,dpr,0,0);redraw()}
+  function guide(){const sq=Math.min(W,H)-36;if(sq<60)return;const gx=(W-sq)/2,gy=(H-sq)/2;x.save();x.strokeStyle=C.grid;x.lineWidth=1;x.strokeRect(gx+.5,gy+.5,sq,sq);x.setLineDash([5,6]);x.beginPath();x.moveTo(gx+sq/2,gy);x.lineTo(gx+sq/2,gy+sq);x.moveTo(gx,gy+sq/2);x.lineTo(gx+sq,gy+sq/2);x.stroke();x.restore()}
+  /* a cut in three layers, each drawn along the whole stroke: lit lower lip, red floor, shadowed upper wall */
+  const LAY=[[0,-.9,w=>w+1.8,'rim'],[0,1.1,w=>w+1.1,'lip'],[0,0,w=>w,'cut'],[0,-.3,w=>Math.max(1,w*.28),'deep']];
+  function drawStroke(p,g=x){g.lineCap='round';g.lineJoin='round';
+    for(const[dx,dy,fw,col]of LAY){g.strokeStyle=C[col];
+      if(p.length<3){const q=p[p.length-1];g.lineWidth=fw(q.w);g.beginPath();g.moveTo(p[0].x+dx,p[0].y+(dy===-.3?dy*q.w:dy));g.lineTo(q.x+dx,q.y+(dy===-.3?dy*q.w:dy));g.stroke();continue}
+      for(let i=1;i<p.length;i++){const a=i===1?p[0]:mid(p[i-2],p[i-1]),b=p[i-1],c=mid(p[i-1],p[i]),oy=dy===-.3?dy*b.w:dy;
+        g.lineWidth=fw(b.w);g.beginPath();g.moveTo(a.x+dx,a.y+oy);g.quadraticCurveTo(b.x+dx,b.y+oy,c.x+dx,c.y+oy);g.stroke()}}}
+  const off=document.createElement('canvas'),ox=off.getContext('2d');
+  function commit(){off.width=cv.width;off.height=cv.height;ox.setTransform(dpr,0,0,dpr,0,0);P.strokes.forEach(st=>drawStroke(st,ox))}
+  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2,w:(a.w+b.w)/2});
+  function redraw(){commit();redrawLive();clr.hidden=!P.strokes.length}
+  function pt(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  function flecks(q){for(let i=0;i<2;i++)fl.push({x:q.x+(Math.random()-.5)*6,y:q.y+(Math.random()-.5)*6,vx:(Math.random()-.5)*.6,vy:.3+Math.random()*.6,r:.8+Math.random()*1.6,a:1,rot:Math.random()*6});if(!raf)raf=requestAnimationFrame(tick)}
+  function tick(){raf=0;fx.clearRect(0,0,W,H);fl=fl.filter(f=>(f.a-=.03)>0);
+    for(const f of fl){f.x+=f.vx;f.y+=f.vy;f.vy+=.04;fx.save();fx.globalAlpha=f.a;fx.fillStyle=C.fleck;fx.strokeStyle=C.grid;fx.lineWidth=.5;fx.translate(f.x,f.y);fx.rotate(f.rot+=.08);fx.fillRect(-f.r,-f.r*.6,f.r*2,f.r*1.2);fx.strokeRect(-f.r,-f.r*.6,f.r*2,f.r*1.2);fx.restore()}
+    if(fl.length)raf=requestAnimationFrame(tick)}
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const q=pt(e);cur=[{...q,w:6,t:e.timeStamp}];redrawLive();clr.hidden=false};
+  function redrawLive(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(dpr,0,0,dpr,0,0);guide();x.drawImage(off,0,0,W,H);if(cur)drawStroke(cur)}
+  cv.onpointermove=e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){const q=pt(ev),l=cur[cur.length-1],d=Math.hypot(q.x-l.x,q.y-l.y);if(d<1.5)continue;const v=d/Math.max(1,ev.timeStamp-l.t);const w=Math.max(3.2,Math.min(8,8.5-v*2.2));cur.push({...q,w:l.w*.7+w*.3,t:ev.timeStamp});const n=cur.length;
+      if(Math.random()<.18)flecks(q)}redrawLive()};
+  const end=()=>{if(!cur)return;P.strokes.push(cur);drawStroke(cur,ox);cur=null;redrawLive()};
+  cv.onpointerup=end;cv.onpointercancel=end;
+  clr.onclick=()=>{cv.classList.add('wipe');setTimeout(()=>{P.strokes=[];cv.classList.remove('wipe');redraw()},220)};
+  new ResizeObserver(size).observe(pad);size();
 }
 function attachCard(shown){
   const fc=$('#fc');if(!fc)return;
