@@ -27,8 +27,9 @@
 --grid:light-dark(rgba(200,55,45,.10),rgba(239,106,95,.10));--grid2:light-dark(#efe2cf,#352b22);--ok:light-dark(#2f6b4f,#7cc7a2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{touch-action:manipulation}
 html,body{margin:0;overscroll-behavior:none}
-*{scrollbar-width:none;overscroll-behavior-y:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .seal{width:58px;height:58px;flex:none;border-radius:14px}
 .ko{font-family:"Gowun Batang","Apple SD Gothic Neo",serif;word-break:keep-all}
@@ -66,7 +67,7 @@ h2{font-size:17px;margin:26px 0 10px;font-weight:600}
 .week em{font-style:normal;color:var(--ink);font-size:12px}
 .tile{padding:16px;border-radius:14px;background:var(--paper);border:1px solid var(--plaqb);margin-top:12px}
 /* nav */
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:3px solid var(--wood);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;transform:translateZ(0);background:var(--paper);border-top:3px solid var(--wood);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:560px}
 nav button{display:flex;flex-direction:column;align-items:center;gap:0;padding:8px 0 6px;font-size:12px;color:var(--mut);border-radius:0}
 nav button b{font:700 17px/1.2 "Gowun Batang",serif}
@@ -394,7 +395,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 /* ---------- state ---------- */
 let CARDS=[],BYID={},ORDER=[],tab='home',sess=null,db=null,uid=null,sample=null,tts=null,synced=false;
 const S={custom:{},read:{},items:{},set:{newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250,cheers:true,sound:true},day:{d:0,n:0,p:0},hist:{},quiz:[],pri:[],u:{}};
-const APP_VERSION='Dec 30 · writing pad';
+const APP_VERSION='Dec 31 · steadier Today screen';
 const LKEY='malmoi-v1';
 const IN_CLAUDE=!/github\.io$|pages\.dev$|localhost$|127\.0\.0\.1$/.test(location.hostname)||typeof claude!=='undefined';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LKEY)||'null');if(j){Object.assign(S,j);S.read=S.read||{};S.custom=S.custom||{};S.set=Object.assign({newPerDay:15,ret:0.9,focus:[],autoplay:false,rate:0.85,revMax:250},j.set||{})}}catch(e){}}
@@ -640,7 +641,7 @@ function addIdiom(x){const id=idId(x);
   if(!BYID[id]){const c={id,t:'p',c:'reading',cat:'사자성어',ko:x.ko,en:x.m,b:x.x[0],be:x.x[1],j:'',je:'',n:`Close English idiom: ${x.q}`,r:{p:[...x.ko].map((k,i)=>[k,x.hz[i],x.g[i]]),l:x.l}};S.custom[id]=c;CARDS.push(c);BYID[id]=c;markSettings()}
   practiceToday(id)}
 function wireIdiom(x){if(!x||!$('#idEx'))return;$('#idEx').onclick=e=>{const w=document.querySelector('.idxw'),open=w.hidden;w.hidden=!open;e.currentTarget.textContent=(open?'▾':'▸')+' Example';e.currentTarget.setAttribute('aria-expanded',open)};
-  if($('#idAdd'))$('#idAdd').onclick=()=>{addIdiom(x);renderHome()}}
+  if($('#idAdd'))$('#idAdd').onclick=()=>{const y=scrollY;addIdiom(x);renderHome();scrollTo(0,y)}}
 
 /* ---------- seasons ---------- */
 const LNY={2027:[2,6],2028:[1,26],2029:[2,13],2030:[2,3]},CHU={2026:[9,25],2027:[9,15],2028:[10,3],2029:[9,22],2030:[9,12]};
@@ -1041,7 +1042,7 @@ function mountPad(key){
     for(const f of fl){f.x+=f.vx;f.y+=f.vy;f.vy+=.04;fx.save();fx.globalAlpha=f.a;fx.fillStyle=C.fleck;fx.strokeStyle=C.grid;fx.lineWidth=.5;fx.translate(f.x,f.y);fx.rotate(f.rot+=.08);fx.fillRect(-f.r,-f.r*.6,f.r*2,f.r*1.2);fx.strokeRect(-f.r,-f.r*.6,f.r*2,f.r*1.2);fx.restore()}
     if(fl.length)raf=requestAnimationFrame(tick)}
   cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const q=pt(e);cur=[{...q,w:6,t:e.timeStamp}];redrawLive();clr.hidden=false};
-  function redrawLive(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(dpr,0,0,dpr,0,0);guide();x.drawImage(off,0,0,W,H);if(cur)drawStroke(cur)}
+  function redrawLive(){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(dpr,0,0,dpr,0,0);guide();if(off.width&&off.height)x.drawImage(off,0,0,W,H);if(cur)drawStroke(cur)}
   cv.onpointermove=e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){const q=pt(ev),l=cur[cur.length-1],d=Math.hypot(q.x-l.x,q.y-l.y);if(d<1.5)continue;const v=d/Math.max(1,ev.timeStamp-l.t);const w=Math.max(3.2,Math.min(8,8.5-v*2.2));cur.push({...q,w:l.w*.7+w*.3,t:ev.timeStamp});const n=cur.length;
       if(Math.random()<.18)flecks(q)}redrawLive()};
   const end=()=>{if(!cur)return;P.strokes.push(cur);drawStroke(cur,ox);cur=null;redrawLive()};
@@ -1478,8 +1479,9 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];edge=(e.touches.
 document.addEventListener('touchend',e=>{if(!edge)return;const t=e.changedTouches[0],dx=t.clientX-edge.x,dy=Math.abs(t.clientY-edge.y);edge=null;if(dx>70&&dy<dx/2&&$('#bk'))$('#bk').click()},{passive:true});
 document.addEventListener('touchcancel',()=>{edge=null},{passive:true});
 fetch('stories.json').then(r=>r.json()).then(x=>{STORIES=x;if(tab==='read')render()}).catch(()=>{});
-fetch('jokes.json').then(r=>r.json()).then(j=>{JOKES=j;if(tab==='home'&&CARDS.length&&!$('#study').classList.contains('open'))render()}).catch(()=>{});
-fetch('idioms.json').then(r=>r.json()).then(j=>{IDIOMS=j;if(tab==='home'&&CARDS.length&&!$('#study').classList.contains('open'))render()}).catch(()=>{});
+let _sr=0;function softRender(){clearTimeout(_sr);_sr=setTimeout(()=>{if(tab!=='home'||!CARDS.length||$('#study').classList.contains('open')||$('#sheet').classList.contains('open'))return;const y=scrollY;render();scrollTo(0,y)},120)}
+fetch('jokes.json').then(r=>r.json()).then(j=>{JOKES=j;softRender()}).catch(()=>{});
+fetch('idioms.json').then(r=>r.json()).then(j=>{IDIOMS=j;softRender()}).catch(()=>{});
 fetch('cards.json').then(r=>r.json()).then(list=>{CARDS=list;BYID=Object.fromEntries(list.map(c=>[c.id,c]));mergeCustom();buildOrder();render();heardFromHash()})
  .catch(()=>{$('#view').innerHTML='<p>Couldn’t load the cards. Reload the page to try again.</p>'});
 (async()=>{
